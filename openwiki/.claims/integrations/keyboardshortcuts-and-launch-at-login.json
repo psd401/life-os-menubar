@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:da6ec333c9ecd58fecc03b385a8578447cc3aa44d04197c416dbe8593e0834ff",
+  "claims": [
+    {
+      "id": "claim_844fe6af774d45a9b1a1fbcc7b6dd3d2",
+      "statement": "KeyboardShortcuts is an exact-pinned (3.1.0) SwiftPM dependency linked only by the LifeOSMenubar executable target, not by LifeOSMenubarCore.",
+      "evidence": [
+        {
+          "resource": "repo://Package.resolved#L1-L15",
+          "version": "repo-lines-v1:sha256:cc7b3a4542a537ff6d5948f92970e93fe4103214c40ee94095f016ae14fa2e22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L20-L38",
+          "version": "repo-lines-v1:sha256:05ea2366ffe1a70bf90e018c823ef9680be8af277150858a07a880a1a25777fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDg2NDk2MGVjY2Y4MTI0NTdkODNhMmI3MjQ3OThiOGEyN2JiY2M2OWM5YWY4NDYzMjBiOWY2OGU4MjE2YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NDE5MTE5Nzk5YTUwNDVmOWY5OTkxY2YxZjkxMGE0OGZjYmNlNDU4MmRlMDE3NmM4MzJhNjRhYmM3ZmYzNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNzIyMjU3YjU2YTI1MjFlN2I1ODAxZTI4MDM3NWI5MTY5OTU3ZDlmYjIxMDkzYTE4ZjM5ZDc2ODAzZTE4NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5M2QyMjdlNzM5MTg1MjYyZjFlYjkyZGRmNGJmM2Y4M2EyNWYzOGZlMDk2MGExM2VlNjUyYWU4NWQ1M2NkNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86b7b3b97a0d4b0b9ee974a5dd8511a1",
+      "statement": "The only shortcut name is KeyboardShortcuts.Name.quickCapture, declared without a default shortcut; Settings exposes it through KeyboardShortcuts.Recorder.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/KeyboardShortcutsNames.swift#L1-L5",
+          "version": "repo-lines-v1:sha256:3458739e28cfc8d8655055917b92e96bc09c68e48c2ee229cd6d3b3888d026fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ1MjVlZWUxMzFlNDI5ZmZiOGMxMzYxYzFmMWIxNGQ0NTMyNDg5Yzg5NjhmNjAzODBhNzRmMmIxNjllNjhlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L132-L136",
+          "version": "repo-lines-v1:sha256:9da844ff28c918a012474a6135f10a5542f9f11eea66942486f788e78c441ed3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAzNDYyOGU5N2YzMzA3ZDBmMzVjZmVlMzc1NzEzMGRlZjUzZGJlZDRjZDkyOWU1ZjFmOGM0MTM4YmZkNjhjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JiOWVmNGRhNDgyNTA4NGRkODJjZmVlZTdlYWE2OTkwZjkzMmE4MjA1NTM1OTAzZmE2N2U1OTliNzMxYWUxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUyNjg5NTRkNDM5ZGI0MzQ0MGUwMmM3ZTc0ZWIyMThjYzQ0YTcyYTI0YjllYzhjYmUzZTA2Mzk2ZWZhN2U4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a0cd4e4d0e446a5b84da862b4f83dc4",
+      "statement": "AppDelegate registers KeyboardShortcuts.onKeyUp for .quickCapture at launch, and the handler calls QuickCaptureWindowController.showCapture(), which resets the draft only if the window is hidden, centers it, activates the app and requests title focus.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L108-L111",
+          "version": "repo-lines-v1:sha256:e039f937497d0ac1726cce0653bb2044e27f1c6085ff9c4fd2b518ee26bafc12:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY5NmE0ODNlODAwYzI5ZjIzMmYxZTliNWM3MmM1NDcxYWQ4ODcwZjllNmRkOGQzNzU2YTY2MjUwMWE5YjA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJiMWI0OGNlOGFmNDNiMGU0Njg2OWU0OGEyN2QxYTRhMTlkOTRhOTMxOTMwZWE2MGYyODQxMDZlNWUyNWE2ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L74-L85",
+          "version": "repo-lines-v1:sha256:d30ed2781bcdccf9286786f0aede167f102b04f0c657f52da199b33c0150824c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OWNmNDdmMGNiODY0NGY4ODc3MWNiMDA1Y2Y2ODBjMTdiOWVkZWVhZDk2ODFmMjMzMTkxMWZhN2YzZjhkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTQ0NDNhNDQ5ZTYxNTUzZTgwNmFkYzcwMDdmMTIwNTg0MGI0N2MyOTNlYmRkNTdmZGU4Y2Q5ZTRlNWJmOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMmMxNGZjZTFkNmNhMWEyNDViZDUyZmM5OTcwN2I4N2EyMjU4MDdjNWIyMTNkNmExYTg2MzJmMTBhYmY1OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZTk4MTk4OWE1MWM4MzBhNzkwOWFiOWU2Mjk2ZDAxMjZjMmUwMzk0ZGExOWFmNDE5ZTIwODM4NDRjNWE4MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1147c5ff4d274d57b2a33d63dc0c35ce",
+      "statement": "LaunchAtLoginController wraps SMAppService.mainApp behind the LaunchAtLoginControlling protocol: isEnabled is true only for .enabled; enabling is idempotent and registers otherwise; disabling unregisters only from .enabled or .requiresApproval.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LaunchAtLoginController.swift#L1-L39",
+          "version": "repo-lines-v1:sha256:f42983df13a24ddd0e1a20e6b6af9de06b3b3027e8b5ae0c2286f1392636ab03:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZWZiNzBmMzNmMDk5ZjgzNWY5ZjQ3NjZiMWY0MmEyYjUyOTY2NGNkODY5NjVlNDUwNzU3ZmNiYTkwZTJiODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f1bdd06d5a640dcb5c4460dc229c433",
+      "statement": "SettingsViewModel seeds launch-at-login state from the controller and, after each toggle, re-reads the real status; on failure it keeps the real state and publishes launchAtLoginError, which Settings displays under the toggle.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L30-L36",
+          "version": "repo-lines-v1:sha256:8310c1c825f9bc2e419f283a84092a8d388c755e208d461cb45b578e7f730709:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThiOWEzZGI3ZTJiNDY2ZDYzNjk2Nzc0YWEzZDU4OTQxZTY4NTExNDRiMDQyOTAzYWU3ODFjYmFlYTFjNTkyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyYjhmMzYzNzQ5Njg5ZGNkZjg0MTE5NmJmZmEwYmQ4N2I1MTgwMTlhODBiNWJkYjM1ZDBiN2Q1MDFkNjkzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI3MWYxYjFmOTkwYzFlNjQ5NGM5ZjBhZmJkNWNlM2UzZGQ5NTQ5MDkwZTU5ZGQ0YjM5Y2ExMGJkNjg3NzM4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI3OTEwNGQyYWYzNzk2ZmQ2MmM4YzI5MDc5OWRjNTdmNTgwZDBkYWM3NDMwMmVmMzU5ZTljM2UxZjk5YzQ5YSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L164-L181",
+          "version": "repo-lines-v1:sha256:748774b08ada78d7f9c7dde7fe1d2069c2a143dc9300a280f54dc7731bc68701:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjEzYjM0MGYyM2Q4YjJhYTI4Y2RkY2MyZDU4NzA1NGJmYTQ1Y2Q2YmZhODhhMTY1YjU2M2VmMWQxN2YzYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Y2FiYTA2ZmIwYTZmYWE5ZWJkZjdjYTJjMjk1MTczN2YzNmMzZGFiMmQxMGNhNWNmN2YxZTJmYzIyZTBiZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3MzgxZGExMWViYTk4ODA1ZTdiYjJmYzc2YzI5YTc1ODhiNmQ2ODBmMzQyOTdhYjczMDU3NmM1YjBhZjYzZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZTAzZDNhNWQ4YWNmYjdmMzA5ZWNjN2EwNzAwMzFmYjZhZWQ1YTAzYjI0YTgyMWRmYzYxZmVhMzJhMmYyMDIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L532-L540",
+          "version": "repo-lines-v1:sha256:a0779bcc4acc66a4f910cc7c0a939867ef2d00e0134276226029d8b470b13ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY1NjNmYmY2NWIzYWM4ZjI2N2M4ZjE1Yjc2NWEzNGU5NjkxMTBlYmUxOTIwZTE0M2JlY2RiZmEyMWRlNGUxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFkY2Q1YjU3YTIzM2Y3MTU0YTU4MGM0YjNiNGYzZmVkZmQ5ZDVmYmVkYTI4YWRjODhlZGRiM2UyYjc1NWQyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRlYTc2OTQ1OGJmYzZjY2I5MWE2ZTg3MjMzMmQwY2MzNzViMTY2ODMyODA5ZGM5ZmQwZDNlZGUwNGU2NDUyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d322698b55648a7ae412484ef3440e3",
+      "statement": "The app is menu bar-only via LSUIElement=true in Resources/Info.plist plus setActivationPolicy(.accessory) at launch, and it does not terminate when the last window closes.",
+      "evidence": [
+        {
+          "resource": "repo://Resources/Info.plist#L24-L26",
+          "version": "repo-lines-v1:sha256:d699f2f5ead5330bf8eb8a7a2409d1d04d6f2ef786cc6a40d60019dc5a9e488e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkNzNmODhlY2VmZjdiZWIwMmU3MzFlN2Q0ZGYwZTEzZWNkODE4MmMzOTFiYjBkOGVkNmJkZGYwN2YxOGY0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY4NDk4NDllMGYwNWMwYTAwZDU1YzRkZDNmNGE4YzU4MzhmODI3MTUyNzViODczOTNjODFlZTA3Mzk2ZGM2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU5NDU3MDM2Y2VkOTdmMThhMGMxOWI3MTViNTM2ODgzOTc0YTk5N2VkMTc5ZWVlNTc1OGQ0NWRjYmQ3N2I5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ5OWZlMmY3ZTYzMDhiODkxNDVlNDc0MTM4NGM4OTVhNTRlZTUzYjc3YWEyZGQ4MjdiMzRkZDUxMTkxMTg5MiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L12-L16",
+          "version": "repo-lines-v1:sha256:ba249bfaf71db870edb1fe36c343bc19aa34877440b57b1195ab039cf1bacd63:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmMmE0ZDUyNWEyY2YzN2Q1M2E4OWRhNjk1NTk2Mzg1ZDA2YjMyMmMzZTNjZGYzMzY4N2I4OWQ0YzlkM2U2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc2YmNhYTRiZTcwZTM2ZTBjMmRjOWJlMWRmNmU1ZGM2Y2RkZGRlZDk1YzM5NTdiMGQ2NzU1M2M2OWVkNGFiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyNDI5OGM5MDZlZTAyZTZmYzM5OWQ2NjFhNjFhMTkxMjBhOWY4ZGFiN2FlOTk3ZjlhZThjMzUzZjc0OTU4YiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L120-L126",
+          "version": "repo-lines-v1:sha256:2a4f9c20755be411d9a293c557f68b5a7d0e22aa703b01bd31ec8f58aaafa042:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJjZTc1NWFjMTMxOGM4NmFkZTQxN2Y4MDk4NDYyM2Q0MWNlOTcwODUwODc4YWNmY2Q5NzNhNDQ4ODYxOWMzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNhNDhlZWEzNDNjOThmNWVmNmIxOWVlYmNlOTI0NDUwZDI4NGM5YTE1NjM4MTc0MjU2ZjQyZjhjYTk5ZTVkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFiYzAwMjhiMWQxZWNhNDIzNWE5MDM4MDAxODQ0Nzk0YzY3ZDc0ODkzMzU4MTk4MGRhZWJkNjNhNDJkYTU5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f7dbf8e50aa495fb1165bd189aa2fa9",
+      "statement": "Launch-at-login behavior is tested in SettingsViewModelTests through a LaunchAtLoginControllerSpy; SMAppService itself is not exercised by tests.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/SettingsViewModelTests.swift#L1018-L1031",
+          "version": "repo-lines-v1:sha256:e4ff8c98752d409d39052aa7825c48eb1e01af4485b686be54b4faf964f09f13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzUxNDBlMjZlOWM1YTE3MTFkNjQ0NWExOGI3ZjRhZTIwMjJmOTkzZWY2Mjg0MDc1NTQzMDFiOTZlMGRjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/SettingsViewModelTests.swift#L362-L372",
+          "version": "repo-lines-v1:sha256:b9c7ac13e905c720df5664101e3ea5c9ee9ec394ff8747e773540aebfbe0de4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZjBmZGI2YmIyMmNlMzc2MTRkNDU3ODY0YTk3MmQ2YzUwOGZiOGRhZjdiMTg2YTI4MWNiNDI0MzA3MWQ5ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZWJjOTY1NGIzZTYzNGE4ZTQ3Zjk4OTYzZDY3Y2NmNzc2NTg2NjcwNzY5OWExNTE4MzkzMzc1MzFlMjFjNTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

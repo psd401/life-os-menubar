@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c794ea9e6e49fb6458faa0b300defa78ef9f72cb7c911cc2df72016ad1d93c98",
+  "claims": [
+    {
+      "id": "claim_0c79fe0b2bfc40c38d5c7f54c7aa6713",
+      "statement": "Each GitHub client (issue list, issue detail, Project v2 fields, REST mutation) takes the token as a per-call argument, trims it, and throws emptyToken before any network I/O; no client stores a token.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L46-L56",
+          "version": "repo-lines-v1:sha256:f6844deb5656a0079f0f2da6a7339e659d0fc3fced53546baf916b70c1b91734:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2N2RhY2Y4MDQ3NGIwZjE3ZDJlNWMyODk4OTFmMDM1MTBhMDJmNDZkNmE3ZmFiZDA2ZThlMjBmZDJmMzM4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZTYwYjNlZTcyYThmYmE5MzRjY2JkZWQ0ZmYyZTlkNmZhOGFiZTY4ZWU1MjkxYWQ3NzNlNjUxMjM3Yjc2YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOGM0M2IzNDE0ODA4MTE3MDM4NjlhNGZkYWM1OTg0ODliZGIzZjliODU4MmFkOTYxMDUzZDRjOTU3YzY1MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdkNDdlN2FhNjcwZWMyMTFiZGE4YWI2YTU3MmMzZjBiNjFjNTRlNGQyOGViZDQwNTg2ZTM0ZmQyN2U2OGUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift#L50-L55",
+          "version": "repo-lines-v1:sha256:adfa4f1525b440ed4b8313eea64bbccfc0c4e5a022961a8f2ba0a01fc4ee65c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkYjg5NjZiOWViNWI3MDA2MjJmNjE5NTY0MTNhMTY2NjE0MTE3NTM1Y2U2OTYxODE2NDliM2Y5OTg1NzE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU4YTU3MTc3MWYxMjE1Mzc1YzRjOTBlNDNhMDNjZjAyYjc0NjhjYTg5MzZmY2E4ZGE0NjU4MTMyNmQ3NWY5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk3ZjRhZTg4YzdmMzRkMDMyMGI4MTgzYzFhMjcyZDIxODA1N2NkNzdmMWJmNWJkMzY3YmE5MmI2ZGQyMDg5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIxZjlmNTlkODAzZDZjYWM0MmM0MTY0M2MxOWYwMzljNzY5MTcwMGQxZmViMWU2ZmEwODU4ODMwMjU3ZWZlMyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L115-L121",
+          "version": "repo-lines-v1:sha256:5e8298fdf5e138f9c4bea2f750e00be7b4d3c3e2c9ae04a5885911e859ecad06:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2ODE2NTg2YjZlNTAxYjEwZjljZmY5NjQ0NDM5ZTI4MjdmMWI3YjQyMzk0YTBkMDZkNzhlMTZmNTBjNjRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJjY2I2YzlmNTJiNWI5MTI4OTlmZTA5MmU2ODk0OWI3NjIyZDBiOGJlZTUxOWM1ZjYwZWNhMjFkZjMxNDc5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0MDA2NDU1MmNiOGNjYjcxMGYyNGE1MzFiNzc4ODM0MzVkNzRmOWMxZWQ2MWMwMDUxYTI5ZDhjYjdhY2M3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ4NmVmM2U3MThkZjUxYjk0ZTljMjdlYjY4Mzg1YTQwZjE4NDdiYzcwMzJmMDhkZDY1NWE4NjFkYjE5NWEzNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L46-L52",
+          "version": "repo-lines-v1:sha256:1fde7d557d1ff1f4b2bdfc26c2adfeae6c8ee199a2640731e3ebd5448775d0d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkYjg5NjZiOWViNWI3MDA2MjJmNjE5NTY0MTNhMTY2NjE0MTE3NTM1Y2U2OTYxODE2NDliM2Y5OTg1NzE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFlNjBiM2VlNzJhOGZiYTkzNGNjYmRlZDRmZjJlOWQ2ZmE4YWJlNjhlZTUyOTFhZDc3M2U2NTEyMzdiNzZiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk3ZjRhZTg4YzdmMzRkMDMyMGI4MTgzYzFhMjcyZDIxODA1N2NkNzdmMWJmNWJkMzY3YmE5MmI2ZGQyMDg5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzgwZjNmNjE5ZjVjODkyNGJlODhiZmFmOTM3ODM0OTViMDNjNjUwNmRmMTA1ZmYzODUzZDY5MmI0MWNiN2YyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f6750524fae4078897c9ce61eb67950",
+      "statement": "Every client resolves the task repository on each operation via TaskRepositoryStoring.requireRepository() instead of capturing it at construction; an unconfigured repository throws TaskRepositoryConfigurationError.notConfigured without any request being sent, and there is no built-in default repository.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L58-L60",
+          "version": "repo-lines-v1:sha256:57bf274314fdd3f496de5841ad1166b747739c2fc082a10ea44dc612eae3b036:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5MTQ4NTc5OGQxZDc2ZTg2ZTUwNDljM2QyOTM5NmU2ZmZlMmY2YjAzZGE0ZTlhNzg5NjcyZTFiNjkxZjIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhkYzlkNmYwZGYxYmZjNjBlYjNkMjBhZDIwNWFiMzhlNGEwMTc4ZTRiMTllNDk2MDhmOGFiMzJjMzY0ZDA4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMyOTg3ZDRjOWVlMzhhM2IzN2M4OTU5MGMwYzBjOGQyYTMwNmFmODVlOTAwYmEwNTRhMzlkOGEyZGEzZTAzOCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L106-L130",
+          "version": "repo-lines-v1:sha256:89812199a06b397d36032e895de0a95ebc6bcd6a027e6dfa7d4cec79ab04b967:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Mzc1N2ViNDUyMThlM2Y3MTk1OTE2MmI4NGMzZDcxOTlmMWQ4MDRjOWRlYTg5ZmExMDk4Y2FhNTAwMDQzNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZTM3NmJiOTY4ZjQ1OTMxZDAxNjM0ODg2MmMwZmJmMGQyOGU4NDMxNDc3OTJhN2I2ZWVmZDgxMGE0NzRlNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMzc2YWQ5ZmU1YTJmMTcyMDMwNmI2YjNkNWU3N2FjMGZjNzU5OWVmMzU2ZDkwNzcxNjJiMTc1Y2JjNDllODcifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L303-L333",
+          "version": "repo-lines-v1:sha256:967b9ee7276e4742ab18eea34244b573f42fa0d35f808ec29ed0cd6cd2d7afb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDBkODAxZmJlNjc4NTA0MTVkYWVlMjQ1NjM3NzU0ODVlOTA5ZDAxMWQzZDM0YzQ5MGFmNzNmNWI3Zjc1YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZDk0MGY2N2E1ZTBjYTZjMDBjMTE2YWU2NDQzMzQ3ZGYyY2FlY2ZkYWEzMmZlZGJlMTJjN2IzYTBiNDA1NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZWZiOWVjMmEyZjEyZjQ4ZDgwM2VjNGQ4YWU3NThjMDdlYjUwZTdiYWVjYmI2YTUwYjY2Yjc5Y2E1ZGQ5MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e401fbabda3f4000a31b9f3b2da0a334",
+      "statement": "GitHubGraphQLIssueClient pages through issues 100 at a time ordered by UPDATED_AT ascending; a full fetch requests only OPEN issues, while a delta fetch passes the updatedAfter watermark as filterBy.since and requests OPEN and CLOSED so closures can be applied. Results are deduplicated by number and sorted ascending, and hasNextPage without an endCursor throws missingPageCursor.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L166-L200",
+          "version": "repo-lines-v1:sha256:39ba7f9320dba3e5b49ed3215735b61c8e4117c5baff0f413f080992366b6939:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZDc2MzU2OTlmNDA4ZGVlZWRiYWYxZTY1OWE3Y2RlMzMwMGZjNmEyNWI3YjZmNzdlNTRhNTIyYmQ3NDQ0M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1OTQ1MjIwN2Y1ZjlhYjE0YzU2ZTI4ZGJkN2Y5ZmI2NmM5ZGZiNDcyMTdmOTA5ZDdiZDQ4N2U4ZWEzODQwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNzdmMTJhZjBmOWY3MTgxM2RiYzhhZjQxZjA5OTkxOWViNmJkODg0NDAxOGFmZjJiODk3ZmNkY2JlYjMwNWIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L58-L92",
+          "version": "repo-lines-v1:sha256:c84150bfac12564fd7c778ca61e2cb3fd5a8fd16ba7260e54e83544eae48f1c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZGM5ZDZmMGRmMWJmYzYwZWIzZDIwYWQyMDVhYjM4ZTRhMDE3OGU0YjE5ZTQ5NjA4ZjhhYjMyYzM2NGQwOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0MjY2ZDFkNWQ3MzRjOTQ5ZTdjYWUxMTI4M2EzZGNkMWMxM2Y4OGIzZWQ3MTI3MmRlMzA2ZTkwZjNmZjI0NzEifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L77-L160",
+          "version": "repo-lines-v1:sha256:b1fa69709f9d6623b228c1adbdd8ffee5704360e61ec6c07db10864ca2024b03:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNjRhYzE4M2I1MjcwYmQyNzI3NWEwMDg1ZmI0ZGE0Mzg4MjFmMTg5N2VmYzlkM2MyZDk4Nzk3ZjQ0YTMxMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYjNhNWI5NzUxZTQ1ZjllZjBlNDM0NTExMTkyMzdjZmI1ZGM3OWQ4YmRiY2UyMThmNDg4YzI4NmFiNTMyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMmZlMmM2ZTczYjk4YjYyNzU3NWVmNmEzYzgyZjg4MzNkMTdkZjU3Zjc0YWExY2VhNzM5ZDRiODgyNTQ1YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b016956cce54d03bcf5c61a8da7082d",
+      "statement": "GitHubGraphQLIssueDetailClient pages through an issue's comments (100 per page), deduplicates comments by GraphQL id, sorts them by createdAt then id, maps a null author to 'ghost', and throws missingIssue when the issue is absent.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift#L152-L170",
+          "version": "repo-lines-v1:sha256:8f153f58e27bf3989c529c620904b57d58f395d803a1c80e2df2d4a48a9f3a12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjYwMTkyZTkwMDdiNWM0ZmZiNTE0ZWM0MzNjMDhjMDQxZmYwNTE3MDY2YWFhNDcxYjIxYzU3ZjI0NjdjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNzljMWNmN2VkMzkxODA2NDY2ZTVkODFjMDYzNjkwZTBiMjVhMTM1ODNlOTIyM2IwNTA4MWFlNTJhNjRiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkOGYzMjg3MWUyNTMwZjY1ZjU5NDE1ODZkMTRiNWFkMzkwZGNiYjExZWRjNjdiNDU0NmZiZWRlNmE4MDQ2YTYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift#L50-L100",
+          "version": "repo-lines-v1:sha256:6cbc7f144b24d1fafafdf98e15fb7234b059aa9fa31e3b7d9cf1136f9378ea1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZGI4OTY2YjllYjViNzAwNjIyZjYxOTU2NDEzYTE2NjYxNDExNzUzNWNlNjk2MTgxNjQ5YjNmOTk4NTcxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5N2Y0YWU4OGM3ZjM0ZDAzMjBiODE4M2MxYTI3MmQyMTgwNTdjZDc3ZjFiZjViZDM2N2JhOTJiNmRkMjA4OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNjU0N2YxZjFlMjEyZWNhMjk0N2MzNzg5YTMwMDdmYWYyZDkxZmNkMWFmYTU1ZWY3ZGEzYmMyNjZhM2VkNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c590a76669ed4fa69951b87e53854089",
+      "statement": "GitHubGraphQLProjectFieldClient reads the Projects v2 date fields 'Due Date' and 'Defer Until' via read-only fieldValueByName selections over open issues' projectItems; the first non-nil value across an issue's project items wins for each field, and dates must be strictly valid YYYY-MM-DD or invalidDate is thrown.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L129-L186",
+          "version": "repo-lines-v1:sha256:c4a60682d9891f4ddd1f16fc515840a5968d994d5bc597d416e3d4cd91a500a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhOGM2NWNiZmUyODhjOTc2YWE0NzNlM2FkZGY3MTdmNjg4ZmExZGM3MjkyMDZjM2VjY2QzZTM1NjhmNjllYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyYzk2OWJlYmQ1NGQyNjM3ZTg0NjI4YzBkYzM3N2UxNTIzNDA0NTA4YmQ4OWM4YjA3MTFkYWQ0YzBkZDQ3NGIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/ProjectFields.swift#L1-L40",
+          "version": "repo-lines-v1:sha256:bcd80730c488ea0eba0c6939a0630f48b0f573e89ad39aed86761dcba17cc603:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNDg3Y2I2NjliMjA4MjI1MmY4YjJhZGMwNjU4MzUzZGUxNWJmY2YyZjZkYjUzYTU3YjlhNzhjYmM2MTQxYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5OTUxYzliZDkwMWJkNzg3YmUwNTA1OWMxMzJkMGUwZWM1MDEyMDMzMWM0NzE5NTU2NTZlNDY3M2MxOTkzN2EifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubProjectFieldClientTests.swift#L6-L150",
+          "version": "repo-lines-v1:sha256:2baffbaf34ab2f5827bcf01ac6a9efe5ed56c225edc3eb5720dee52cea80bedb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1ODVmZGQ5NmQyOWFlZTc0NTJiYTMzZTMyYTY5ZWVkMzQ0Yzk0NGFkZmIyNGVhNjY1MGI1N2ExMzgwODE0ZGViIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4MGI4ZTc1YTU0YTVjZjVjMGU0OGMyMjM0MGYwMjk2MjZjNDI2NzdmYjdjYjVlMjYyMzZmNGI4NjNkNzgyNDliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNzhhMDgzMmJlYjQxZTlkMTk4YWU1MGQ3ODMxNjM5NWQ0MWFhZTY0YTc3Njg2MmNmYTU4MjM3Yzk1MjQzMmZjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5N2Q4NjMyZTU0ZTkyOThhYmI5NTg3MjdlMmQ1MTQwOGFiYWYxMzY2MDM1Mzc5MTAxNDBhYmY2NWIzMGFiNjEzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c49b68d6f0214aab87ef2f7669af0a9e",
+      "statement": "A missing Projects scope is reported as a non-throwing ProjectFieldFetchResult.missingScope when any GraphQL error message contains 'read:project' or both 'project' and 'scope'; other GraphQL errors throw graphQLError. IssueSyncEngine then clears project fields on missingScope and persists projectFieldAccess in the cache snapshot, while other project-field errors fail the refresh before the cache is saved.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L156-L160",
+          "version": "repo-lines-v1:sha256:d250c8bb1f361365e538cca42c98f991b921e2663820fa4ac84319c8e9830373:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNiZjlhMTFkM2E5MzU0YmJlZTZlNjVlZTUyMDJiZDBmOWRhNTFmM2YxNjJjN2RhMDc0MGNjMWE4NmUxYTE1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQzY2NhOGMzNzk2OTVkYjE3YTg0NDAyYzE2MDc2NzQ3NjU0Y2ViNjQ5NjgyYTFkNTBjZjc5Y2RjYjM4ZmRlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgxMTg5NDMzYzY3OThkYjJiOWNkMDFhYTNlM2ViYWUzMjE2NTRiZTYzZTNhOTYwZTE5MjY0MGE4ZWNmMDQ1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc3ZWU4ZjBhODhmYzVkZTYxMmVlZmE2MzU0MDRmM2RlMmYwM2Y2MTY1OThjZjEzOTRiZWRjN2RiZTBjYWUwMSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L58-L72",
+          "version": "repo-lines-v1:sha256:8c5bac7917e40abb095a8045b7cd2351905f519532839e367b5241084810b46b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MWMzZjg1MzM4NGVjZGU5ZmRlOTEwYTM2MWE0NDZmZmVhNTZiMGY3NGJhM2NmM2ZjZTJmNjEyYTUwODFiMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MzJkYzgxYWQ4OTdmYWQyNTJhMzhkNzlhYWMwYzNmYzlmNWY2MmE1YWFkNzgzZWZmYWI2MTMzY2UwNDFmNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZDBjMThlYjJkZTYyNjUyMTIyYzE3NTE1Yjk4ZGY5OGRiYTU0MzFjYmFlYjJiMDEwMmM2YWEyYzlkYjBiMDEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L27-L55",
+          "version": "repo-lines-v1:sha256:49ccb45333372e235c49f71a87ff1722510ba2189e9983a3d603c2242ffbb9ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjlhMmZiNzI5MDAxNzk1YTJkNmJkY2U5MDM0MjUzNzI0ODMwZTIxM2ZjMTFiMDNiODY3ODYzMjc3Yzk1MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZTg5ZDdkMTMyMGEzNWFjOWJjYzFhN2YzMWJhZmE4YTgyNTk0NjZlNzlkN2MxYzczZDg5ZTg5MzUwNGFlMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYzMwOGE3OGExNTNlNjk1N2IyM2FmYWQzOWJlZTc1NWZmOGY2NjJmOWM3ZDU1ZTYzN2MxODIyMWZiNzM4NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNTkwMTQyNWM0NWE2NDc5NjE0YTBmOGVhZDBlYzQxODdlNDQwN2JmZGI4MGRjMGUwODRiYmRjN2Y3OGVhYWYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L88-L108",
+          "version": "repo-lines-v1:sha256:cd1f351a9e17fbcc9625a4018865bbb0a76ebf2ef60a3dd5d0310c81396d7fb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OTM4YjBmZjFhNDZkZTZmODdiNmFkMjkxNTFjNDhkYmI2MjcwNGYxOGExZWJlZmExZTUyOTI3NjFiNDc3NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGNjNGYwNTZhMzcyNzU0ODhlZTZlNmMwZjgwZjBhZDIxMTk0ZWRmNzljNDk3Y2Q4MDBkNDAyMTEwNGJlNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubProjectFieldClientTests.swift#L109-L125",
+          "version": "repo-lines-v1:sha256:5c1072bca039ecdd52cdfab8a981792cbaf819024e6bb0ce94eebb3b9e6e51ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YjA1NGE0NDU1MDBiMzg0MjYxZjY3ZmQ2YWQwYTY3MzYzZmEyNzRkNGFjMmQyMTg0NDI2MTVmYTkxODk2ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMDUwMTMwY2U3Yjc2MzhmNDU0YWNmNTJjZTM0MjJlMTEzMjRmZTY3NmY0ZDc5YjY2NDlmMDBhNDdmNWZhZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZDZmM2ZiMzUxOWRlMzMwNmE1OGY1NmM2MzgwNmEwNDBjZDU4YTU4ZTExNTk3MjgwNDVmZDNjMzIzMzgzNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZmVhMTc4NjNiYTgzMzgzZWI5MWM1OTQwZGZhNTY4ODE1N2MxYzA2Y2YxZWNjYWU4MTMxZGZkMGY4YjRiMTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcc6189fde4a43b7a09a920f78302ca0",
+      "statement": "GitHubRESTIssueClient performs writes over REST: POST .../issues/{n}/comments to add a comment, PATCH .../issues/{n} to replace the full label list and optionally set state, and POST .../issues to create an issue. Blank comments or titles are rejected locally (emptyComment, emptyTitle) before any request, and an empty creation body is omitted.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L66-L135",
+          "version": "repo-lines-v1:sha256:90c8cf181b349fac9e5763fc5e1cfcf03d096de8b944435f824af520905c6069:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZGFiNGQ1ZWQ1ZTU0YzI0ZTM0ZDNjMDFhYWJkMjUzMDQ2YWQ0YjM5ODUyY2UwOGJjNTRjY2MwMmY1NjlkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MzJhOGRjMWIzZGNhMDY0OThiMTgxNTI2MDYwYTc3OGNjZjNlODdjMWVmYzA3Zjg4YjZkNjMwOWYzNGRhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MDZkNzMwNmVjOTk5YmNmY2FkNjIwOWNmMjk4YzRjZGRlZWFmNjc3M2E3NDNjZjBjMGY3ZGYyNmI5MmE2NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4b4c58e8b7046cd842f8c61c5a5c4ee",
+      "statement": "REST mutation responses are decoded from snake_case JSON into domain types: the comment id is the REST node_id, a null user becomes 'ghost', issue state must be 'open' or 'closed' (else invalidState), and any 2xx status is accepted.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L160-L226",
+          "version": "repo-lines-v1:sha256:4b3a3c7dfdd8cebc1b1338a4a74310be045ba73b4a576709f954fd5eb7cd6d58:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkN2UzNGFmMDU5MjhjODkyYzU5YjVhZmJjZGRkZDNkNzRkZjEzYTY5MjlmNzcyMmJkNjk4Mjk4MDgwNjViNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMzdhMzRjOTAxZjhlMjkxNzMxZjk3ZDM4NGU1MzU2MjdkNDA1ZDU5OWY2ZGMyMzc0MGQ0YWQ5ODA3ZmJjMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMWM4OTUyMmQxYTM0MzQ1MDU5YzkzZWVlMzU0ODkzMzIwZmU1ZDlhMzRjNGQxOTlhYzk3YThlOTY0NTM1MmUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L232-L268",
+          "version": "repo-lines-v1:sha256:2761351543d54f41a127b19142ca0ef7924f50727ff578aae55c4d467c711a78:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZTE1MTViZGFkOTFjYmU5ZDRhNDFjMDdkZWFmM2Y0ZjY1MmY3Y2Y4NmQzZjQ4MGRkZGQ4YWQ3MmIwNWVmMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NDE1MjhiNDIzODFkZWFhNWNiNWRjMWJmZDVhNGI5ZWY3M2QzM2U2MDZiYjQzOTFkMGI0MmQzZTgwODJhNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyZDlmNTAzNzM5ZWUxZDZmZmNlMjFiODFlYmY3MGUyYzA0Y2ZlOTQwN2ZkNjg4YTI3MDdjMDRmZWRjMmM4MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee67b7e77d50491cbb183b0f7d8d5760",
+      "statement": "HTTP failures are mapped uniformly: a non-HTTP response is invalidResponse, 401 becomes rejected, any other non-success status becomes requestFailed(statusCode:); GraphQL clients require status exactly 200 and surface the first GraphQL errors entry as graphQLError, while the REST client accepts 200-299. The clients contain no retry, backoff or token-refresh logic.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L108-L128",
+          "version": "repo-lines-v1:sha256:1a4e57b0d57801557bb8225abf46fc03dbfb7220e3779d58e9075f0f9892938f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDg1MWFjNWEwNGQ5MDdlNjRjOTA4ZTUyMDQxMDI4YmI4M2ZkMGZlYWE3Y2ZlNTdjYjBjZmM4NjQxNDA2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyOGRjNzJiOTNkYzdhZmYwMTY0YjBkMWNhODQ3N2M4OGM1ZGMwOTI0ODI0NTg0NTA2MDg0ZDZlYTBlMTRkMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3ZGFmYWVlNDk0ZWMwODliODk5NzU3ZjY3MDMzZGUzNjY2MWVkYzlmZTJkMTQwNzhiMDA0M2JiZGFhYTY4ZDYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift#L120-L140",
+          "version": "repo-lines-v1:sha256:1b276b7402cf678230198a820289db08c5b2cd8a638386c357efb1b37a3eb106:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYTg1MjhhYWIyZDY5MDg5ZTgyNmVkNjNkNTIwMThkY2E5ZWYzNDI3MmNjNTRjMWE5NzNmZGQ5NzNlODllMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZmYwMzBmNWVjYjljN2E5MDRjNzNiYzRjY2M5OTllZWY3MzhiOTA0YWI1OTdmMTk0ZGVkMjI5NzBkOGIwN2YifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L162-L176",
+          "version": "repo-lines-v1:sha256:1161bb70adbf0c10c355cc8eff59f6d47bd2c747a2b023b503bd9c2ac991b26c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjY2IwMmM4YTAyYTRlNTdkMjU1Zjc2OGQ4MmY1NjgzNWMxNDY2ZmNmMzk4NjYyOTQ5NWExNjcxMzQ5NGQ4M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGVmY2QyOGE2MGYxYzZmMmU3OGE0OTNjYTMwODMyZTcwMWFmYTM1Y2RkZTBiZmQ1MDRjNjgxYzM1N2UzNWQifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L162-L205",
+          "version": "repo-lines-v1:sha256:85104a1f325294a2aa352cb8490bae7f5d3c64f0e47a653d289a2a645a9b532e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5OWJhYTUzMjY2Y2Q1ZTk3OGI4NGYzZTM1M2Q4NTNhMDlmYWVjMTNmMTAyNjE2MjFhMjc3ODZjYjVmYjUxMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMDlmZTAwZGM2MDhlYjliMTg3NzAyYTk0ZTQzZGY0MGJmYzFmMDg4ZmY2MjkwZDVmNmE4NmJlMmMwZDc4YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fad442459a34140aa55ca085cc1c9eb",
+      "statement": "All GitHub clients send the same headers (Accept application/vnd.github+json, JSON content type, Bearer authorization, X-GitHub-Api-Version 2022-11-28) and take the endpoint and URLSession as initializer parameters, which tests use to substitute a URLProtocol stub.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L94-L106",
+          "version": "repo-lines-v1:sha256:1e5f65e848c0a2c7b89232034557fb06515ebb651651a1ab49c13244390132f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMmQzZGQzNzY0Zjk5Yzc1ZGJlYzkxOTk2ZDY4MTlhYzZkZDc3M2NmMmU2ZGVmOTExNzk3MWEyZTIxNjU1YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyY2FiNzg1MzQ0ZjUzMWU4NjcyOTRmZTM3MjRhYmFhMjVjMTFhYmQ0ZmE5OTM5Y2E0YmNlOGY4NzQ2N2Q4MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYzQxNjg5YjVkNDRlNjdjZDgxN2Y2MTBhNWIyNGMyNjFmMjI4MzY2OWM4OWM3ZWVmMGY4YTFiMTVlYTA4ODUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L137-L158",
+          "version": "repo-lines-v1:sha256:f55803d06d9f64bd0817a873de44df0603fc6ca9d9b9b2d52665f1f933a90e31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYmZlNWFhMDZkNDgzOWI3NjFiNjcwMzI0MjhkODVhODY2NWE5MzgwMmZhYjg0NGQzZjBiNmY5YzVjNjAyMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNWU3NjA2MTBiMmI5NjE0YzM4OWYxOGQwYTE0N2EwZDA4NGEwZjc5NDUyMmVhZTBhMzg2Nzc4Mjc1MTI3M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzA3Zjg2MDFhOGI5M2M3YzhjOTg3N2ZhNTRmZDc4NjMyYTIxMzdiNGFkMGRjYTA0Y2MxMzMxNWI1NmVjNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjY2IwMmM4YTAyYTRlNTdkMjU1Zjc2OGQ4MmY1NjgzNWMxNDY2ZmNmMzk4NjYyOTQ5NWExNjcxMzQ5NGQ4M2IifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L335-L344",
+          "version": "repo-lines-v1:sha256:e9a36c08678261be423f44365fd885f189c0b609dcb409b0494a6de2091fc3eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTAzZmE2M2YxNTY5YWM2MWVhNTgyMmYwMzAyNmQ1MzFlMjc3YTY4ZmVhNDc1ZjkyMjExNzg5MTM2MzhjMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNDVkNmVkNjkyZGZiMTdiOWE5NjcxY2M3MGVhNTg5YmYwYmEzZjk5NGM1NDA2NDIxNWZlZTdhN2RhNDM5NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiY2ViNmY3NDYzNTZlYmUxNDQyOGUzOTc0ZDJmMTYzMjFlZTlmMWMxMWJmNDAzZmI2ZjE4YjQzNTY3MzZiN2UifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

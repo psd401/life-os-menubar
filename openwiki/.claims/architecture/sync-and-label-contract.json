@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7e121762fbabb33c3ce83917e84759d3a18be9aceb3f66b03b6834450f34f877",
+  "claims": [
+    {
+      "id": "claim_3fdd07df8586436a84fa5cc7924a16a4",
+      "statement": "LabelRules is the single enforcement point of the one-status/one-priority contract: changingStatus, changingPriority and editingNonContractLabel all route through one normalized pass that keeps the first status/priority slot, drops duplicates, substitutes the override, appends defaults status:inbox / priority:p2 when a family is missing, and preserves other labels in order.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L79-L148",
+          "version": "repo-lines-v1:sha256:0d291422a80ffbdd407674ad86b6dd08aca52c866fab91bb6a45058276a1cd24:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MGYwOTliNmRkYTE0YTZhZTZjYzk5MTAzNGFiZDI3MDZjZmY2NDg0NDJiOWE4ZjhhODEzNGU5NmY3OTM2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiOWNlNzMyZDhmNDkwYmNhYTNhODEzYzkyMTIzODhlMmZlNDM5ZjQ4ZmNiM2FiY2VkZWQ1NWJlNjQyNTA5NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/LabelRulesTests.swift",
+          "version": "repo-file-v1:sha256:595ab41a955b537ad00c37ec051d1b5e39f7d9862631694073a0c1f378402954"
+        }
+      ]
+    },
+    {
+      "id": "claim_46a9e80b722b448f958399790fc65798",
+      "statement": "The generic label editor rejects blank names and any status:*/priority:* label (contractLabelRequiresDedicatedControl), so contract labels change only via dedicated status/priority controls; TaskDetailViewModel routes status, priority, non-contract edits and close (status:done) through LabelRules.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L62-L93",
+          "version": "repo-lines-v1:sha256:1d32284e4ddf4b8e9c875b6eea3ef1b36474df5120c10021cd2444635f915a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZmM3NTZmY2RiMzBjMzc5OWM2ODU2OTk1MDI4YWE0MmZmMzE3Nzc4ZTAxNjc3ZmZiMmFlN2Y3MTYzMzQ3YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZDI0Y2IyOTk0ODFkYWM1ZjgxZjFmMjdjOTM1YTE4YjBiMmM4MDJmZjdmMmViY2M0NGRlZTA3MTVlNDRhZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNmViOTIzYThjNWM0YWEyZTA5MTBiZmU1NmVlOGU4N2UzZmI1N2U3ZWIyYTYxYWUwNjFjY2YwYmNkMWI0ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYjczM2U5NjIxZWM1NmM1ZDYwZjVjODAxZTgwMGJiODY5MTc2ZDNmMzEzZDNkYzg5NzJkNzY0MmE1ZDM5OWMifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift#L88-L145",
+          "version": "repo-lines-v1:sha256:3cff6b2329cf9f5ee96ab949dd2ff570077ec969ed80c35d724a35dbe05f55a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDcyNmIzNWRkNGNhZWE1OTQxMTEwYTExOGZlNTIzNDc3YzU5ZDg1NDNhM2QxZDhhNzUxYzY4OTBhNDg5YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MmQ5ZGU0NThjMmI0NWFhMTNlMDdlYzA5ZDgxOTdmZDc2NDA1ZTA0ZDY1MTkzNjMzNDczYzNmZjVlZTgxODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02efa4df93cd44368585e1a4f4226dca",
+      "statement": "LabelRules.requiredLabelNames lists the thirteen label definitions a task repo must carry (six status sections, status:done, priority p0-p3, type:task, source:manual), derived from TaskStatusSection; LabelRules only repairs labels on tasks and TaskRepositoryValidator checks the definitions exist.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L40-L58",
+          "version": "repo-lines-v1:sha256:12347ced22b0f98efb81358b1fb2589a7534e7ee14d295dd850224ad05bb62ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YTA1YTYxNDc5NzExODRjM2UzYjk2N2VjM2E1NDZiZGVmNGNiMGFkZTlmNmYxZjI0OGQyNGNlNGYzNmM4NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MTNhOTk0OTdmNzJhNWQ3M2E0YTQ3NzFhNjVkZGZjZTA0ZWEyMDdlNzZmMjRjM2NlNzE1M2EyYmI3YmQ2YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNmViOTIzYThjNWM0YWEyZTA5MTBiZmU1NmVlOGU4N2UzZmI1N2U3ZWIyYTYxYWUwNjFjY2YwYmNkMWI0ODYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L105-L115",
+          "version": "repo-lines-v1:sha256:d2a82c63089c08a40d441b002f63ea44251ff04447880975eb182c6e20c73b97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNzliYjdmYWY4YTJkM2FhZTVkZTM4Y2UxNTYxZDk0ZTlhNzNjMTcxMDljMGQwMWYyN2FjMjhjMjZhMzdjY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MDM2YWRkZTU4YTEwNDFkZWY1MjAxY2RjZGRmOGY5NTMwZTY4MWVmN2IxYTkxYTcyOGM4MTc4MzcwYmM2M2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dc0897dbd1547b3b70bd72f1629ab51",
+      "statement": "Quick capture creates issues with status:inbox, type:task, source:manual plus the selected priority label; a failed create keeps the draft and success resets it.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L22-L103",
+          "version": "repo-lines-v1:sha256:ee7e9f11f3fb78c8d590633902588783eff5f0d6eb163342e8c46021877f5992:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMGFjOGYyMzQ0ZTBhODZkNzcwYWRhNzRkYjA5NzcwODk1Mzg4OGM5ZjY2OTI0N2UwYzk3OWZkODc1ZmQ3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57d9f5d9f10b48c0bd51066255ca9158",
+      "statement": "IssueSyncEngine.refresh chooses a full refresh (no watermark, open issues only) when there is no lastSyncedAt or lastFullSyncedAt is missing or at least fullRefreshInterval (default 24h) old; otherwise it does a delta fetch using lastSyncedAt as watermark.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L24-L38",
+          "version": "repo-lines-v1:sha256:c9094c467bf13745262ea7899fcfa8cac6e7a4d3ce30dd71bfd79ce8008c603a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzVmZjk0Y2Y5ODZjY2UxZDRiYmYzMDMwOTBmZDVjY2U5OGY0ZjI4MWZlY2QzYWJiYWVkY2ZiMTgyYzcwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NjYyNDFkOGY1NTY1MWI0NTY1MTM3MzEyYmFlZDNmYjkwNWJiYjg2OGE0Nzc1MzNlYTY2YmUzNmJlOTY3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDBhZmE0ODAwOGZjYjk2ODUyYTkxZGE0NDJkMTM4M2IyYzhkZDlhYTA2MDhkM2Q4YTg2NTZhZmU3MjE1YjQifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L74-L100",
+          "version": "repo-lines-v1:sha256:f7f66010cb508e0083bdafd4a1a592678d532c1e3f50ec981461210f0e788af5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDI0NWIyOTNjOTk0NDEzMDFmZmNmZmJkYjRlMjBkNzFkMjczYjhiZGIxZmE0ZmY0NTdmNDBhZmZlYTE5YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMDc4NDQwMzE2ZDJiMzQ0MDk2ZmIxNDIyZjhkY2UzZGRmZjQ1ZTZlYTg0MjZhNjJmNTFiYWJhMmQ4YTFkN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYWY2YTUwNGZlNzFiOGMwN2VkZGUxMDA5MGRiNmMwYjE5ZDE4YTg4MTg0ZjAyYTBjNTIwNzU1ODEzZGNkZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmODgwN2VlZmE5N2JkMGM1ODhlOTQxZmQ0ZWJiNzczYzQ3ZjY4ZjI0ZjI0NjE3NzQxYWUwYWRhMWNmZDg3NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6029b583bcba49bc9d19a549b66a3607",
+      "statement": "A delta fetch requests both OPEN and CLOSED issues updated since the watermark, and the merge replaces updated issues (preserving known project fields), adds new ones and removes closed ones; full refresh keeps only open issues.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L54-L72",
+          "version": "repo-lines-v1:sha256:654889319e4719e3fb7528af0e1fec6cdcb0a338c9dcb52af16b158ee927ec8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOGUzN2QzZmRhMTMzNmI4MDE5ZTI0OThhNWJmN2UwYzkyMWE4ODM0OTYyN2RjM2ZlZGE1MGUyYWY3NTA2NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Mjg2MGQwYjExOGZiN2RlNmNmNjQ0ZjZjOTQ5ZjRlMjdhYTcyNTc4NWFiNzI1OTU5ZmE0MTY0NzVlZmZhYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyZmQwZmM4MGZmZmRiNDlhYWQyNzBkOWMzZDYwOTlkYzZjYzExMTZiZmU2YjlkN2M5ZTdjYmU2MTFkNzBmODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhNzkwZjU2ZjQzZjQ2ZGQwYTc0ZTcyOGNlNzRhZjE0ZTMzMDNjMzNkZjM5ZjUxMjE2ZDQ1MTBlYTcyMTQxM2YifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L40-L82",
+          "version": "repo-lines-v1:sha256:021e3775151d34a015ee61b69d73eb14fe0712a87f16bc86497660140fb7635e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZWNiNDVlOTMwM2YxMjdmNDY2NmNiOGNkNWVlMjVkYTAzMzU0ZThlNzY2ZTdhNDRhZGNhYWY2ZmM5NDU2NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNmQ0NDc1ZjUxNGU0MjMxM2Q2OWQ4NjAyYjA5N2ZlZmJiNmRhNzdmZTY5NjY3NTQ4MTdkYTc4NGQ2NGZmMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2OTMxMWM4ODdmYWYzM2RjMDIxOGQ3ZTIwMjgwNjU4NTAwZDllZjEyNmQ3MjMzNjk0YjY5YzcwNmI0YTkxNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNDkyYjZlMTdhNzlhYTJjZjNkMmZhNzJjZGEwOTViZWM4YzQ3MTExMzMxMTViNzk1ODM2ODgwY2I3OGM1MGIifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L28-L72",
+          "version": "repo-lines-v1:sha256:2fbf271c28d2082a04996e6a0841807727431cd370cc0936ae5a27147d4d80e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNjY4MGRkNjQyY2VhOTBjYmQ5ZDk2OGQ2OWRjYjgyN2I2NzNmMDZkNTU5YTc1NjhhZDkxNzg1NDkxMjFkNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZGQ3NTc0NTM3ZTE0ZmI4OTcyNTQwZTBiYzI4NDkzY2EzZWUyYzhkZGNkYzVkM2I3MzhjMDg5ZGZjZTQ0MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMmU5ODcyY2MzZmNkNTBhMTdkYWEwMTYwYTc4ZGY0NTY0NDJmNDAxYWU4NGIzZjhhNDIxYzE4NTU0MzlhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMjdhZmIzOTc4Njg3OGRhYjhhYTIwYmU5MDdkZWVmYTU5NTdkY2E5M2RiOTVjOWEzNjkzZWE0N2YxNjJjZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81c98a5745044485b245c2cb3814d4b3",
+      "statement": "Watermark stamping: lastSyncedAt is set to the refresh start time (never moving backwards), lastFullSyncedAt is updated only on full refreshes and otherwise carried over, and the snapshot is saved only after both fetches succeed so a failed refresh leaves the previous cache untouched.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L24-L58",
+          "version": "repo-lines-v1:sha256:c289eabfa5e30585c18e3d617c9645c216b87d3a53f366f07d07418cd27626ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzVmZjk0Y2Y5ODZjY2UxZDRiYmYzMDMwOTBmZDVjY2U5OGY0ZjI4MWZlY2QzYWJiYWVkY2ZiMTgyYzcwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMGFjNzhiNjY1MjUyMThmMTI4NzBkZWNlNGM2ODE0OWY1NzUwODUwNzQ1ZjNjYjg5YjU3YWQxYzhlOWY2MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NjYyNDFkOGY1NTY1MWI0NTY1MTM3MzEyYmFlZDNmYjkwNWJiYjg2OGE0Nzc1MzNlYTY2YmUzNmJlOTY3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YzU5ZjRmYzBjNDg1OGM1NWQwNGFjM2I4Njg1Zjk2MWZiZGIxNmU2NGE4YWZjZmJiYTA3OTdlY2Q0Y2E4ZmYifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L102-L120",
+          "version": "repo-lines-v1:sha256:b710c32ebf8e1043d456152527d8628037f20b21cf933e6a0ded6acd530531d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDI0NWIyOTNjOTk0NDEzMDFmZmNmZmJkYjRlMjBkNzFkMjczYjhiZGIxZmE0ZmY0NTdmNDBhZmZlYTE5YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmYTFmM2NmNjJmYjc1MzBlODIzMDNhYTZkNGI5YTAxZjQxZDc0YTllNzU4MDY4YTQxMmMyZjUzMDRkODU1MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2YzNkMDY0YjJhMmI4MTQzYThjZTJiZTY1MjdkNGVjMWI3MzdlOTJiODlmNTk5YzU2NzA0MDJiMDE4Y2NjY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6459eeb5bb6d4f74b055a8df4bdf3097",
+      "statement": "Project v2 fields are fetched on every refresh and applied by access level: .available overwrites fields per issue (absent issues get empty fields), .missingScope clears all fields while normal issue sync continues, .unknown leaves them untouched; the new access value is stored in the snapshot.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L84-L108",
+          "version": "repo-lines-v1:sha256:f869a9799daf3be1d5151c75db43725117bb63a1ac0cfef5e1baae5719b50269:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTc1YjhhMjAwZjExYTg4NjZiYjIxNTlkNWVmZTA4NDMyYjA4YThiYzI4ZTc1YzFlMmY4ZjcyMjlhNmI3ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L122-L205",
+          "version": "repo-lines-v1:sha256:25c1e28969d225d72b9c4638c6f1d26d65f075ffb333f8f0cdd2db3ab4155e8d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ODIyMzQ2MDg3Mzg0M2M4OWM5NGNkYTg5YmY0NGYzMmI0NDE1OGMzZjgzNGY1MmJmMzUwODU4OTNkZjQxN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5MDY5ZTkyNTgyNmY1YThiMWY4YjRiNWVjM2RkY2FhNTJiMzdiY2YzYjU2MmJlODI5NjNmNjk2YzJiMTBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOTYyOTZmZDIwODBhOTI5NzgxNjQ5YzA4ODgyMGIzNjA5ZjFmNDkyODAxZGViMzFjOGQwMjg4MGRkN2M2ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e804ca86b0b14bec877b87cfaa930124",
+      "statement": "JSONIssueCacheStore persists IssueCacheSnapshot as atomic, ISO-8601, sorted-key JSON at Application Support/LifeOSMenubar/issues.json; load returns nil when absent, and decoding tolerates missing lastSyncedAt, lastFullSyncedAt and projectFieldAccess (defaulting access to .unknown).",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift",
+          "version": "repo-file-v1:sha256:904eb95838ba0816e7c861bbd72903f1f0071ff573a0eb7127868c24a9c018ba"
+        }
+      ]
+    },
+    {
+      "id": "claim_5373b273ac7a49a08a8ad48fe1f5582e",
+      "statement": "TaskListViewModel schedules refreshes (panel open, every 300s background loop, manual, after capture/repository change), queues rather than drops a refresh requested while one is running, and uses a repository generation counter so snapshots from a previous repository or signed-out account are discarded.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L44-L125",
+          "version": "repo-lines-v1:sha256:c898c8d3b5b976f66bbc4cd96669b90a4759e19aceb10f8666fe2abb0f665886:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGMwMWM1ODFhYjBmYTkxZDhlNGZhM2ZmMjM5ODU0ZDUwYmEzOWExNTI2NDEzYmJlMmVjMjhiMjNhMmI2NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNWQwYTZjYTZkZjE5YWVlZWM4MTUyZTZkMTIwOTdkYzJlOTA0NTU0ZTFiNWViYTE2ZGY5Y2EyODc0NDMyZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlOGUwN2E4ZDljODE0NDJkOWQwMjU0MzBmMGU2NzYwMjM4ZmYwZjE0MGQ0YzY1ZmE2YWY2NWZhNjFkZjg1YTgifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L142-L262",
+          "version": "repo-lines-v1:sha256:26ed676e10a156acf7054adfc9a815234ff1cb5764e000d7e7104637ca46ed38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkY2VjYjViNDM5M2RkODYzNDFjOWY0OGE0MThkYTQ4MTcyODdkNzQwNzA4MDllNjU2NzE0MWI0ZTk0YWU1YjdlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjZjE2Y2FhMjcwNTZiMzYxZDllMWYyN2U2MDYyMmJjYTU3NGYzN2Y2OTdmMmVjY2I0ZWExYTY3NWIzNWFhNWQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiODA3ZmRjNmEzMWJmOWU3ZjgyYzRhNjVkZjY5NDExMTk3NzUyYmUxODk1MjFmNjAwYzYyOTE1M2QwY2NjZGY1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f58ad951095b4a8b9c6c829c4dd8627b",
+      "statement": "Because the cache is keyed only by issue number, repository change and sign-out reset the cache to empty including both watermarks, so the next refresh is a full fetch rather than a delta against stale data.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L190-L240",
+          "version": "repo-lines-v1:sha256:d814e71aa0d34e9e0596304380144a9f6acb5198e0eec37eb753e18ff1fe8d4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTdiMGQxMmY0YmMzMzc3M2E0YjVkMDU1MDMzYjUyNGM4YWRhZjhlOWNmZjAwZDMxYTZkMTlkYzlmZGJlMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNTczNTk2YjIyZDllMTcxMWI0ZDk1NjRhMDY2MzgzYjhjNTUzODE4NzI5YTFmN2E1YzIxOWUyN2U1Yjg4MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxNmM4ZjAzYWFiMmYzYjMzN2JlMjI2N2RhZjRhOGZmYzJjNmM0YzU2OTEzNzZiYjZmYTc2YjdiODUyODQxMmMifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L331-L352",
+          "version": "repo-lines-v1:sha256:15ef1a588e315f96621f3358e1f974043d63ac7f468915184fd4cc0fe5d1e3ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MWJkNTZkMjVlMDYzYmMwMDBiZTAxMTgwZjU3ZTczN2EzN2Y0OTlmYWYwNmI0NjI4ZjBhMGQ4ZjE0M2JkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMWZmM2Q5OGU0ZmRjZmM1OTE2NjE1NWUxNmE1MDhlZmUyNzViY2MwZWQwOTlmMzQ1MGM3MTcyN2ZlYzBiOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MzM2NmE4MDU0MTlmZWJlMWZhM2NiMTNmMWQ2NDBhZTNkNjIyNTUyMmI4ZTQzYzg5YzFhZjljNjdlMzhkNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe82ee57b7814ce7979372d11976597b",
+      "statement": "Issue mutations go through the REST client with the complete normalized label set (close sends status:done, labels and closed state in one update), skip no-op label changes, and update local state only after GitHub accepts the change (reconcileRemoteIssue saves without changing watermarks).",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L90-L110",
+          "version": "repo-lines-v1:sha256:6d7384b3433b93945b669288c2ffda51a96fbc3d4283944301ab62402033e8ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MmIyNTg0YzhiOTE2NzNkZjZlNTk4YjJmOGFiNGE0YTA5MDU4M2UzMTVmNGY0YjU4NmE2OTE4MThlNDJkNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMGMwMjBhYjBmNTg3YTU4ZDkwYmQxZTcxNmQ5Mzg2MTRlNTE4MjU1ZGU3Nzg5ZWYzZWIzYWJmMTQzMjBmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YzVkMWM1YTc3ZDRmYzczNDZiOTA5YWFjYWQ2MGQ1YjQ4YzRkYzdlYTA4ODgyOTlmYjYxNDc1NmIwNmNlOGIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift#L132-L183",
+          "version": "repo-lines-v1:sha256:52d8782d1dc051eb50aa45744f29b93c90203871bb54fa1f91bec7b1a2d12e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYmQ1MTUyNjZhMjA1ZjUzN2Y3NGFkNWY2OGY3M2U5ZmFmZTkxOTA3NzQ0YjJkMmIyMGVjOGRkNGUxOWFiNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L354-L378",
+          "version": "repo-lines-v1:sha256:8d0d339adaafa5e3be6738c6fa41c00f5783774655cde7c452b12e7ff92aea57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZGNhOGE4YWIyN2I1NzE1NTYyZTQ2MzllM2ZlOGEyYTU4NTBjYmJhNWM4Y2ZmYjcyYjNmNDZlNzIxNDc0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNzJlZWEyNjZkYmRlMGIzMmQ3NzU5NTY4ZTMxNDM3MDJiMzdkNzJkNTdlNGRiMTg2OGU5NjdmYjE5NzA4YzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

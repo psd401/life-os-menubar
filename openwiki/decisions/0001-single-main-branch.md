@@ -1,5 +1,20 @@
 ---
 okf_version: "0.1"
+type: "Decision record"
+title: "Decision 0001: single main branch"
+description: "Record of merging dev into main with a merge commit and deleting dev, so main is the default and only long-lived branch and CI runs on pull requests to it."
+tags: [decision, branching, git, ci, repo-lifecycle]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0001 — Single `main` branch; `dev` merged and deleted
@@ -39,8 +54,12 @@ reachable from `main`, then deleted. CI triggers moved from `dev` to `main`.
 
 ## Consequences
 
-- Every PR bases on `main` and CI runs on it. Branch names are
-  `feature/<issue>-<slug>` or `fix/<slug>`.
+- Every PR bases on `main`. Branch names are `feature/<issue>-<slug>` or
+  `fix/<slug>`, cut from `main` (rule stated in `AGENTS.md`).
+- The workflows now key off `main`: `.github/workflows/ci.yml` runs on
+  `pull_request` to `main` (skipped for Markdown-only changes, and not re-run
+  on push), and `security-scan.yml` additionally runs on push to `main`. See
+  [repo plumbing](../architecture/repo-plumbing.md) for the full workflow table.
 - Local clones that tracked `dev` need `git remote prune origin` and a
   re-checkout of `main`.
 - Deleting a base branch **closes** any PR targeting it; GitHub does not

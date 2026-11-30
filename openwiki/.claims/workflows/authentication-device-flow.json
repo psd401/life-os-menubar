@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f76b233864713f1ba0dd973ef61b74e6750dd493006549e0e4a7deef05d130d",
+  "claims": [
+    {
+      "id": "claim_6920ab1c64194ab88d64175624753194",
+      "statement": "Both sign-in paths (OAuth device flow and pasted fine-grained token) converge on SettingsViewModel.store(_:), which saves one GitHubCredential to the Keychain and only on success bumps credentialGeneration, mirrors the token, and clears expiry and error state.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L190-L222",
+          "version": "repo-lines-v1:sha256:2a9223bce7e2bf41518ccc808d904ae0c026ec29cb9a1ef230a45b503014ccac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYWFhMzZkNDQ2ZDM2ODhmMzY5OTAzOGM5ZGRiZDE2NGQ0ZTkwOGE1OTFmZmEwNmI3ZmM4ZTgzNWY4YWRjMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MjQ0MWM3YmFjMGI4YTZiYTEyZjNmMTc3NWRiMTI0YzI4MDJhNDkxZDIwOGViNmI3ZGE3NmMzZDM4NDYxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzYWVjZTI3Njc2NmY0ZjYxYzY5NGY3Y2NjMDBjMzM2Y2JjZGUyNzdhNGMyZDc0ZjZlOWYzMjM2Njk0MDk2ODIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L225-L250",
+          "version": "repo-lines-v1:sha256:9a1cd01d3dcbcb496b416a4d49f1d5313ce47f041a52ea152fa30a9fcfbefc07:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZTk5NjNlNjg0YWZmMjliNzE3ZGYzMjkzYTU1N2E4NGQwYjVlMWRmMWE5OGJlZTk3M2VlZWQzOWNiYjUzYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjNiODU5MTRiMjZhZjlhNDg2ZjIxOWY4MmM0Y2U5MjZjMzY1NGVmMTU0NDY3ZmQzY2NlMGUxYTBjODExY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMzIyZWNlOWY5ZTliODQ5YThiZDg3MjRmZjg1ZDgyNmRjYjU2OGU4ZGU3MGFmYWI3OTAwYjNiNGQwODJjOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMmVjODFkZGI2MWZmN2Q3Yzg2NTc3ODc2ZTllOWU2NjFmYzM5OTQxOWU4NjdiYjkxNGIxZTg5YWJiZDkyYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_692cfbcf40c04e9a80c07af6127c3056",
+      "statement": "signInWithDeviceFlow requests a device code, opens the verification URL via an injected opener (NSWorkspace wired in AppDelegate), waits for a grant, stores the full grant including the refresh token, then validates the token. Generation counters make a stale or superseded attempt unable to write state, and cancellation (CancellationError or URLError.cancelled) returns to idle rather than failed.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L33-L46",
+          "version": "repo-lines-v1:sha256:6b8a710f5d090dc6972ffa72834291575c668c46ea320fc003b91d0b564dfd60:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWMwMzUwZWU5YzkxODZkZTEzZDY5YWVlMDNkZjM3OTZiN2U2ZTQxNWU4MTM2NmQ0N2Y1YWUyNDg1NTFhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhODQ3YmM5ZTY4NzQwMDgxYWFjM2M4MTdlZWMwNGNjNGIzZDAwNzIyMjA0ZDQwNWNmYTEwMjRhZDI4MzRkNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YTQwNTVjMTViNGU1MmMwMjhlMTVhNzM4ZTFiYmQ3NDdjOTgzZDY1ZTE0NDZiNTI2YTIwOWYxYjA4NTcxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYzNlMWYzNGZjOTg1MTQ5Y2E0YzBkMmU2ZDExNjFiYzVjMzc4ZTZkNTgzYTk4ODhjZDczOGJjMjM5ODllY2QifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L140-L205",
+          "version": "repo-lines-v1:sha256:f966dfe34165020712b9c485e38a4b85029a956bc2d777f502a5a04a3d8ca52f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjhmOGY2NTdmM2Q4ZjhkYzc3MmRjOWQ5YTRkMmUyODBhOTljM2FjMGZmNGU1YjA2NWY1OWZkODA2MTU2MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWMzOWUyOWExNGExNzM5NTk5OWU0ZGEzNDdmOTZkNWU1YzdiMzRlYWQyZTcxYTA1NDljM2VkZTk0NjM2NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTUyNTRiYjBkNGE5NzkwMGI0OTlhODFlM2VhNzMzZmRkOTMyNTE5NDZiYjQ2MTQzZjYwYWU1ZTY5MWNkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNDAwMTNjMzQ0ZDhmYWQzYjM4YmJmZGU3MTdjYjMwMDM4MjVkNjBkNWRmOTlkMTIxYTk4ODM1MmQ5NjY1NmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_172ad47f9d264240a87d4a447338d3f6",
+      "statement": "GitHubDeviceFlowAuthorizer.waitForAccessToken sleeps before each poll, floors the interval at 1 second, treats authorization_pending as continue, raises the interval to the larger of GitHub's value and interval+5 on slow_down, and throws expiredCode when elapsed+interval would exceed the code lifetime. Durations are clamped to one day to avoid Int overflow traps; terminal OAuth errors propagate without retry.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift#L28-L45",
+          "version": "repo-lines-v1:sha256:dd11a4625c4c6f07460e3e18458c2b2c65bacd52039c73fff7c4839c5c8784c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMWUzMDcwM2M1ODlhYzNiYmQxNmI0NGNkMTU0NDMyY2UwNjZkOTVmNzkwNmUzYTdlYjA2NzY3NzVlZWE2MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOTVhZTIyNTRjMDAxN2YxMThkMGM1YjkyYTJlM2IyZDM4MmIwODc3NjllOTBkZmZiYjZkYWE5ZTcxYjFlZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhYjYzZWVjNGYxMDFlMThlNzg4YjZiYTBmZDdkNGE0NjRkYTljOTMzZGE4N2FhYTA5YzFkNzJkZjcyYjE4Y2YifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift#L395-L484",
+          "version": "repo-lines-v1:sha256:528ea94079c380cf591238189bb8518fda8f33aa02f68a6575387b98f879ee7a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMmY5NDE2YTk4NTkwYmRjZDU1MGQ3NTEyMWVhN2RhNzAzMzA4YmIxNmE3ZDhmMGY1M2U0ODkwODA1MWQxYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZDdiOTNkMmEwNDY5MDgwZDBhZDBhZDhhYTZiMDlkZDc2NGRiM2QxZDNlYTI5ZGY2MzU2OTM4NTY5Y2RiMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/DeviceFlowAuthorizerTests.swift#L45-L190",
+          "version": "repo-lines-v1:sha256:e11bbb948eb6c187308ff07e3bc7bc59277004e637b4d7222f5993a903935ef0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjZWM1ODgxYjM5NDRjMjEzNGVmMDEyMTZlZDZmMDI5MGFhNDUyZjBlMjNlZTE2MTNjM2RkN2ExN2ViMDc1OTVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNWIwZmQ5OWI2ZDhjZGU3YzFhYTRmMGZmYzQxNTk5NTA1MTU5OTIyNDM5MTY1MjU3Yzk4YTRjNTAyZjYyY2Y5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MjdmYzMwZWQ3YTc3YmNlZTlhNDhlOWQ2ZmJjNzYwNTBiMDM0ZGE4ODhlYmU4YmUzNTdkZTFiODMwZmY2NmI5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_080f37c1a11d491481302204daa69d05",
+      "statement": "GitHubDeviceFlowClient posts form-encoded requests with Accept: application/json to github.com/login/device/code and login/oauth/access_token, decides pending/slow_down/errors from the response body because GitHub answers 200 while pending, and accepts a device authorization only if the verification URL is https.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift#L155-L290",
+          "version": "repo-lines-v1:sha256:942da7fc7411fff32801ad775ce4d8483703f623316714677151e4b91c648c10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3MjY3NjE1ZmIwZmUwZmJiMjg0Y2QyYTU2NWU0ZGQ4N2Y3ZmM4NzU1YjMzMWJmNDFhMWU1M2QzMDE3MDllMTEyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzY2IwMmUzZmM0NWQ2YWQ5Y2NkZTVhYzAyOGY2OTlmYzBiNTM2OTdkM2ExMjMzMmU3NjVhODRiNWVmOWI2ODQ5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4ab6a0c5f3e45588e4b3eeee14ea41e",
+      "statement": "DeviceFlowError maps GitHub OAuth error codes (expired_token, access_denied, device_flow_disabled, incorrect_client_credentials, incorrect_device_code, unsupported_grant_type, bad_refresh_token) to user-facing messages that Settings displays as the failed device-flow state; an empty GitHubOAuthApp.clientID makes sign-in unavailable and leaves only the token path.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L215-L250",
+          "version": "repo-lines-v1:sha256:38beb8b6f06025746f6e6650a3bb5a6d2a8687a2d0c06e407146cb2091eb67f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZTJhMDFkNGMzZDkwZWVhYjkyOGYzZWRhN2NmNTVmYjJlNmYwN2Q2ZDUwZGVjZTIxNDEwNzYzNmZlOTI5NGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzN2YwZTMxOGM3NjgwODU5YmUyYWQzNmE5MTYwMTk2OWRmNzYxMWI0ZTA0YzE0MTQ4MmY5NGEwZmQ0M2U0ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwNjRlMjhlYWIxNmRkZDg0NDJiNDE1YmYxYWFjNTU5MGE5YjdhYTVmYjAyZWI3ODY3MTJiOGE5OWRhODM3NmQifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift#L1-L28",
+          "version": "repo-lines-v1:sha256:845268257c6d0faad4f33ca8317f778c8d76bdb39fb34e1f6378b0aff6383e4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MGM3NTc0NmFhODVlN2RkMDZjMTExZjUzOTRhNzJkNDAzZmUwNGY3NzBkYzI2ZGUyOTA3ODkyOWZmYzk3MDYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift#L68-L120",
+          "version": "repo-lines-v1:sha256:014d89aa867a5f95d4077664d2e2479c3371185bbe43601cd84d2a47371dfeac:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2FkMzJmYzdjY2U5ZjE4OWMzZjY1YTljOGFkMzBhYTE2NzRmNmI2ZmQwMjg5YTNjZmNlZjA5MWNmMzJlMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZDZiMmJkMjBjZTRjNGQ4NDYzZDJhMmJkZjk3YzBhN2I1YzU3MmRhYzVjZjEyYjFlYTEyN2I4NjJkOTYxZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MzE2ODkwYTQzMzYxOGJiYmJhODhjOWFhMWRjYzU3YzA3YTE5ZjQ5ZThhOWRjYTA5YTgzNmZjZWIyOWI5ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6db89bd4867449cb244aa23df7d2f28",
+      "statement": "KeychainTokenStore persists access token, expiry, and refresh token as one versioned JSON generic-password item (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly, legacy account name), so a refresh replaces the pair atomically; the reader also accepts legacy bare-token strings and refuses unknown JSON versions.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubCredential.swift#L55-L120",
+          "version": "repo-lines-v1:sha256:2213fb5a5f4bec2b262d7b555560c7a6eb800ea1693c38592ad8490e547957a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZDQ3MzBkOGQ0ZjI2YmRjMWU3MDBkZmFmYTFhZWYyNTAxN2EzMzUxZWFkZTE1ODI2MTQ3ZDFhMGM4N2MwMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYzc2YjQ1N2RjMGQwYmNkMTdlYWFjMTM3ZmE4YTE4YjBhNGQ0YjkyZWExZGMwNzI3NGNkYTEzNjM1NTRkMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNTUyN2Q5NjUxMzhhZGE3MmI3NDE2NTc0NThlNDIzYzlhNWYwOGFiNzFiODEzMGQ5ZjQyMzM1Yzk2MDNmMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlODYwN2ViN2QxM2Y4ZDg3YzZjYzY1YjFlMTUxOTg0ZjNlMGU5Mzk4ZTRmOTdkMDNiYmJiY2IzOTMwOTk0MzgifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift#L1-L101",
+          "version": "repo-lines-v1:sha256:112b3f10e6801def833f703df6d69f1864011be5648aa9a6c50152a44c30bf96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZGE5Yjc1ZjY0YjEwNmViNTQ0ZGUyMDFmNTk5MTIyZDc1YWJjNDgzYzViMTU2YmJhNmMwNWMwZjk1NmRiYzNjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c40be225376464a86d2411a9617cb6e",
+      "statement": "Request paths obtain tokens through SettingsViewModel.freshAccessToken, which renews a credential expiring within 15 minutes, runs one refresh at a time, adopts a newer Keychain credential written by another app copy, retries later on network failure, and sets isSignInExpired only when GitHub refuses the refresh token and no newer stored pair exists.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L98-L125",
+          "version": "repo-lines-v1:sha256:4043c41cf73bea1712ebffaff1c0998b81a396f460f6f3ea7307a7f9365b7f5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMDNjYjVmOWExY2MzMzNlMTFiYjNjOTQwZmViNTM0MDU4ODJkMmYwYWVmN2RkNTM1ZWQzMDRjM2Y1OWIwMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGMwMWM1ODFhYjBmYTkxZDhlNGZhM2ZmMjM5ODU0ZDUwYmEzOWExNTI2NDEzYmJlMmVjMjhiMjNhMmI2NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ODBmZjllZGNmNTdiZWVkMmFmN2M3MWM2ZmNlNTM5M2RhZmU4MWMwNzJhYmYzODIwMGNhNmMwZjFkZDVhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlOGUwN2E4ZDljODE0NDJkOWQwMjU0MzBmMGU2NzYwMjM4ZmYwZjE0MGQ0YzY1ZmE2YWY2NWZhNjFkZjg1YTgifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L252-L370",
+          "version": "repo-lines-v1:sha256:da9f009dc0f4cf6db6d691b80c7a6239963ad7835d130c80a01843437576c055:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNWVkZTkxYjU4OGI0MDAxMTA1OGRkNTUwNjgyMTc3MTU2ZjMyYjMzOGQ4MGU0YjNjYzZhYjM1NzZlZTFhY2U2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZGRkMmM5YWVjZjEzYmQyYmU0NjYyOTg2ZmZlZmQ0OTA5NjMzMDI0NmIyYzNmNzE1NjgyNWEyYWUzOGUyMDUwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiODQwZTI2MjdkYTZhNDMyNzdiZDliZTViMmEwZjdhOWQ2YmI1NjI1NTlhNmMyOWU3OTAyOTg2YjY2NTg5ZmJjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_72c7f36b1deb4b74a3e4938029c94e28",
+      "statement": "The advanced pasted-token path saves a trimmed fine-grained token as a credential with no expiry or refresh token and validates it against GitHub; the advanced controls are disabled while a device-flow sign-in is in progress so both paths cannot race over the Keychain item. Fine-grained tokens cannot reach user-owned projects, so Today and the menu bar count stay off.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L296-L345",
+          "version": "repo-lines-v1:sha256:1691972b55c52e7bb73122dcdd82d6d438b84e210e9fe6e7184f44568c51143c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NmFhZDk2NzJhOWYyOGE2ODE2NDViYzc3NjMxNzJhN2JiNTRhYTE4YTljNTMyNTE5M2I2ZGVkOWJmNjdiNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZmE3YTZkZDljMmYyODFlZjBjZTk0ZTYyZmUxNTMxZDQxN2QxOTMxNjI1Y2I5NmU0YjU1NTYxNzRlNWQ4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMWI1YWJkYjcxODNhNWVkODIyYWU4YWQ2NTY3NDI3MmJlZDY2NGRkM2IzZTliMDUzMWI0NjgzMGQxZjllN2UifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L212-L224",
+          "version": "repo-lines-v1:sha256:b04525b2fadaecaa8c5533742cae473ba287f41634c15b8668abd36388e206d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDE3NDA5ZmIzOTYxM2E3OWU1ODYyZjA0NTI2NjY1MTkwNzEzNzVmMWUzNGU0NWQ2MWM0ODBhNDY5NzExYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YjU1MTg3MDgwNzQ2NjBkNzAyMjdhMWQwMTFhYjMwMmRmMjhmYjdhYTk5NjA3YzRkMGUxNTFjYTQ3YmQxN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NzgwY2I4YjYwNzE0YjgwMWNlNGQzNjdjNDNhMGVmZTc2OTM5MTFkMzc3YWVmMjNiNmUzMzViOTI3ZjgyNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMDg0MWVmOWQzY2EzMmY5OTlhNzUwODg2ODEyYzgwZDQ3NmQ3NmViZGM0YzM0OTYyZmI3NTc4NzczNzY5Y2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82c59b64c4db4ecda6998e9139142a60",
+      "statement": "signOut abandons in-flight sign-in and validation by bumping generations, deletes the Keychain item, clears in-memory credential state, and calls onSignOut, which AppDelegate wires to taskListViewModel.clearCachedTasks so the previous account's tasks do not remain; if the Keychain delete fails only persistenceError is set.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L42-L44",
+          "version": "repo-lines-v1:sha256:104613329034ccbd8ca47b6b0718b5f6f956dc4f08ec80a472be21f32ed40633:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZkNGYzY2Q2NGM1YjllZWViNTlmZTU3NWU4MmJjNjEwMGU1MzlkMzQ5NjE5NDRkMGRmMjgzN2Q0N2NhY2RlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRkNjgwYjdmNzIxODVhOTMzNmVjODJmOGJiMDYzZTlkY2I0ZWNiMzdhYzVlMWZkOGE0MDlmMDA2NmFhNDdlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkxOWYwYWIyY2JiOWZhNDRmZTgyY2Y3NzhkNzM1ZjFhOTVkNGNiZGMxMTNjNTQ1MmI3NWJjYmJmY2QwYjFmNyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L430-L455",
+          "version": "repo-lines-v1:sha256:6a2c01c09ac7d965b653b1ac3a2b77cf810a3d8bcd430a288cdb7afeef3850d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDIyM2QyZTUyMzBlNmQyNjgwNGVmM2I2ZGJlZjliNjQ0Yzc0ZTFhMGI0MTU5OTcxNjZiMGVjYzU3YmIxNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4NzUyMTYxYjliMjk4MGVlNGFlZDA3ZWY0ODlmZTZjMDE3YTQ5NjcyZmJlZjRhN2U1OTJhZDY0NWYxZGE4NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMzExZjdiNmM3ODQ3ZWY5ODc0MWZmZDdlNGZjMjYxMjc0NGIyOTE0YTQ3Mjg0MGQwM2U4YzJjYmI4NGJiOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Y2M4MzY0MGExNjIzNWIyZWIwNDQ3ZmU2YmVhZDczNjZmMWUxODQ4ZTljNzU5MzZlZmMwMWM1MzY2MWYwOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28192f248b8b4dd79bdab8f6df0764df",
+      "statement": "The Settings window re-runs refreshSignInState each time it is shown, which refreshes the credential and then validates it, skipping validation when the sign-in is already expired.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L66-L74",
+          "version": "repo-lines-v1:sha256:75b4a8db9e42811cead9112e0c492a143c916b0eeff5090eea6d6621f26b7e0b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U5MzFmMjgzNWQ1ZDFhY2MyZjg5MWY0YjE1MTA2OWNmZjlhOWRhYmZlNTVkMGI4M2Q1NjJkMGIyNDJjYzNiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JkZDYyNjc3MTg4MzA0OThiNzliZjA5NWRlNjgzODRiYmJkZGM3YTdjZGIzNDI3NjVlM2Q0YTRmNzZhOTk5ZiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L207-L220",
+          "version": "repo-lines-v1:sha256:36145940a0d2893c07146dafd4d7b958a3858b75a90fd53c1863b5308a10f2ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OGVkZGQ4Y2IzYjViOTM5YmY2NjFhMzkxNjZiYjJjODYyZTIzYjNjZGMxYjI2OGI4NTc1YjM2YWJjYWE4NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjYjZjNjkyOTVlODk1MmY0OGZlN2RhY2Q2MGU5ZmQwODlmZjVjYzVmMzU4NDBkZWYwNTc0MjExMjJlMmNlNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYmM5M2RhNTNhZGY3NTc0ZmI4YjQ0ZjkzNWE1NzllMDk5MzM0ZDdiOTFiMWRmZTk1NmFmNDQ5NDBjNTM5MmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

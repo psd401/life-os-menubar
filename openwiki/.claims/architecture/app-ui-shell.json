@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:10182200d2fe7cf0fef43270dfb132b00093512deb1ddf2394fbeef6c1ab496e",
+  "claims": [
+    {
+      "id": "claim_404954e218d64929a0ffd619ec358268",
+      "statement": "The App target splits each surface into an AppKit controller that owns the host (NSStatusItem, NSPopover, NSWindow) and a SwiftUI root view that observes Core view models; views hold no business logic, and any needed logic belongs in a tested Core view model because the App target has no tests.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L78-L84",
+          "version": "repo-lines-v1:sha256:595e0db67334c3123eeedd5c560f42ce89f072a65152894058b06ce319953a66:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFhMGIwYTBlZDQyODkzNDI1OGI1ODRiNTIwM2I5NTYwYTA4ODQ1ODkxZjlmZjMwOGYxNDFkNmVhMDI2NDdmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVmMzE0MTBjNjI3ZjI5YTQ0NjdmOTM3MGQzYjJmMmNlOTZiNTQ2MGIwYTVhOTFkNGQ4MGRjM2VmNzU4MzI0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE2M2NjN2ZjYWI5YzNkN2Y3YmNmMzI0NTM3MzQ0ZjY1NmRhODc3YmU0NzFkMzg1MGVmNzIyNGQwZTY0NjcyOSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelController.swift#L15-L36",
+          "version": "repo-lines-v1:sha256:68adf659db6adcfa1e725aff4f218f309d634588f0aae136c161afec53d1b3f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ODEzNjA2NGNmYjcxNDJiZWE5Mjk0ZjM0NzZiYWRkYWRlNjg3OGFhYmUyYzk5MWRlNTA0NWY4NGRlMGM2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYzY3OTVkMmM5OTQ3Y2NlOTYxZGNiM2IyNWZlMTdlNWE4MWI1YTc4YzVjODZjMzA4ZGE2NTcxZGZjMWVjYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5Mjc1NzIxOTYyMmZmMDdkYWMxZGY0YjY0NDkwMDliMzVhODVkMmU1MzIxNzIwNGRiOTU4MDk1NWRmZjRjMzcifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L6-L71",
+          "version": "repo-lines-v1:sha256:aebd32d876a493836774b8628ceff018c6e4cb3d5b17661055a83eca148f523c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzUxNDBlMjZlOWM1YTE3MTFkNjQ0NWExOGI3ZjRhZTIwMjJmOTkzZWY2Mjg0MDc1NTQzMDFiOTZlMGRjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MWY3ZWFhYWUxMDQzNjI5ZDliY2I3OTc4MTc3MDlkYTZjMmYzYzVmY2QwYTdiNGJjZWQzOTNlNTcxZDllN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NjM3ZTAwZWMyNmFkYjIxMDdjYWEyMTVlZWFiZWZhNTQ1NDZiOTBjYWMyNzJmNGYzMWNlOTcyZDEzODYwZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjY5Y2E5MDBiMzdhY2M4NmRhZTE3MDE5NThjMzE0ODhmMGQyMmNmZjgyYjcxY2Q0ZjNkNzI2NTQ5NTlkMzIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L7-L38",
+          "version": "repo-lines-v1:sha256:f3729b68be645e3715a47326d1d394394bbe67224a5662f6fb08abfd3670d170:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MmQzYzc1MjQ3NzYxODM3ZGIxYmQ3ZGRkZjJlOWRkZDE0NmUyNTY2ZWIxM2JlOWUzNGIyNTY1YjBmZmRhYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTA5NTc5OGMxYThhMjBjNzVmMjg4YzY1NDRiMzgxMDFlMDg2MWIwOTRiY2M1MmQ3MmE4NDhiMjM3YTI0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjOWJkMzZmMjc1ZjA1NTRjOGMwZDAzZGQ3YmIyOGE1Y2FiZTc1YjQ0ZTljMmQ5ZjJkYTA3MjI2NWM5ZmZlZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwODhmMGZjMDJjZmVkN2ZhYmUxOWY0NmFiZjYxNjBmY2I1NDAzYzc2YTdmZGRjOGQ5YjEyNGQwNDg2Y2RiMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a45674451f64058825f231f116a1dc3",
+      "statement": "AppDelegate is the sole composition point for the UI shell: it sets the accessory activation policy, builds the view models and controllers, and bridges UI events to Core through closures (openSettings, quit, onPanelOpen, onCreated, and an NSWorkspace-based verification-page opener), and registers the quickCapture hotkey to call showCapture.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L12-L113",
+          "version": "repo-lines-v1:sha256:2befe8c4c11611a231d74134169416873f41cd3a052762b1342d1ce2f0465443:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkOGM1NWJmYTVkYjQyYTlmYjkyMDBiOWU4ZmNmNTJjZjE0MWI2ZjRhNGUyZGIwZGI4MjBlZGZlY2U3NjA4MzBkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNzZiY2FhNGJlNzBlMzZlMGMyZGM5YmUxZGY2ZTVkYzZjZGRkZGVkOTVjMzk1N2IwZDY3NTUzYzY5ZWQ0YWJhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyODRjY2E0YWUzZjdhODQ2ZDMwYmU2OTcxYzIxZTlmMmUxZDYzNjY4ZWJkMTg5NGFiNDFmOWUwYTJlYmQ0YjUyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_da2200c2bf0748b38373234591dc96bd",
+      "statement": "The panel's inline composer and the hotkey capture window use two separate QuickCaptureViewModel instances sharing one GitHubRESTIssueClient, so their drafts are independent and opening the capture window does not wipe a half-typed panel title.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L55-L74",
+          "version": "repo-lines-v1:sha256:faa9be5827e51ec38525f947d3311797638233296e4d02725a69333931aa83bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjQxMDdjY2EzYTdiMjcxZjA5MzcwZTAyN2Q4ZmEyOGMyMjQ4NjFlNWZmMThmZTkwZDgwZmZiODRjY2JhYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZjAzNTBlMWQ1YjVjNWU5YjQ1MGRkNzlmYTk1ZjA5ZGMzYmRlMzhjMTEzYzQzNTkxOGJjNDkzZTI2ODcxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwZDc2YjYwMTk1OTRhY2Y3OWMwM2RiNDUwZjkwYTEyY2Y1ZWRlYjllNmQ3MjMwYjEzMjBiZTk5ZTU2ZmM4OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a25a1eb83fbc4c1696239cb596ff6657",
+      "statement": "The status item badge is driven by TaskListViewModel.menuBarCountPublisher combined with the menu bar count setting; StatusItemController de-duplicates identical count/kind updates, switches between square and variable length, and sets an accessibility label naming what is counted. Today reports 0 without read:project and the count ignores panel search and filters.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/StatusItemController.swift#L8-L67",
+          "version": "repo-lines-v1:sha256:814788729661c12960920a0b471b97a0c0f95279bc7e6e114a6a873d9016ad51:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZmJjZWUxYmI4NDFkZmNjMjNlZjZiNWFmMTFhYmIzZjQ2NTMyMTBhODMwYTI5Y2RjNzBkZGM4YzhkMTE1MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNGUyYzBkNGM3MGRlN2RlOTliOWE4MjhkMmJlNjc1ZjNkMmQ4Yzg2NGQyYWU3YTBkMTlkOGE1M2M3NTI5MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhOTE4ZDYzNTBiYTQyZjlmMzA2NjI5MDI3NzdkN2RiOTViNWI4NmJmYjI0NTMyNGI2NjllN2JmODNmMGY5YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NGUwYjQ5ZTgzMjVlMzU1MzQ1M2FhZGZkYWVjMDU3MzhkZTFjZTdiZTY0OTI3Y2Q5NjA0YWM2MjE3ZDE5NDYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L46-L96",
+          "version": "repo-lines-v1:sha256:f83fa244243999e31d7d6f18fd4d7f1d8b58bdf4d037d4e47ff39f0649091468:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYmRkOTRjMWUzNTNkZmEwODAyODMwYzIyZTNmMDEwMWVjMWY1NmYyMjZhYTljNzJmYTQ1YzQ3NDM1NDA5MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDk2YmQxYjNjZDBkZGQxMjgxNGYxODIxZjFiYmI4YzFiNjI2NWQ1MTNlMjMwYWMzMTkxODJhYzFjMDdlMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ODAxZWYwNmExMGQ5MGViYTFjOWE4YThhM2RmOGM2ZWIyMzQ5YWIyMjVjZWYxOTFjMjZlMDllYTY5ZGZiNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMDQ0Y2JlODU0NmVmZjhmNTk4ZDQ4MjA4YTdkYjg1ZWM1YmUyNmE3NjZjMTVlODI1NTlkZmJmOTgzYmVlMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b13fa4357b9482fb642064c457f9dd8",
+      "statement": "The status item image is a template image drawn by StatusItemBadgeRenderer (checkmark.circle symbol, or symbol plus a pill with the count capped at 99+, number cut out via destinationOut); it is intentionally outside the Nexus palette because macOS tints template images and the black is a mask.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/StatusItemController.swift#L69-L148",
+          "version": "repo-lines-v1:sha256:0f12b5c0028ed0522adf9daf16628927735982c35195043e7677283b1ae2a415:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NWMyZjc5ZGVjNzY2MGU5MDBjZTE3ZmEyMmQ4ODcwOTRjOGRkMDBhZmYyMjk3OGQ3NjllZjVmMDAzZDQ4MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0YzM5Y2EzNGVmYjg0MWQ5ZjgwZDZiYmFlNmM0YTliMjRlNzhjNzFkMzY0ZDU1YTE1ZjI3ODJiODk3Yzc0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZWExMDQzNDAyMjExYTM5NWFiZDczMTBkZWNlMzEzMjljMzg2YzYzMDBiZGQ2Yzk2YzQwYWEyZmMwZjE4NjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a24287ea971431fac0039971c22f7ad",
+      "statement": "PanelController hosts PanelView in a transient NSPopover of fixed size (PanelMetrics width token by a 620pt height), toggling it from the status button and making its window key; toggle returns whether the panel opened, and only an open triggers onPanelOpen (title focus request plus refresh).",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L89-L97",
+          "version": "repo-lines-v1:sha256:c7aec8d3e2fcc32bcbc698bb8751400e100851490f65e955722bd3d28f4c9c89:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ1OTczOWU4MzYzZTc3ZDc0NzM4YTI4ZDMwYWQyYTM3MmFhZDI2YzBmMWU5ZGQyZGE5NDlhZjNmOWE5OWEzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI3NTQ1MjA5ZTNlZDczNWQzYWI4ZDEyYjE1Yzg0Zjk3MGMyNmEzMTA5NDc1NjY4NjQ2MTNmMTJmMWEwMjlhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VjMDY0NjA1MDIyZGU5ODQzYWNjNDNkMzhlNGI0ZjhlMmNjODlhYWY3NWIwODZiMzUxZTA5ODRmNTYzMjk5OCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelController.swift#L5-L48",
+          "version": "repo-lines-v1:sha256:80f7acaebca434b864dff538825a25831a9b2b48f6716e5c43020f53b8032644:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZTU3ZDQwMGNjOTY3NDk1MmE4ZTA1MGFlYmQxMGQ0MGE2YTVkNjQ3MDMzYTBkOGI5YzkyMTY1NDUwZDg2MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NjM3ZTAwZWMyNmFkYjIxMDdjYWEyMTVlZWFiZWZhNTQ1NDZiOTBjYWMyNzJmNGYzMWNlOTcyZDEzODYwZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/StatusItemController.swift#L38-L42",
+          "version": "repo-lines-v1:sha256:84e811bf8cd4fc8a2368c98885f6f903fa9d2f7647c843ca4595bb8a740b3cda:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I2OGI1MTUxMmQ4YjFlNGYyNzY3ZTIwMWI0NTFkYzVlYjRiYzM1NTJmODQ2NTA4ZmExY2JmZmVlMWI2MmExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBiOTc4OTEzM2Y4ZDE4ZjgxNWNiODAzZTg3NzBkMmM2MjE5NTFjNDgzY2ViOTU3MWYzNGUzNjZiYTM3ZTAxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU3ODNiYjRkOTAwYTlmYTliNjQ3ZGUzZjczMzAzMzNiOTViZjkxNDVhMjlkMWVkZWVhZTcxMzk3MDMwOTdkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU3MWJiMWU5NmI3MTc5NmY1NzIxYTBmZWZlNjRhOTU2ZDk2MTU2NTFiMzA1ZDI5NmNlOWQ5ODkyNzM4YWFjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b48ddd6ccafc4f83bcc637676c70f461",
+      "statement": "Because NSPopover reuses one hosting controller, onAppear is not a reliable panel-open signal; the composer refocuses its title field via the QuickCaptureViewModel.titleFocusRequest counter that the panel bumps on open.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L291-L295",
+          "version": "repo-lines-v1:sha256:b94b9fb8f8621ed752616f980586e38c2f25cf2aa48add75917cc4bea4ea1761:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2MzZjMmYyYmM2YmVmMWE1OTNiNTFlZThjNjk2ZjBmYTU2ZjQ5ODU5NDZiZjYxMjI3OTM5YzhmOGFhODI3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyZmU2OTU2MzNlNDRkZmQ1OWE3NzM3MmNhN2Q4ZGE4YTY5MGQ3OTEzYmU2Y2VlN2ExNGEyNGM1OGM4Y2VmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4MzE4ZjIyYTY0NzlmYjlhZDFjNjM4NzA0YjcwYTQxYjkwYTk4YjRiZDg5YzU3ODIxYTU1MmNmODBlY2EzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUwMjgwZDQ1ZjNmZTM5OGY4NjNmZDQ2MTEzY2JhYzcyYjIxNjkwMzE1MDNlOTBjNzJhZDA0ODIwZWRkYzMzZCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L54-L56",
+          "version": "repo-lines-v1:sha256:0bc199048fdf0479afb36396b2b9be2056742927116960217719c69c93ddb6f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhMWZjNzUyMjE2NzQ3NDQ0NGNiNTMzYmExMTlkYTZiM2RhOGZjODM3YjNiNDIyNWIyNjMzYTkyMmUzMzRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNkOTRkMDk3NThiNzNhZTk1N2Q1MTE1OTIyMTUxNDA2NWFlMWUwMzVjOWVlMWZkOWEwYjY2ODhjMzdhYTA4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZlYTYyNzNhNzYwMmQzZjdiNDJmZjQxM2E0NjU4Y2U1NTY0ZjIwMjFkZjIyNGY0ZDYwYmI4MWQ1M2Q1YzRmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d30df920efcc44b8b12ea0f4eaf1915b",
+      "statement": "PanelView renders exactly one of three states: a repository-setup card when no task repository is configured, TaskDetailView when an issue is selected, or the task list (header, inline composer, All/Today picker, search, filters, notices, sections, footer). List data, counts, and messages come from TaskListViewModel.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L5-L145",
+          "version": "repo-lines-v1:sha256:871b3aa0a604a89e091663d298a67382aa4ad6e8ac2bc10cfba0ea4677808c85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyY2JiZDBhNTg3M2Y1ZWJjNGI4ODMwYmYzMTJjYzk4NmZiYzUyNjVkNjg4MTk2NDhmMjlhZTYzYzA0ZjdmZmViIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmY2E4NzBkMGRlYjZiMjdiMGRjMDRiODJiMjQ4ZmJlN2RiN2RmMTI3MTkzYTBkYWEwZTNiZmNiNDVjOWM2M2JmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3NDY2NzhjYmZiYzI5OGQ3MmM5N2NjYWJmZWNmZDlkNTRkYjAxZjNhZTEyMTc2NTgwNGNlODk4NGZmYjQ4YjBmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_612522486a6e45f598b12a48d80f96b6",
+      "statement": "The panel's inline quick-add composer is title-only so created tasks carry the default contract labels, and reports success inside the composer rather than revealing the new row, because the row may be hidden by Today mode, search, or persisted label filters.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L211-L295",
+          "version": "repo-lines-v1:sha256:0cd70f6dbc817b19dc9ccc61701d3b5f72b87c3c2cf0a3ff638199f976154d53:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZThmZjc0MDg2YmFmN2M4ZWFkODBjMmM0MGE5ODYxNGMxZTNhZDdlNzI1MzY5YWVjMWY5YmIyOTVhZmY0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MmZlNjk1NjMzZTQ0ZGZkNTlhNzczNzJjYTdkOGRhOGE2OTBkNzkxM2JlNmNlZTdhMTRhMjRjNThjOGNlZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZDQzYzY2MDQyOGVhYTNjNDkwYjAzZmE0NTBkNTk0N2RkZmU3MjA4MGYxMmFjOTQxY2M3MGEyZmVlZmI0N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MDI4MGQ0NWYzZmUzOThmODYzZmQ0NjExM2NiYWM3MmIyMTY5MDMxNTAzZTkwYzcyYWQwNDgyMGVkZGMzM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eca68d7ff861408381aaf0f607a39c67",
+      "statement": "TaskDetailView owns a TaskDetailViewModel, fetches a fresh token per request through an injected tokenProvider, performs status, priority, label, close, and comment mutations through the view model, and pushes each updated issue up via onIssueUpdated, which PanelView forwards to taskListViewModel.reconcileRemoteIssue; closing requires a confirmation dialog and returns to the list.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L18-L35",
+          "version": "repo-lines-v1:sha256:c57fc602111751ae8b2ae488450af35968ac337bbe69ef61886ec424030e61cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNzFhOGQ5N2QwNzgyNWQzMWYwZjMxOTU4NzdmOTkzZmExMjc1M2M0NDBiNTk2YTc4OTcyNmZiNjM5NGJjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZGYzZjI0ZGUyMmU4ODNmZWRkMDQ2YWIyYTM3N2UxZDZlMTI2YzcyMGZiZGJiODBlNTdkZjJhODk4MDg5YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0OWFhMDU0ZWRmNTI2MjlhN2RjOWM1OGFhYzZhOGQ5YjE3MzE1ZDFhMmZiOWQwYWFmZjYwYzVlNjEyYWQ2YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNzY1NDAxMjhjYzRkZTZmNzk5ZWJmNGNiODVlN2MwZTQ4NzJkMWFjZmRiNjBkYzI4NTdhYzA4ZThlNjE3MTkifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/TaskDetailView.swift#L1-L88",
+          "version": "repo-lines-v1:sha256:0c12363b8d269e504976f2693acc1d3247b70ec5c90c62de424b5e3e74666802:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZmRiODA3Y2QyMzZiYzE1ZjM3ZWFlNTIxMzFiN2Y3MDBjYTAwOWJjY2UwMzA0NThkM2JmN2E4Yjk2Njg1ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MzEzYzk2OWMxYzNlOGFiZjA0YjYzOTFmMThlZDFkNTAyMjZkODg1OGQ0MDk5OTUyYjY1NTRmNDJlYTZjMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MmMzNjI1MGZiNTI5Nzk4NTIyY2VlMWNjZDUxZjc3YmU5OWM5OTk3NzIyYWY1YjE3NDY5YzZlZmFkNjA5ZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f4c3fbec2cc46ba90c8629af4eafc0e",
+      "statement": "SettingsWindowController builds one reusable window; showSettings temporarily promotes the app from accessory to regular activation policy, and windowWillClose restores accessory only if it was the one that promoted it.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L44-L82",
+          "version": "repo-lines-v1:sha256:e53b2d56667d7b6ef60c29dac8d7a40b5a227ccc19330f4024f401b2ca46324a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MWY3ZWFhYWUxMDQzNjI5ZDliY2I3OTc4MTc3MDlkYTZjMmYzYzVmY2QwYTdiNGJjZWQzOTNlNTcxZDllN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzOTc5YmUwMWYyMGJjYWQwZDA4ODhhYmIwYWQzNzhmZjlkMGZlYTgxNjc5YjIzYzkwY2FiMTE4ODA0NDA4NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d572b03fd9a4ec4898249a9dc8f8f72",
+      "statement": "On each showSettings, the first responder is cleared asynchronously so the shortcut recorder is not auto-focused (a focused recorder would capture the next chord as the quick-capture shortcut), and refreshSignInState is re-run because the hosted view is built once and a .task would only run on first open.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L52-L78",
+          "version": "repo-lines-v1:sha256:7967b539548beaebba98b46ada84231bdd631699bf3e1111c955b77bb3a493a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDE3NDA5ZmIzOTYxM2E3OWU1ODYyZjA0NTI2NjY1MTkwNzEzNzVmMWUzNGU0NWQ2MWM0ODBhNDY5NzExYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1MmMxNTA1OTRkMjNiZDlmMjZiZmVjZjNmNzY3NzI2ZjE3ZjU2M2Y4NWM5MTRiZTU5NWQ3MjM2MmM4NTYxMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTk2MTQyYmViMDA1NWUyNGEzZGNhZmU3ODI3Y2MwYTM5Zjk3MTM2ZThiMWEzZThjZmVmN2U5YWZiM2EwYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f8639bfddee4877a80582943547c035",
+      "statement": "SettingsView renders GitHub device-flow sign-in, task repository save-and-validate, an Advanced token entry disabled while a sign-in is pending (both write the same Keychain credential), and General settings including the KeyboardShortcuts.Recorder for quickCapture, menu bar count picker and launch at login; leaving the view cancels an in-flight sign-in without touching stored credentials.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L206-L380",
+          "version": "repo-lines-v1:sha256:7d3c34179f6cd54d88a1e215cf7a9f3f55c75fc5023eef9632eb1530f535df42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4MWNjMmJmOTBkZDJmOGQ5MzRkM2MwYTMyMThkYWNkYmFiNTAwM2ZkMTBiMWYyMjU2MzkxNGIyZmZmNjI0NDY4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNGEwYjk3ZTJhNWI0MDUyNTJjMTM4MjQ4NjE0OGI2MGNkNWEwYTVhYzlhMzg3OGMyMmVmYTA1NjA3NjQ0ZWQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5YTIyOTAzNzZiY2EwMWIwN2RiNGRjMTkyMmE3YmU1OWUxZTAwN2E0YzVhNDI3ZjNlYTVkZjg0YmE0MTljZGJlIn0"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L24-L205",
+          "version": "repo-lines-v1:sha256:bf025fb581d0309ae6d3a8e258f571ff7e868a68c584bcf3cb098928ba540135:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZjg2MTg4MGYzNTBmZTRjNWI5Mjc1ZjU1ODA1NGIwMWU0YWUxZDk0NDhhNzA1YzAxYmVhOTVjZGIyODk2MjVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YTc0NTYyNzUwNzg0ZmM0ZTAyYmI4ZjZhZDU4YWI3MjZiM2EzNWUxNDA0MjNjNjY5OWM2NDA1OGUxYTc4YjlhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMDlhN2E2ODdkYWI5Y2EyM2NkMDFhMDUzYjc1MTQzNTFjMzkxODdlMzNkOWM2MzRhOGY4NTcwNzI4ODY5N2NiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4016f893d4542c2927107dd0022603f",
+      "statement": "The global hotkey name KeyboardShortcuts.Name.quickCapture is declared once and shared by AppDelegate (which calls QuickCaptureWindowController.showCapture on key up) and the Settings recorder.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L99-L101",
+          "version": "repo-lines-v1:sha256:e92378c238ca819d9b836afb0a836e52c31e69508853e7bfc4173d9bdf12c4dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIyZWQ2N2MxYjNiNWVkMTZhZDk2Y2EwNGQ2YTQyNjIxMjk3MjM3Y2E4YTI2NThhYjkzMTk4YWRiNTE1ODRlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVhYjY0ZDdjY2Y5MGUxNGE5NjVkOGY2YWViN2M4ZGIyOTQwNTEzYTkwN2MwNWJlMTQyNmEyYzIzMGJiNmRkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlYmJlMDQzMTU1YTQ1YjJiZGMwMGFjYjI4NjdmMzgxZTM5MWU2MjZjZDBkMTVhYWQzMGJmOWU4MDNiOGRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGI3ZDI3YmVmZTU5MjgxY2IxMTZjZDRhYWMyOWRmNTEwMDUzZTBhNmU0MGQ5Yzc1ZWYxMWJjZTI2ZGFiNWY5NyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/KeyboardShortcutsNames.swift#L1-L5",
+          "version": "repo-lines-v1:sha256:3458739e28cfc8d8655055917b92e96bc09c68e48c2ee229cd6d3b3888d026fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ1MjVlZWUxMzFlNDI5ZmZiOGMxMzYxYzFmMWIxNGQ0NTMyNDg5Yzg5NjhmNjAzODBhNzRmMmIxNjllNjhlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L121-L124",
+          "version": "repo-lines-v1:sha256:dce10e07e07c5cc9a0034fb191f2c7843ca379a2e7a4c8b5439033c43d0cb89a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU0NGIzNmU5MmM5MWQ3OTdiZDRhYmQ1ZThhYzQ3MTFiYWYzNTAyYmY0NDkwZTE2MmYzYWE2MDE4NzA0ZGM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAzNDYyOGU5N2YzMzA3ZDBmMzVjZmVlMzc1NzEzMGRlZjUzZGJlZDRjZDkyOWU1ZjFmOGM0MTM4YmZkNjhjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY3NGI3MzdhYjI1Y2Y5NTUyZTMwNjQ2MTlmZjhmNjQzODI0MzQzMDViYzZlODA2MmExMDY1MDA4YjI3ZDU2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUwY2Q4MTdiNDEzZGZmYmJiY2U5N2YxM2U5MGNmNjQ1NTU3Nzk2MWQxOTYyYjI4NjUwY2E5YmJiZTA3NTM0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_07278dd0e7e34d898f6f98f55de99b13",
+      "statement": "The quick-capture window is a floating, activating, opaque, centered window that appears over full-screen apps on the active Space; it stays activating so the title field gains first responder immediately and opaque because NexusKit's theme paints the canvas unconditionally and vendored code is not edited.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L22-L50",
+          "version": "repo-lines-v1:sha256:4fd12747fd6129d1a5e43a929ad25af86027fb908932677afcf08f9e64d7f0cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2U1ZGUzM2IwN2RhNzFkMTBkZDI3MmQxY2QzM2QzMjNmYmFmMWYyZjE2MTQwYzc3NTM5NGFiMTQ5M2ViYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NzgwNDgzODc2YmQ0MWMwZWQyMDhiNTU5ZDY4Y2M4MjVjNzgxNGRhMGUzNDRmY2FkMmYwMmU3ODBhNDEwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxY2E1OGRiMjgyYzkxZjcxMWY5YmVhNTRmNzFiYjZjZGFhNDdkZGZmNmM1MmIxMzM1ZTEzNWFlMzQwNDMwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYzYzZmNmODc2YWI2NjhlZTMzYTRlMWIyZjFkZDhhMDNkNTVmOWM0Njc3Nzg3ODEwYTQxMmFiMjg1ZDI5NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fea6171efe8a449fbefed19c592e4050",
+      "statement": "showCapture resets the draft only when the capture window was not already visible, then activates the app and requests title focus; cancel and window close are blocked while a submission is in flight, closing otherwise cancels the view model draft, and a successful create calls onCreated then closes the window.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L73-L115",
+          "version": "repo-lines-v1:sha256:0474f41df40edd04be89e0a355ecf453174229f3568a3fd845822d2ec28847cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5Y2RlYWFiNTljOTc2NjY0Yzc1MTI4ODJiMTgxMWJiZDRkYzUyODgzZDMyZDcxMWJiMWIwODJjNGUwZjg3MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L49-L65",
+          "version": "repo-lines-v1:sha256:3fd4c94d084fcf6c915aeaed3e6b66f105e866019082a8a6e960454ac846fa1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYWMxNzA3YWVkNzM3NTUzOWEwNmY1M2UwY2YzZDBjYmZhYmEzZGZmZGU1MGU1NzIxNWU1MzFkZDg0NTMyOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhODZmNDgyMjEyMWQxMTE2OTY4NzE0MWQyZTA2ZGE1OTM0MzE4OTg0NzZkZGRjOTQxMDQ2MThkZjYxMTYwOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZTJkNGExMjQ0ODNiYmVkNTdlNDhjMTYxM2FhMDE5YTJmYmNhZTM5OGIxMTRhNjBmZGZkNWE3MWFmZDc1NTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c1662dc57ac49f7837ec68ce6058c73",
+      "statement": "The Nexus theme (.nexusTheme(family: .nexus)) is applied once per hosted SwiftUI tree in the controller that creates the host (PanelController, SettingsWindowController, QuickCaptureWindowController), never inside views, and views read the palette from @Environment(\\.nexus); NexusFonts.register runs in main before rendering.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L88-L96",
+          "version": "repo-lines-v1:sha256:91026c66ce6993184f49d7d58cc5334670d4625b1255197ec3d52835f4548887:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRmNmI5ZWE2ZGJiZDg4YWUwMWNhOTc0Y2U5MDlkY2M1MjRmZTQ5NzJhNjJjZDFlNTM3NGU0OGU4NTJkMjIzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE2M2NjN2ZjYWI5YzNkN2Y3YmNmMzI0NTM3MzQ0ZjY1NmRhODc3YmU0NzFkMzg1MGVmNzIyNGQwZTY0NjcyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRhNTNlNzFhMWY0MjliZTJiNTY4ZjZkODhjY2Q1NTBjM2YxYTNmMTlhZTk1MjNmZmU5Y2JmNTE5MzM2ZWMwZiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/LifeOSMenubarMain.swift#L5-L19",
+          "version": "repo-lines-v1:sha256:001012a8d414b44f35439e64a41c5c94f23cab3ea20bc436251db8df357509f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NDQ2ZjUxMTcyODE1MDQ5YjEyM2E5NjQ5ZjU1MjgzMWQ4OGFjMjJmNGY2ZWRhNjQ3NTM4Mzg1YTBlOWI4YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMTk3ZTE1M2YyOWNmNDE0MGNiNGJjZTQ2ODdiOGYwZDFhYTYwODJiOTlhMjlmY2FlZmZjOTM3M2UzYTE5YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelController.swift#L23-L30",
+          "version": "repo-lines-v1:sha256:9f52bba57508c13b9df507ef1b0aad553c5cab983c2674fb4e97aed1ae90950d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ1NDBmZWU1ZGM2ZGY2NjgzZjAwOGQzZWNmZTdkMzg5MjU5ZWI4NzE5ZmUxYzAxYTA0YTNhYWE1MmYzM2ExZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0Y2ZiNDU2NTAyYjIxOTQ4NjI0MjliMjAwYjkyZWNhN2U4NjUwMTZhOGFmZTc1YjUwYTBkNzI3ZWU2YzBhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyZTkzNjJhYjE2NGFlZjNlYTQwZDYzMDMwNGU2Yzg2Y2MzYTc3MzAxNzNmMmIwM2U0ZDNiNGYyNDA1YTVlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg5NDU0NWM3YTY3MDMwZTI0MjQ2MTliMzdmNDkyYzI3OTkwNzRiNTE1ZDFjNDZmOTliMGE5YTdjMzdhNTg3ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L52-L71",
+          "version": "repo-lines-v1:sha256:c7b68a42621a5b711035b3126c0e988909afadb3b8da7cdb1255b5112f2dbfea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTQ3NGUwODc5M2I1YmFiNWRlZTkwMzU1MjhkNmMxNzZiMjkxYjIyNTdiNjQ5YTdkNGMyM2ZhMTNhZWNjNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MWY3ZWFhYWUxMDQzNjI5ZDliY2I3OTc4MTc3MDlkYTZjMmYzYzVmY2QwYTdiNGJjZWQzOTNlNTcxZDllN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYmQxOTMyNTJiNGQ1ZDlkNzU1OTg4NzM5NzU5MTM2Nzk3NjQ4MWZiZDJlOWE0NzJjMTZhNjEzMjcxYzlmMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjY5Y2E5MDBiMzdhY2M4NmRhZTE3MDE5NThjMzE0ODhmMGQyMmNmZjgyYjcxY2Q0ZjNkNzI2NTQ5NTlkMzIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L25-L32",
+          "version": "repo-lines-v1:sha256:5da7553f6bf0fb1ab22998afd07b9053c793f63423fcc6d874101c9f2990f6de:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZiN2NmMGNiNGEzY2JmYzNmNTU5Y2RmYzkxZDgxMzljZWI0OTI5YTQyZmZjNTEyN2I5M2QzZjJiMGRjMTVlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyMjBkMWM5ODI2YWJhM2JjNzYxNGM5ZDgwMzJkNjcwNTUzZmFmYjVmYTllZDJmZTQzNmEwZGVkNDdiODNiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ2Y2VjNGUxMzg5MzU3OWZiZGRlZDMxYjlkZTliMzUwYTRhYjY0MmU1NGY0ZGRkM2YzZjUwODBhOTAwM2IwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTdhNTA0YzE1MThkZGMzM2FkMGM3NzY0MmFiNzNmNThkNjQ1NzYzZWU3OGRjM2I1OGY4YjUyMDMzN2Y5M2UyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b5152652ec44d698f22fcde45e89835",
+      "statement": "The app-owned nexusChrome modifier replaces NexusKit's nexusGlass: it falls back to a solid surfaceRaised fill with a 1pt line stroke when either Increase Contrast or Reduce Transparency is on, because NexusKit only checks Reduce Transparency and vendored files are never hand-edited.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/NexusChrome.swift#L1-L45",
+          "version": "repo-lines-v1:sha256:9d4da6645739f9b0e7ae7c77d14668d57337af3f78a9411f30df0b239517e9a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYjk0YjlkNDBiYWQ1OGE2NDQ1ODlmOTIwNjc2YWM3Mjc4ZjU1ZDliZmUxY2YxZmM1NDBiNDYyY2JhOGI2MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

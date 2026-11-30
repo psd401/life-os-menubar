@@ -1,16 +1,7 @@
----
-okf_version: "0.1"
----
+# Files
 
-# Architecture
-
-- [Overview](overview.md) — the two targets, Core's layering, the App target's
-  composition root, and what is stored where.
-- [Sync and the label contract](sync-and-label-contract.md) — the one-`status:` /
-  one-`priority:` contract, the delta-plus-reconcile sync path, and the mutation
-  rules.
-- [The Life OS task-repo standard](../../docs/life-os-repo-standard.md) — the
-  contract a configured task repo has to satisfy, and the bootstrap for a fresh
-  one.
-- [Repo plumbing](repo-plumbing.md) — branches, CI, SHA-pinned actions,
-  Dependabot, the verify gate, and the community health files.
+- [App UI shell (AppKit + SwiftUI)](app-ui-shell.md) - How the LifeOSMenubar app target turns Core view models into a menu bar status item with a count badge, a popover panel with task detail, a settings window, and a global-hotkey quick-capture window. Covers the controller/view split, where the Nexus theme is applied, and the rule that views hold no business logic.
+- [Core layers and protocol seams](core-layers.md) - How LifeOSMenubarCore is split into model, client, sync/storage and view-model layers, which protocols are the injection seams, why reads use GraphQL while mutations use REST, and where a new file belongs.
+- [Architecture overview](overview.md) - How Life OS Menubar is split into a testable Core library and an untested AppKit/SwiftUI executable, with vendored NexusKit, the AppDelegate composition root, on-disk and Keychain state, and how SwiftPM and the Xcode project build the same sources.
+- [Repo plumbing](repo-plumbing.md) - How quality is enforced on life-os-menubar: single-main branching, the macOS CI workflow, org reusable workflows (Claude review, security scan, Dependabot auto-merge, OpenWiki), Dependabot, SHA-pinning policy, CodeQL default setup and the .psd/verify.json gate.
+- [Sync and label contract](sync-and-label-contract.md) - How the app keeps a local issue cache in step with GitHub (watermarked delta sync with a full reconcile at least every 24 hours), what the cache file stores, and the one status:* / one priority:* label contract with its repair defaults.

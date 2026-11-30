@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7884f12478acdb8e8b1c2563b339f10212b35cef073d7a87b22c065f9509f29a",
+  "claims": [
+    {
+      "id": "claim_5fcc1a6b760a4db88c822bdf1282438c",
+      "statement": "NexusKit is a verbatim vendored copy under Vendor/NexusKit, pinned to a recorded psd-dev-standards commit, wired as a local SwiftPM package in Package.swift and the Xcode project; only VENDORED.md is repo-owned and nothing else there may be hand-edited, with changes flowing one way from psd-dev-standards via a documented refresh recipe and diff-based verification.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L87-L100",
+          "version": "repo-lines-v1:sha256:516ee3a2eee696a0d43a976dc57d54575084cf8849be0df49f3c9db983b211cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwODZjOWNmZWM3ODc0MTc4NjcwOGY5NzY2ODA4YjI5MzMzYTFhYmRjYTRhYTA0ZDZjY2UxNmY2MjE4Yzk5ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjE1ZTIyMzg3ZjFhN2M4MjhhZTU2ZWUyNWM0N2E5OGRjNDBkMmNiYmQ3NGNlZWJkMjA1ODkxNDg3YWJhYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDhhNDI0OTViZTlhNmMyZDk1MTg2ZDYwM2M5MmQ1Njg5Y2I5NjkzMzcwNDBiNzA4ZTQ5NGFkN2Q3M2FjMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZmMyYmU4OTdmN2E3M2JjNTQwZTczNDk5ZTZlZTk5ZDE4YTI0NGMzYjViYmNmMWNmZGIwZDM1OGU5ZDIwZmIifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L25-L37",
+          "version": "repo-lines-v1:sha256:4967e20ba2fba26cac60f7716ce774dcfad9be251a8ab79151cac356efc0ee64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNDE1YTJjODI5NmRhYjM4MWI5Y2Q3MDA0MzRhMTllNjViOWEwNTMyMGIwNWYxOGNjMjVhY2M1ZDU0NzE1MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDAyNTczYTEyNThkNTA3MjliNjJkZWI2NmUyMzE0ZDgyNzJiZWUzMTM0OGZhMzQyNjQxY2Y3ZWYzZTZkNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5YWIxNWM2YzQxOWZiODFmMzViOWU2ZmJkYTdjMDA2OTQ4OWM3Y2FhNzkyM2UwYTA1Y2IwYTQyMzI5OGVkZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZjQzMjM1YTc3MDc1ODZiNTBlOTg4ZGZjNzc4ZDJlZjVhMzViZDkyNjYyZjZjYjA4NjRlZjNkYTE2NTRjZDAifQ"
+        },
+        {
+          "resource": "repo://Vendor/NexusKit/VENDORED.md",
+          "version": "repo-file-v1:sha256:ff0129a89ed0ad5585271da4b7ac213704df768575ff24c0b0eadb6ced44c750"
+        }
+      ]
+    },
+    {
+      "id": "claim_2418bb1976f549eca78d5a1b24a52c09",
+      "statement": "NexusKit's swift-tools-version 6.2 and macOS 26 platform declaration is the origin of the app's macOS 26 deployment floor.",
+      "evidence": [
+        {
+          "resource": "repo://Vendor/NexusKit/VENDORED.md#L42-L50",
+          "version": "repo-lines-v1:sha256:72a9d7a4e2218c4cecfc5ba29ad5f743efe2c3a3de4621fb991b2a50f36611a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFlOTkzMTNjOGRhN2VkMWI2ZTQyZmNlZmU0NDVkMGIxMTQyMjZhNmUzOWYyYTllOGY2ODVhYWFjN2Y0MDRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkOTU2M2U2ZWZhMjJkNWM5NGQ4YTRmNzM5MDEwNTA2NTM2NzQ4OWViMWU4ZjhmMmIxZjZlMWYzMDhhOGY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JlMzYwMmZlNGJlMjBhNThhYzBjOWU4NjdkMTFjOTZjYWUwMzQ1OGEwNTZjZmViYmZkNjc4ZWU0ZjdjNzM4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bea860238b7d47638325f8678858fbd0",
+      "statement": "NexusFonts.register() is called at launch in LifeOSMenubarMain, and .nexusTheme(family: .nexus) is applied once at the host of each SwiftUI tree (PanelController, QuickCaptureWindowController, SettingsWindowController), because NexusThemeModifier injects the palette into its children's environment and also paints surfaceCanvas as background unconditionally.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/LifeOSMenubarMain.swift#L12-L12",
+          "version": "repo-lines-v1:sha256:c532339d7d3f1b23f22facc184eef96f7bcde38e2d3f0a84306c7da603a33a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzMjMzOWQ3ZDNmMWIyM2YyMmZhY2MxODRlZWY5NmY3YmNkZTM4ZTJkM2YwYTg0MzA2YzdkYTYwM2EzM2EwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzMjMzOWQ3ZDNmMWIyM2YyMmZhY2MxODRlZWY5NmY3YmNkZTM4ZTJkM2YwYTg0MzA2YzdkYTYwM2EzM2EwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE5ZWEwNDIzNDk1MDQzOWVhNWFiY2I4YjhjZWEwNDZhYzE4NTg0OTk4MTBkNmQ4YzU3Y2EyYzUxYzUxMzAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUyNTFhOWQyYTJlZTBjNDVjMmY1ZjBiYTA5ZjFkNzJhYjU3OWU1YjE0MGViZjNlZGFhOTY5YmUxZWY3ZGViYiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelController.swift#L17-L30",
+          "version": "repo-lines-v1:sha256:32457ae6b4895012f8f686d9fea03b68ead6e883fa40247e00dba3e8fe042062:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTQxOGRlZDI0MjkwOWNkZTMzZmVmM2RiZTgwZDU5MjAwNjg0ZmU2YmMwNWYyMzhhMmM3NjI1YmRlMjgyZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNGNmYjQ1NjUwMmIyMTk0ODYyNDI5YjIwMGI5MmVjYTdlODY1MDE2YThhZmU3NWI1MGEwZDcyN2VlNmMwYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNGY2MWQ0YWEzNzkxMTQ4YTUyNGZmNzA2YWE5YTg2MjQwMDZkNGNhMTIzZWM3NWU4YjQzOTRlYmZkYjdhOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OTQ1NDVjN2E2NzAzMGUyNDI0NjE5YjM3ZjQ5MmMyNzk5MDc0YjUxNWQxYzQ2Zjk5YjBhOWE3YzM3YTU4N2QifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L28-L66",
+          "version": "repo-lines-v1:sha256:047cb1753d564b1d09e38a9bd311dfe0ca3126829fab9cc08be3af3b760aab66:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzYWIyZWZjMDI3NTU3NWU1NzM0MGE2NWQ1ZmU3ZTQxYjY2YzIwMDg4Nzc3Y2I3OGY3MDY5NDViYzYyNzYzY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwYTZjMjM3M2FmY2QxZGRjOGY2ZDVjYTFmZDIyNWNjMWM3Yzc3ZThjM2VlMGQyMjVjNDUyNmFiZmFlMDc4ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1YmMwM2U0NmEyNzBlOTI5NDAwODJjMGU1OTRhMDI0MDJhMTQwZTdlOTk1OWJlM2U4OTJhMjVjOTc0OTQ5MDUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift#L33-L33",
+          "version": "repo-lines-v1:sha256:88f3e4b6edefb2ff0c8002abaa1b751ab0d2c0671eb4d437f3faba0885685801:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmM2U0YjZlZGVmYjJmZjBjODAwMmFiYWExYjc1MWFiMGQyYzA2NzFlYjRkNDM3ZjNmYWJhMDg4NTY4NTgwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmM2U0YjZlZGVmYjJmZjBjODAwMmFiYWExYjc1MWFiMGQyYzA2NzFlYjRkNDM3ZjNmYWJhMDg4NTY4NTgwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRkZGVkNGZlZmE2YmU1YzNmNDYzMWM4NzBhMjI1NDBkZTJjNmZlZjRlMTQyYjBmMmU0NzFhZjVmMDM4NjY5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI3YTYxNTk2ODU1YTkyZDVlZDg3ZWJhZjVhODFmYTYzNDdkMTQ5YmU1MGFjZDA0YmIyNmY0ZDdmNjY0Y2FiZSJ9"
+        },
+        {
+          "resource": "repo://Vendor/NexusKit/Sources/NexusKit/Nexus.swift#L364-L374",
+          "version": "repo-lines-v1:sha256:6b11d80255fbb1e12ec3047523f33d22dbaa2ebdfe6fb257c2da291eda081f78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYjQ1ODIzYmUyNWMwYTM1ZmM1YjFjMjJlZmVjZGRhY2MyMDZiNGVmZjU5YjNkYTQ3ZGYwYzgwY2MyNTVmNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTg2M2Q1MmM4MmE2Y2FmOTBkNzc1NDg3MTNkZTQ1MTgwN2QyMGM5N2U4MDA4ODI3YjFiZTE0ZTI1NTA2YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNjgwM2JkOWVlMzY4ZjA4YmE4ZDEyOTI2N2M3YTAxNjUzYjdlOWUwMjViYzVmNzBmNmFlZTgzYTcwNWE5YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzRkMThmOTNiMGFkYmM0YTI4NGZkMTY4ODUyZDY1NTEwOTJkZDNlNDQ4YjRkMTUyMDAwM2YwMzgzZDVkYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4518d5cfe6b54dd185705dd3e5420215",
+      "statement": "Quick capture deliberately deviates from Nexus MacQuickAsk: it stays an activating window so the title field takes first responder on hotkey, and stays opaque because the vendored theme modifier paints surfaceCanvas unconditionally and making it translucent would require editing vendored code.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L28-L42",
+          "version": "repo-lines-v1:sha256:10d84e545b91c6d0456f656b2da99432112e58f3cb93f090fd7f71ee91f9750d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzYWIyZWZjMDI3NTU3NWU1NzM0MGE2NWQ1ZmU3ZTQxYjY2YzIwMDg4Nzc3Y2I3OGY3MDY5NDViYzYyNzYzY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MjcxZjQzM2Y5M2IxZTZkODdmY2QzMmE3MjhlYWZkMzdiZGE2NTVhMjZhOWQ2NjA3NGYyODZhMTFkNjRiZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwYTZjMjM3M2FmY2QxZGRjOGY2ZDVjYTFmZDIyNWNjMWM3Yzc3ZThjM2VlMGQyMjVjNDUyNmFiZmFlMDc4ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNTg5ZWExMzY5Zjg5ODRmNTllYTNiMWU3NTMwZjA3YTE2ZTMyZmY4MTA0OGI5NzM5MGQyMzYxMzEyZjVmMmYifQ"
+        },
+        {
+          "resource": "repo://Vendor/NexusKit/Sources/NexusKit/Nexus.swift#L371-L371",
+          "version": "repo-lines-v1:sha256:2dff4ce01c6b22129445fe1ae295d6c4226c45a69fbeb77553a3b6b592c166eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmZjRjZTAxYzZiMjIxMjk0NDVmZTFhZTI5NWQ2YzQyMjZjNDVhNjlmYmViNzc1NTNhM2I2YjU5MmMxNjZlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmZjRjZTAxYzZiMjIxMjk0NDVmZTFhZTI5NWQ2YzQyMjZjNDVhNjlmYmViNzc1NTNhM2I2YjU5MmMxNjZlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc5ZGFhN2RhMTE2NzlmMTUzMmVlN2I3ODYyOTAwNmU3MmU1MTJmNjRjMGE2NjllY2VlZjI3NWNmZjYzMDNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQxYTExOGMxYTczNmRiZWIyNTZiYzU5YzU1NTg2Nzc0ZjNiZTY5NGU3YmFmN2MwOGNlOGRhNTg2OTNhYWMzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_625e8b86b7b94f6689520d9930478061",
+      "statement": "Project rules require every color, font, spacing, radius, and motion value in the App target to come from NexusKit tokens, with only two documented exceptions: the 1pt line hairline and the menu bar template image.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L87-L96",
+          "version": "repo-lines-v1:sha256:bbf385f32fa473630238c28701309699431083db6ee94f82af18a675740d153b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwODZjOWNmZWM3ODc0MTc4NjcwOGY5NzY2ODA4YjI5MzMzYTFhYmRjYTRhYTA0ZDZjY2UxNmY2MjE4Yzk5ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZiOWVhNmRiYmQ4OGFlMDFjYTk3NGNlOTA5ZGNjNTI0ZmU0OTcyYTYyY2QxZTUzNzRlNDhlODUyZDIyM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDhhNDI0OTViZTlhNmMyZDk1MTg2ZDYwM2M5MmQ1Njg5Y2I5NjkzMzcwNDBiNzA4ZTQ5NGFkN2Q3M2FjMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkYTUzZTcxYTFmNDI5YmUyYjU2OGY2ZDg4Y2NkNTUwYzNmMWEzZjE5YWU5NTIzZmZlOWNiZjUxOTMzNmVjMGYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/StatusItemController.swift#L91-L91",
+          "version": "repo-lines-v1:sha256:3fcef8bf777542c112fe08908c675768c09dd54930c879ba96081a239e9ca9c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZjZWY4YmY3Nzc1NDJjMTEyZmUwODkwOGM2NzU3NjhjMDlkZDU0OTMwYzg3OWJhOTYwODFhMjM5ZTljYTljNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZjZWY4YmY3Nzc1NDJjMTEyZmUwODkwOGM2NzU3NjhjMDlkZDU0OTMwYzg3OWJhOTYwODFhMjM5ZTljYTljNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjczMDUzZjY2OTBkNGYwYzA2MjNjMjhkODBmMWVjYTJkZDU2NDNmNWEyYmVlMmY1YTFiYWUxZTc3NjVjYWRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjJjZDg1MGY4NDY0Mzk0OTA2ZTVlNzk4YjRiYzRmN2RhY2M4NDU5YjdkZmU5Y2FhMWZiMDEzOWYzZmNhZWE0OSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

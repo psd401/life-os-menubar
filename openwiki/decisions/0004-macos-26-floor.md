@@ -1,5 +1,25 @@
 ---
 okf_version: "0.1"
+type: "Decision record"
+openwiki_generated: true
+title: "Decision 0004: macOS 26 floor"
+description: "Why the app's deployment floor is macOS 26 (Swift 6.2 tools, Xcode 26+), what had to move together to enforce it, and why CI runs on xcode-27 rather than macos-26."
+tags: [decision, macos-26, deployment-target, ci, nexuskit]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-c1b04ad1debf204fb553c8e9
+    resource: repo://LifeOSMenubar.xcodeproj/project.pbxproj
+  - id: openwiki-source-16a6a536c0a5303df5e05c6c
+    resource: repo://Package.swift
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-4dddd0db076a14b4e76a695e
+    resource: repo://Vendor/NexusKit/VENDORED.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0004 — Raise the deployment floor to macOS 26
@@ -9,15 +29,16 @@ okf_version: "0.1"
 
 ## Context
 
-The app currently targets macOS 15: `Package.swift` declares
-`platforms: [.macOS(.v15)]` and the Xcode project sets
-`MACOSX_DEPLOYMENT_TARGET = 15.0` in six places in `project.pbxproj` (the
-project-level Release config plus Debug and Release for each of the three
-targets). CI runs on the `macos-15` runner.
+Before this decision the app targeted macOS 15: `Package.swift` declared
+`platforms: [.macOS(.v15)]`, the Xcode project set
+`MACOSX_DEPLOYMENT_TARGET = 15.0`, and CI ran on the `macos-15` runner.
 
-Adopting NexusKit ([0003](0003-nexus-design-system.md)) requires macOS 26 APIs.
-That makes the floor a consequence of the design decision rather than an
-independent choice — but it is a user-visible break, so it is recorded on its own.
+Adopting NexusKit ([0003](0003-nexus-design-system.md)) requires macOS 26 APIs
+(its liquid-glass components are `@available(iOS 26.0, macOS 26.0, *)`, and the
+package itself declares `platforms: [.iOS(.v26), .macOS(.v26)]` with
+`swift-tools-version: 6.2`). That makes the floor a consequence of the design
+decision rather than an independent choice — but it is a user-visible break, so
+it is recorded on its own.
 
 ## Decision
 
@@ -40,30 +61,30 @@ platform when NexusKit lands. Do not ship a compatibility path for macOS 15.
 - Anyone on macOS 15 cannot run versions from #19 onward. The pre-Nexus commits
   on `main` remain buildable for macOS 15 if that is ever needed.
 - **CI must move off the `macos-15` runner** to one that can build for macOS 26.
-  `.github/workflows/ci.yml` pins `runs-on: macos-15`; that line changes in the
-  same PR as the deployment target, or CI fails. This is the easiest part of #19
-  to forget.
+  `.github/workflows/ci.yml` selects the runner with `runs-on`; that line changes
+  in the same PR as the deployment target, or CI fails. This is the easiest part
+  of #19 to forget. See [CI and release](../operations/ci-and-release.md).
 - **Every** `MACOSX_DEPLOYMENT_TARGET` entry in `project.pbxproj` and the
   `Package.swift` platform must move together; a mismatch produces an app that
   builds through SwiftPM and fails through Xcode, or vice versa. Do not trust a
   count from this page — run
   `grep -c MACOSX_DEPLOYMENT_TARGET LifeOSMenubar.xcodeproj/project.pbxproj`
-  and change them all (six at the time of writing).
+  and change them all (six at the time of writing: Release at project level, plus
+  Debug and Release for each of the three targets).
 
 ## As implemented
 
-All six `MACOSX_DEPLOYMENT_TARGET` entries moved to `26.0` in one commit,
-alongside `platforms: [.macOS(.v26)]` and `swift-tools-version: 6.2` in
-`Package.swift` — the tools version is NexusKit's floor, not just the
-platform. The Release `xcodebuild build` reports
-`--deployment-target 26.0`, which is how the move was verified rather than
-assumed.
+All six `MACOSX_DEPLOYMENT_TARGET` entries are `26.0`, alongside
+`platforms: [.macOS(.v26)]` and `swift-tools-version: 6.2` in `Package.swift` —
+the tools version is NexusKit's floor, not just the platform. The Release
+`xcodebuild build` reports `--deployment-target 26.0`, which is how the move was
+verified rather than assumed.
 
 CI moved off `runs-on: macos-15` — that image ships Xcode 16 and cannot build
 for macOS 26 at all, so leaving the line alone would have failed every check.
 
 The first attempt was `macos-26`, and it failed, which is worth recording
-because the obvious choice is the wrong one. The Xcode 26 type checker gives
+because the obvious choice is the wrong one. The Xcode 26 type checker gave
 up on one of NexusKit's canvas-preview files:
 
 ```
@@ -72,10 +93,11 @@ compiler is unable to type-check this expression in reasonable time; try
 breaking up the expression into distinct sub-expressions
 ```
 
-The same file compiles on the dev machine's Xcode 27.2. The file is vendored,
-so "break up the expression" is not available: editing it would fork the
-design system, and it is a `NexusGallery2` preview rather than anything the
-app calls, so there is nothing to work around in our own code either.
+The same file compiled on the dev machine's Xcode 27.2. The file is vendored
+(see `Vendor/NexusKit/VENDORED.md`: do not edit anything in that directory), so
+"break up the expression" was not available: editing it would fork the design
+system, and it is a `NexusGallery2` preview rather than anything the app calls,
+so there was nothing to work around in our own code either.
 
 CI therefore runs on **`xcode-27`** — macOS 27 with Xcode 27, the toolchain the
 app is developed against. That label is currently a GitHub **preview** image;
@@ -86,7 +108,7 @@ toolchain NexusKit compiles on, not merely the one that can target the
 deployment floor.** Those are different constraints, and only the second one
 is obvious from the deployment target.
 
-The README's requirements block — the single copy of the floor — now reads
+The README's requirements block — the single copy of the floor — reads
 macOS 26 / Xcode 26 / Swift 6.2 and links here for the reason.
 
 ### Update — 2026-11-01: fixed upstream

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:89aed97bfb955f04e166099bcc13f2bb45c6889511b3e7f817b275c368caa40e",
+  "claims": [
+    {
+      "id": "claim_e2e98a2f2d4545b5a555f293035194b0",
+      "statement": "The repo's lint, SwiftPM test, Xcode test, and Release build gate is the same four-command set in .psd/verify.json and .github/workflows/ci.yml; the Xcode test and build commands pass CODE_SIGNING_ALLOWED=NO, and verify.json defines no typecheck command and does not allow pre-existing failures.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L36-L63",
+          "version": "repo-lines-v1:sha256:da3066143dd4029c577ddb0247cbcc2c571616e8821420aa9d4042fea2265d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiM2JiNTAyMWZkM2Q2YWE2OWNmYWQzNTUxZWMyODZlYzk1NDYwYjM2YWQyYzc2NWMxYmVlN2FlOTlkNDBhYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.psd/verify.json",
+          "version": "repo-file-v1:sha256:c8ff038d9f28244cf7545d53c4a7a863962caf3c60896094cb2403d1762ab8e8"
+        },
+        {
+          "resource": "repo://AGENTS.md#L10-L47",
+          "version": "repo-lines-v1:sha256:8cf767d9cfb9eb6545c50f1178d8080ff046a954ce7adc18d22d6c32b4984e06:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NmYzZjljOWJkY2ZjMWVhZDNmMjcyNjEzOTU2YThmODMzYTljZDkyYjkxZWE1OGVlYjE0NjI3OWMxZThjOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTlkOWY0YjAyYzMyMjllNzVmMDU0ODU3ZDUxNjJmMGMxODJhZmY1ODNiMTE1Nzk1Zjk5MDFlYmM0MDMwNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MTFlYTU2NjE5NjBmODJjMzVmZGJlMzkwMDZjYWIyODY0ZmQ2MzI2MDNmM2VkYWFkZjljNDQ0YjBhNjY5OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMzk5Njk0N2Q2NjAwNDkwMDk2MGVjYTZmNDA3OTEzYTU1MTc0NDVkYTUyYzU1MzhmODAxMzZiNjM3Mzc2M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_666d102e41124f15a11548577d091f29",
+      "statement": "Package.swift defines a macOS 26 platform floor and two source targets: LifeOSMenubarCore (library) and an executable (LifeOSMenubar from Sources/LifeOSMenubarApp) that depends on Core, KeyboardShortcuts 3.1.0 and the local Vendor/NexusKit package; the test target depends only on Core.",
+      "evidence": [
+        {
+          "resource": "repo://Package.swift",
+          "version": "repo-file-v1:sha256:5c8f518d24bcb317414d7782748474fa47a86eaee14cb24764104d3f63eb63a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cfedb32c38b40fb9e3a1b51f9518b3b",
+      "statement": "The app target signs with the PSD Developer ID (team 87DL7L9GU6), so builds on a machine without that certificate need CODE_SIGNING_ALLOWED=NO; unsigned builds are signed ad hoc, so Keychain access prompts after every rebuild, and so they should not be installed.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L40-L50",
+          "version": "repo-lines-v1:sha256:f141a1b7673b30c0b2fa5a0d045888c9adf999fef279c1126f010799c085ed78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YWZkNmIzMWFmNjIzZmQyODM0MTk4ZTQyZjZhODYxODVhMzg5M2RhYTdlZWM4NzkwY2Y4ZTdlNDE3YWIyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ODgwMzllZWEwYzJhNjc0ZWZkNDUzNjBhNDg2ZDgzYjdlZmNkMDIwZjJjMDczODEyYmMwYWUxOGU1MzEzNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYjgyYThkYzhlMzUxMjNlMjUxNzdlM2UwYTY5MzBlMTI4NTM1ZGEwNDQzNDJiMDEzZGIwNzU2Y2IyMThmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MWJlZmQzY2I3M2VjNWMwOTFlNTE0OTVjMmM2N2NlM2YwZWMxNjUzOGI2ZjJkZGU1ZGU0YjZkMWM0ODYzM2IifQ"
+        },
+        {
+          "resource": "repo://README.md#L99-L156",
+          "version": "repo-lines-v1:sha256:dcfae8034f5a6f71067add07268bf3947d37fed854d49fe73e060b18e68c5f06:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMWRmMzE1YmRmYmRiMzNhYmEyNzI1ZWMyN2U0OTZhZDU0NDIxMzBiMjBlMDhjNDRmMDEwNjUyN2QzMjEzZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyODg3ZDVkYTM3ZGJjMzdlNTBhYzVkNDY5NzUwZmFhNTJhN2NmYWFmMWI5NjEyNzBjMmQyYjQzYjUzZGEyODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YTY1Mzk1YzMwZjBlZGJhZjQ3YTk0ZGYwMTc1OWNlMDk1NmNjNzZjY2YxNmU1ZWQzMTViNDdmNzI3MjRjNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMzkwNzI0ZDZjYmM2NjVlYzU2MjBhZTEwNjE4MmZlZGM2OGExOGQ3ZWI3M2RjNzg2ZDBmNzBjYmUxY2NlYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d8fdb3c91a449a7adbc948738ee38c9",
+      "statement": "CI runs on pull requests to main, skips changes that touch only Markdown files, uses a SHA-pinned checkout action, and runs on the xcode-27 runner label because the macOS 26 floor rules out older runners.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L10-L40",
+          "version": "repo-lines-v1:sha256:76db4d9e8fd2da3a3ea2f8c60d3e76e92647be17f3a01103f9e3e8b044d19290:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MGZlNzBiZTIzYTU5ZWJiZmFjZjhkNmE3Y2E2OThlMmY5ZmEwOWNlZmM1MDgxNGM1OTliNmQxODUxZGMxNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMjEyOGM3YjBlMGE2NDQ5Njc2NWJjZTk0MTc5MGMzMWU4NDIxNTYxZmU0OTg1MDBiNTYxZmZhMDgxMzI5OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c819a87ae824b7b89e49427a681d82b",
+      "statement": "The project's non-negotiable rules are: views hold no business logic, Core changes are test-first with no suppressions, mutations normalize to one status:* and one priority:* label (repair defaults status:inbox/priority:p2) and update local state only after GitHub accepts, no hardcoded owner/repo (notConfigured error), read-only Project v2 fields that degrade without read:project, Keychain-only token storage, read-only Vendor code, and SHA-pinned workflow actions.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L97-L130",
+          "version": "repo-lines-v1:sha256:b2bbd5fc9780d08a779a944972c34e464f998bf0cc4fc70bfa03579941144929:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDI3NDYyZDVhN2MyMWYxMzdhOTlmMWRjODc4MTZlMDk2YzlkNmIyODRiZTAzZmM4NGY2MjA2ZjNjZDI3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODJhNGQ2YzUyZjgyZTk3ODU0NzZkMjA2YjczYjU4MjFiNjY1YjRiODZkNGNjMzNmNmIxZWViMGJiZWIxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDVjMTliNWJmMDllMTY2ZmZjMjlmZGY0OGJhODE3ODBiZjFkOWUxOTNlYjI2M2U4ZmRhMjM5NzVmMjM4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYzgxYTAwZTYwODUwM2VjM2FlYTBlMDY1MGU0N2U0NzA0OGJkOTZhM2MzYTVkZmJiZjIwOGZhZWY2ZDk5YmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cafe8049fba46c69a360b4127580093",
+      "statement": "The app is an accessory (LSUIElement) menu bar app with no default task repo; Core holds all testable logic without AppKit/SwiftUI, and AppDelegate is the composition root that wires stores, clients, the sync engine and view models to the App-target controllers.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L52-L95",
+          "version": "repo-lines-v1:sha256:00848f719b32a494d42b2f2fc75a875a3923e99fdd5dea874d376acd5dce1e84:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ODAxODgwN2ZiMDQ1YjU5YjFlYmQ1ZDgxYjIzZTc2YTlkM2JlZjEzZDY1MzNiZTQ4NjUzMzYxY2ViNGFlOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNmVkYzY4OGYxMTI3OTBlYjA5OWRiOTY4ODc4NjFkYTMyNGQxNWEyZjExZjgyNThjZWJjOWViMDNkZTUwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMDQwMTY3OTRhZTk0MGJmY2FlMDUzMzU2YzNmYTJkM2Q2NjdiYzkxMWU1ZmU1OGNjMTU3OTU3OGQxMjI0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxYTgzZWJhZDhhZTBlM2Y3ZGVkOTkxYzcyMTAzZThkNWZlNTU0MmU5NGFkODYyOThjZWEyOWE5MjdhOGQyODIifQ"
+        },
+        {
+          "resource": "repo://README.md#L1-L25",
+          "version": "repo-lines-v1:sha256:2542fd3737dd3d230727023d9e66d5cf5073ec5d9817fe2635038db7f5661e31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YzAwODc3MmEyN2ViMzRhYThmYmQ2MGQ2YzU4MDgxZTdhZmEzN2Q3YjgyMTZjMWNkMjYwNGNjMDRkNmFhYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NDE2ZjE4NjNjZTUyOTBmMGY0MWZhNTMzZmI5ZTEwZmVmNWQ0MDVjMTMwMGMwM2UyNzZhMGE4OTQzODJiNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMzQwNjFmZDRjNDUyZjY2NzMxNGZlZWQ0MWViNDQ0ZDU5YmQ1MDhmYjY1ZTIzOWFmOGFiYjBmNzI0NGQ2YTIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

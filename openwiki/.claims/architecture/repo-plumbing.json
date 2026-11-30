@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2398f172465fd86133a58b263112258e98d322771c82dad216c2ecf14fe77c63",
+  "claims": [
+    {
+      "id": "claim_eecfef5e11b446d79b935a8f8fc75a54",
+      "statement": "CI (`CI / Swift validation`) runs on the `xcode-27` runner with a 20-minute timeout, triggers only on pull_request to main (no push trigger), skips Markdown-only changes via paths-ignore, cancels superseded runs, and runs in order: swift format lint --strict, swift test, xcodebuild test, Release xcodebuild build, with CODE_SIGNING_ALLOWED=NO on the xcodebuild steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L63",
+          "version": "repo-lines-v1:sha256:71e4965e29dea93749653f135aaabde6742cc3f96a0e54d4df68a947e4bdad7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ac523656fec414f928373a9fac3e2c9",
+      "statement": "The CI header comments warn that because a paths-ignore-skipped workflow reports no status, 'Swift validation' must not become a required check unless the skip moves inside the job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L3-L10",
+          "version": "repo-lines-v1:sha256:34bf5b37548c401192c476555793eb22ea3595c136d121066a88aa297a6c4db3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQxNGNjYzc5NDRjNzE2ODAwMWQ4NzkwNWU1NTcwNTY2Y2I2NWEzODU1NWE3MzZhZWZjNDMxZDlmNzY1NzA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjQ0MzQyMjVkOWMyNThjZTE5NTEzZjgxNTJiYzhhZDljYzExMzE3MzdmMjc1ZjAzMDNlOGU0MjA2MzNiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM2MjI3Mzg0YzJlYmU2NmFjMmM4YzVkNjQyMmRmZWExZTU0YTgwZDY1NjFiZjg5MzUyYTg2YTYyNzMwYTI4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2facc08f14a45f4b8d161794555f8b0",
+      "statement": "The claude-review.yml caller runs on PR opened/synchronize/ready_for_review/reopened, grants id-token: write itself, and calls the SHA-pinned org reusable reusable-claude-review.yml with BEDROCK_API_KEY; for dependabot[bot] actors the real job is skipped and a same-named `claude-review` job calls a no-op reusable so the required check context passes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTA5OTQ5MTdmMDEyMzc5ODExOGExYWU5MzMwYWIwMGFkZmVjNTdiOTFlN2Q0YjkyZGI4MmE0MzUyYmMwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c17802969e64055bedb3ec67ffe5d4b",
+      "statement": "claude.yml is a separate interactive workflow on ubuntu-latest that fires only on @claude mentions in issue comments, PR review comments, PR reviews, or issues, using anthropics/claude-code-action with CLAUDE_CODE_OAUTH_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude.yml#L1-L51",
+          "version": "repo-lines-v1:sha256:aefaa3351773680e6531169b2c3e24e5bf92c02e50569dea0282d200862c1ab4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f93bdd81e110423c90c59f53a3428942",
+      "statement": "security-scan.yml calls the org reusable security scan on PRs, pushes to main, a Monday cron and manual dispatch, and is the one check that keeps a push trigger.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L19",
+          "version": "repo-lines-v1:sha256:df6fcae3c3a5097bed2c34fbf770c45ff8ac0145396164ba1c6c3f7fb52f7b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDdmYTJlMzYwYWNjZTBiOWE2YTg3MGE1ODIxNjMwMGNhMzAwZDc0NTUxMzhhNDMzNTI0MjExMDY5MzQ2NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61257ab2229f4b26b7a01d9d8a282763",
+      "statement": "dependabot-auto-merge.yml runs on every PR but only for dependabot[bot], calling the org reusable with squash merge; per its comment it auto-merges only patch bumps of dev dependencies or patch/minor bumps of shared PSD401/.github workflows once required checks pass, leaving all other PRs to a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56bf5f7f55064bd3b0ec2495c4cb6a2a",
+      "statement": "openwiki.yml rebuilds the wiki on a Monday cron or manual dispatch via the org reusable with base_branch main, has no push trigger, and uses a read-only GITHUB_TOKEN with writes done through the psd-automation App key and Bedrock for the model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3dd95bd1ea542f7a22235ae9d83ec04",
+      "statement": "Dependabot covers the swift and github-actions ecosystems weekly on Monday with commit prefixes chore(deps) and chore(ci) and the dependencies label, deliberately omits target-branch (which would disable security updates), and Package.swift pins KeyboardShortcuts with exact so bumps need manual review; NexusKit is a vendored local package Dependabot does not see.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L25",
+          "version": "repo-lines-v1:sha256:c741c3ed04455fdf2fc46c62ece7f9005b342f889580009db31e466a8efdb4ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZTBkMWFmZDZlOTYwMzZiNzc2YWIyMDY4NGRhMzVmMDc1YzUwZDZmM2MwZmQ1OTlkZGM4MjE4ZWJiZGZiNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNzhkY2YwMjEyZGE2OTU5NWRmNmU3MjdlNTgwMWFlYTMwNjhlZTQ4NDNjM2E4YzQzNTlkZWFlNzUxZThhZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L19-L26",
+          "version": "repo-lines-v1:sha256:5b857f16b0922b2bf7e017c5782408d1bb642b36bba46d6891879fbf54de4fe6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UyZTJlYmMyNTI2OGU1ZWY2OTFlMmE3NGI4YjdjN2EwZDE4OTU0YzZjMmY1YTBkMTVlMWU1MDZiOGM0MjUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUyNzI3Mzc2ZTA4N2VlYzgzZDAzYTE5ZGM0NmE0ZTllYjM5M2Q0Y2YyOTAxYjQzYjNjNzQ5NTZlMjk0NDA3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0aa8ca0f2c1472a888cb76a227c0aed",
+      "statement": ".psd/verify.json is the Definition-of-Done gate with build, lint and test commands mirroring CI (no typecheck), strictness block, e2e not required, commit_learnings false, baseline disallowing preexisting failures, and claude[bot] as the sole reviewer; it needs macOS with Xcode to satisfy and nothing in CI reads it.",
+      "evidence": [
+        {
+          "resource": "repo://.psd/verify.json#L1-L15",
+          "version": "repo-lines-v1:sha256:c8ff038d9f28244cf7545d53c4a7a863962caf3c60896094cb2403d1762ab8e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L7-L43",
+          "version": "repo-lines-v1:sha256:0e26b2752e60a723c48c9f17403fc3bdbe46e73b2f659ac1a1df9e8928fd6a95:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MDBkZDhkYTNjMWMzYTMzYjRiMjk1ZjUzY2UzMmQwNTIyYmU1NTUwZmFlM2E5MTViMWEzZDZkNjQ2MGUwYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YmY5YTZhODExNTZkNWQ2YTRjMTVmMzczMGE4NjRiMGQ3ZGFmNjNmZjdiZjlhZmVmNTllZTU3MWNjNzkyYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNTVjYTYzMjNkYmQ1ODMxNTRkOWQwMDE2ZGFjMmUyMGEyNjg1OWVlNGI4ZGZiOGJlZTE5NDA1OGE3MjZlNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d1bf97e01664d649770103796b47ef1",
+      "statement": "AGENTS.md requires zero-warning lint with no suppressions, forbids disabling tests or weakening CI, requires SHA-pinned workflow actions per org policy, and defines a PR evidence bar requiring pasted lint, test and build output.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L108-L138",
+          "version": "repo-lines-v1:sha256:d6ac2bb15490e4df4a4a0449ac2b017c7421fec8be5f3bec63bf2334b761090d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NjUwMmVkM2VhNzM0YjMwODBlZjE5NDlkNzFjMjM4NjdkNDIzZTIwYTNiZWZhOWUxYTU0YWYxODNiODMwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDFjOTMyOTUxODQ2ZDI1OWU3NTNkY2Y4MzU0N2ZlMTM4YjQ5ZmJiNTk0YmVlYWQ0NWFjNGNkZThhMDc2MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjNTk3ODM4Y2VjNzRiODFlYTgyODk1YjEwYTU1M2Y5ZDIzNjU2Y2U4ZDk0MDdhZTE1NWRmMGZiMzIxMDBjZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NTNjNTg4MjQ0Y2M3ZDYxYWMyMTBkMzQ5YTkzNGU2YTc1ZjZlNGE4MTQ5ZTlhZjUyYzk5ZjFiZDNkYjUzODcifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L140-L158",
+          "version": "repo-lines-v1:sha256:dfa0846f1db5a5fc3e0381229bc5496ffb365cd3f8f5bddce119e1b87ae849aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDMwM2FhN2M2NmQ1NTUyOGEwOWI4MGYyN2U1MDczMGJmOWRiZDEyOWI1ZTNmODc1YTVhY2ExZTAwNzRlNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYjhhY2M2ZDJjOTVlNTVjZTI3N2JiMTQxMjg1NDliZDdiZjk5MThlY2VkMTQ2Y2Q3OTEzNWRjNjNmYzMzYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZDA1OTQwNmFhNjA3OTYxZDAyOTRhYWE5ZjJmZTVlYzU5Y2JiZWM2NzhlOGU4ZmNmZTIwN2ZkY2U2YjNlODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e40c5b61cda54d75b20ac1a3f25f6f9e",
+      "statement": "main is the only long-lived default branch; work branches are feature/<issue>-<slug> or fix/<slug> cut from main and CI runs on PRs to main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L9-L14",
+          "version": "repo-lines-v1:sha256:30df9187cd7fdc885e75a5f16ea8aec512ab5a6b42e42405c13156dccd067004:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRhMzdlMTIwYThjNzU4ZDFjMDQzN2RmYTc3MTZiZjdiM2YyNGE3NjY5YWE3Y2ZmMDdiOTEwNTkyMzcxN2U2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY0NmZmN2Q4ZGEwMDJhNzE1M2FjYWY2ODk4YjhlNjFhZGIxMTRhODAwYjVjOTc1MDQxMGVmNjdmMDE0NTk5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE5MTZmMTVjMWJhNjc4YjFmY2FhMDRjZTI1NzNmMzFjOWVkMDJhNGRmNDEwNGIzMWZiOGQ2MWEwNzY0MWQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRlMjY3ZDM4MzkzNmM0ZjFjYzJlMDcxMjNlODM1NDg2ZTI2YTViOGYwNWRiYmI5ZTBkNDk3ZDNjZWQ1YTZkYyJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L140-L143",
+          "version": "repo-lines-v1:sha256:1d1b0c9b9006eb0820d88daf490362228da02c68c56039fc2b7130d9e228f7eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIwMzAzYWE3YzY2ZDU1NTI4YTA5YjgwZjI3ZTUwNzMwYmY5ZGJkMTI5YjVlM2Y4NzVhNWFjYTFlMDA3NGU2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFiN2JjNDI1ZjFhODc4MWYwMjQ4YTQ5ODYyNzA2MTkxMDMwOGYwZmUxMjNkMDY5OTU3NjJlM2VjM2JjOWFmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNiOGFjYzZkMmM5NWU1NWNlMjc3YmIxNDEyODU0OWJkN2JmOTkxOGVjZWQxNDZjZDc5MTM1ZGM2M2ZjMzNhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNmMzM0YzliNDNmOGUxYThlYmRiZGVmMzNkOThkZWU3ZWZhNTM1NDJjNzg3MzFiZDUwNTRjMDI3ZWMwZTNmZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_34ce98a3a6174c93b4e59254d52e3ae6",
+      "statement": "Workflow actions are pinned to full commit SHAs with trailing version comments, e.g. actions/checkout v7.0.1 in ci.yml and claude.yml, and reusable workflows pinned by SHA.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L35-L38",
+          "version": "repo-lines-v1:sha256:020361da470ff4ba98a744899d26f64c60dea59ee4035fc801faa47fcea9473d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxZjEwMDgwYzM2NmZlMWMyYWU2MWIzMmZlZjgyMzUzZTU2ZjgxMjI3MGZhMjMxM2M5YjQzZDhiZjI1ZjdkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA2ZDZhYWRiNjg0YzYwNjRmYzMxMTQxYjhlY2UyNjMxYmI4OTBkOWY5OTQzMDY3NDk5Mzc0NzdjNjU0ZWNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc3ZmNlZDEyOWZmZWE1YTQ5ZGQ3MWY2NWNmOGUyZjYyMmVhYzUyZmY4NmMxNjkwZmViOGY0YmJiNzEwZWU4YyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/claude.yml#L28-L32",
+          "version": "repo-lines-v1:sha256:13bff756f2512d9ae7d66499d72d87b23f32a7ed7801d9a94249c6e562a46851:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEwN2MyYjc1M2UzZDk4ZGNiMTdlYjExMTAxMGQ0YWMwNzg2NWY5MDg4NmM2ZjAyNGMxMGVmMTYzM2ZjZmUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdhYzlmNDIwNzFmNWIxOTI1ZGNjNzFkMDk3NTczZTI4MjA1NWViMWZkNmRjZDE5MzMzZTc5ZjE3ZGY0OGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM3YTlmZWMwNTQ1ODRhODQ2M2QwMGNiM2YzMjBhMWM0N2I0MTZkMGY3N2MyMDFkZGZiNThjMzczMWY2OTUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGMxZTVjNGE0ZmQ4ODAyOWY0ZjAzZTlhYTJmMDM3MDA0ZTk4N2U2ZjVhZDMwODEyMjIzNjJkMTI5OTAxNjMxMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L19-L19",
+          "version": "repo-lines-v1:sha256:fed7fa2e360acce0b9a6a870a58216300ca300d7455138a43352421106934642:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZjE1ZjBhNDQ2NzA5ZTY0NjFjZmIxMjBmYjJlYjBiYjg3MGNlMThiNDY5MGFkMGQ3NDU0ZWE4ZGVlMjg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

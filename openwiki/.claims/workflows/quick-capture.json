@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:59a2eafa903d1a512f080090b5d4475c1c6bb9883b53b25fe8ca72b48b11d237",
+  "claims": [
+    {
+      "id": "claim_7094faba941040c8aa0a2032407491e9",
+      "statement": "The global quick-capture hotkey (KeyboardShortcuts onKeyUp for .quickCapture) calls QuickCaptureWindowController.showCapture(), which resets the draft and re-centers only if the window is not already visible, then activates the app, makes the window key, and bumps titleFocusRequest to focus the title field.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L109-L111",
+          "version": "repo-lines-v1:sha256:a7141557dbc5fd781bbf365b12dba2782656bfcd41d9993de06d712b386a9a8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE4ZjBhYTFkYzk2ZGUyNWZkZDI0OGUyODI3MDMxY2Q0NmM5ODA5ZWJlZjM2NDEzODg5ZTExZmY1M2Y5ZjVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE5YjQxMjY3ZGRmNDQ1ZWVlYjIyYTkwMzNiNGMyYjk4OGVlZWI5M2I5OTA0Njg0YjJjODFmM2JjOTkwNDAxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJiMWI0OGNlOGFmNDNiMGU0Njg2OWU0OGEyN2QxYTRhMTlkOTRhOTMxOTMwZWE2MGYyODQxMDZlNWUyNWE2ZCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureView.swift#L119-L124",
+          "version": "repo-lines-v1:sha256:91eec119c10acd86e576829cf9d702ce1bc13b1978ef8690e9e7610f24680ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQyOGVkNDFhMDQ1MWZmZTM3Y2M1YzVjOTU2MjJmMTRkYmJjODlkNDEyMzgwZWM1MDRlZjdiMWQ2NWU2OWJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE0NjNhMGFjOGFlNWViYWVlY2ZlMGJlMWQ1YTg3NzQ1NzViYWM0Y2UxYTgyMzcwNTk1YTM2ODllYmUyMjJlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVhOThhYWMwMDA3YzY4ZGQzOGY5OWYyNTJmNjRhMGEyZmQ4M2VhNzMwOTQ3YmRhNWMzYTk4NjAzMmU0MzkwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVkOTE1MjhiMTM4YTdhOGJjZTZmZjZlYmYxNTI3MjNkNmQ0MDZiNzZiNDAxNDg0MDYzNWRhNjJlZjMxYzBkMyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L72-L83",
+          "version": "repo-lines-v1:sha256:c3381a3ee0d3c3308466d90319e2b932de8b828949102d8e48601527626b4f28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzQ4MWY1NGQ1NjBjMDZlYjllNTcwMGQxMmMzYTFiN2JhMjBjNDkyZjU3ZTEyYWQ1N2ZmNmJhMzA0YzdlZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZjg4Y2FjZGQyYjA5YTVmOTM3NDhjNmE4NDM5M2I3OWQwMDQ2ZjZmZDY1NDhkMWZlMzI5ZjFiNjlkNjFiNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMTdjY2RmYjgxNDdlZjk5ZDkyZTllOWYyOTk4ZTJjOWE0MDM2NDQ0NjVkMTEwMTcwNjFiNTBlMjQ0MGYxNGIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L47-L49",
+          "version": "repo-lines-v1:sha256:6ec63b36aaae9284a98a3c56ad67138b689c720aa3608950d9294c9fff0747a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNhYzE3MDdhZWQ3Mzc1NTM5YTA2ZjUzZTBjZjNkMGNiZmFiYTNkZmZkZTUwZTU3MjE1ZTUzMWRkODQ1MzI5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBiMjE1MzI3NjBhN2YxNDlmNjZkZDgwMTA4ZWE4YWJhYWIzY2Y0ZDU0MjA5YzNlZjQ2MzZkZWViYjMyN2JmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI2ZDA4NWQ1Mzc3NDhkYjk0YWZiNDhlZWE4YWEzNWRmYzE5YzE4NzdjNGMyODQyNjgzMDQ0NWM0MTdkOTRkNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4734c7be40b943dd957780b613a595eb",
+      "statement": "QuickCaptureViewModel submits issues with labels status:inbox, type:task, source:manual (QuickCaptureViewModel.defaultLabels, using LabelRules.defaultStatus) plus exactly one priority label chosen from the picker (default priority:p2).",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L36-L38",
+          "version": "repo-lines-v1:sha256:e17b1920250a795cbca064dc68205defe4e7d47e07d6a7f33ecc91a5e7767903:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE4ZGIxYjU3MjIyZTJhYjVjYjU3YTc5YjhlZmQ3N2QzOWQ4MTBhOTE1MjAxYmIwZDA5NzNlMWYzZTQ2MGFjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYmVjNDBhZDg5NjdhYTlhNGJlNWI1OTI0YTRhZmE5MjFlZTk3NjQ0ZDhkOTZhZmMzOTcyN2ZiNTg1YTE5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA2YjNhYmQ3YTFiY2RiNmMxMTE5ZTM5N2YzYWIxNzIwNWIzNmI0NzQ4N2YxMWNmNjM1ZTgzNmE0ZTIxZGJjMCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L1-L30",
+          "version": "repo-lines-v1:sha256:4a7e3e83325baf843310d7602450e434acc79de3caee82685ae3a510ab4f01c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzQ4OGFiYjZmZmRhNWExNTA0MDg0YWI1ZTY0MTVlNGFkNjRkYzNjZDEwMTMwYTgzOWYyYmZhZTA3NjBjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NDYyN2E2YThiY2IxMmVjZDZjODk1M2NkMWZmMjgxNmMxYzMyMzc3NjA1YTc3OTMzZjU1MTM4ZWNmZjQ0YTcifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L83-L88",
+          "version": "repo-lines-v1:sha256:d403a7d4d25cc5c108a70eebbd8b360c59450423f203a2bb3e2f8a7f6d4f215d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkNzJlNjQ0YzY1MTQ4YjI1Y2ZkNWE2ZTY2MWU3Zjc3MGMwMmUzODMxNDIyOTI0YTg1NWYzMzBmYTYyZDkwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyMjBkMWM5ODI2YWJhM2JjNzYxNGM5ZDgwMzJkNjcwNTUzZmFmYjVmYTllZDJmZTQzNmEwZGVkNDdiODNiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE3ZjA3NTg3OTdmMjlmNGFmNmRhNjljMzk2ZjA2NmRjMWJhZjk4ZTVkYTRlMmU0MjMxOTMwZGUzNzUzOWU0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NjZjRmNzVlM2JhZGRlMDE0NzVlMzRjOTE2MzY3ODQwNTE5OTMxMjI1Njg4YzE4OWZkYzNhZmVmMmU1MTA2OSJ9"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/QuickCaptureViewModelTests.swift#L8-L45",
+          "version": "repo-lines-v1:sha256:ee6fa9ea00d0ec437432e498884f1d55eabe297ed635ced434cb7438ef24a416:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDgxNThmNGEwZWMzYWEyYjc3OTVmMWM4OTBiOGZiYjk5ZGYxYTM1YzY3MTM4ZjEyYjEzNzYyMjhhZDdhMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlOTQ0OGYyNjkxZmQ2MzY2ZmUxZjlhZDc0YjQ0ZGY3MDhmZDYxN2M5ZTJmM2UxNmFhNWM3MzkzMjUxY2RkMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxN2M0ZGJmZjUwMTk5MjY0Y2I1MmZhMzgwZTc2MjNmYTdmNDI4Nzg1ZTNkZjA3M2FjMWU5ZjBiZGYxYzNjZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bb9461ac26948018521db7a7e123b36",
+      "statement": "Submit rules: canSubmit requires a non-whitespace title and no in-flight submission; submit trims the title, rejects a whitespace-only title with the emptyTitle error without calling the client, and ignores re-entrant calls while isSubmitting.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L36-L99",
+          "version": "repo-lines-v1:sha256:85a3798d45a223b9dc37013d03cc29e18883c7fac863951b9f6f46d7cf8acd55:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYmIwMzE0OGFjNDNiNmJiMDNjNjA1ZjdiNWYwMDE2NWI2NTBhOGViYzI4ZGVkOTVmYTAyZjAwOWY4Yjk5YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NDE4ZWQ5NDhjNzM5N2RmYWQ1NDg2MDExYzE4ODNlMWExNGJlYTQxYTIzYWNjOWJjZDliZTgxNzIwYjFkZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNjg1OTRiNzQ3MWZkNzg3NmU2YzI2NTlmYjUyNDhiODEyZGMzMTY4MjIxMTkzNmVkMjI4ZTVjNTAzMTIzNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOTUwNDgyZjQ2ODFiZWQ0ZWJmMjI3YzI3YzkwOWFlNzVmMDkyZDRkMmQ3MmViMjRjYTI3ZDIzZjYzNjAxNDUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/QuickCaptureViewModelTests.swift#L61-L73",
+          "version": "repo-lines-v1:sha256:b3300bbe92dab1a949fc79cd8b6d33b52670735cdd9929e852ca439d5d645fe8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlY2QzNWZmNzNhMjFkOGNlMTFmY2UwNzAyYmMwODYyOTMyYmIyOTY0ZTNiMmViZGExODZlNTQ0Y2NkZDJhNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZDg0ZmJmZjFjZDU2YTU2YjhlNDQ4OTZlZjQ4MjBlYzczNzc2NTgwNGIwMmQ1NWJiNDIyNzU5NjA1NzA1NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZjM5YTg3MjM2NzBlYjBhMWFmYmExMzZhMTkwYTM3MjczNzZjMmJmZDAxMWYwZmVhMjEzNTc1NWI0ZjhkNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a3a306f5cf8400ba73b1f69d70e2627",
+      "statement": "On a failed creation the view model sets errorMessage from the error and returns nil while preserving title, body and priority; the capture window stays open showing the error and the task list is not updated. On success the draft is reset and the window controller calls onCreated then closes.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureView.swift#L87-L103",
+          "version": "repo-lines-v1:sha256:e8483209425582384f3891114899946d43846bb6833fa75ed50c6cee28382f80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwY2VhZjRlNGY2ZTRlZjNjOWEyOGE0MjBjM2Q5M2Q0NGFmMTRkODAwMWJiMWM2MDc3OGNmNzVlODU4MjZjNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDc5ODY3MGNmNzdiN2EyMmQ5ZjVkZWFhZTBiMGQ4OWU2MTFiY2FlMzU5NWYyYzA2NGJiMGVlMDUyMWY2ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNjkxMTZkZDI1MDA1MzIxMTFlZGFlOTY2NjY0NjU2MjZiNzUzNzU0YjExZTQzMWYxNDVjZmNmMDdiZmM2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNjk5YjNhODhmMWVlNGFiYWQwZGNlYTNhZDgwNzEyNmJiZWYyZDhlMGEzNDc4ODE3N2U0YmE1ZjJkZjQxOWQifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L108-L111",
+          "version": "repo-lines-v1:sha256:c682896e90cbe0d4a41398b8d9f529ce0cf44f550c2fa1ac047674b2a54792c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRmNDM1ZDJiZGJhZjI1N2YyMDVjYjc5NjMxOTJiMWM5ZjhmYTIzYjRlNjYxZDBkMTNiN2RkN2Y1MWQ1NGY5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU0ZGE4N2VhYWU5OGNiYTIyNGFjZDkzOTI3NWJhZmQ0OTAwNDM1YjA2YmQ1YTIxNjgxNjNjNTRlOWI5OTY2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjNmUyMWJjNGQ0MjQ0NWNkYmE0M2JhNzcxOGQ2MDE4ZjgyNTgzOGZhOTljNjNkNDE0ODU2NDU3YTY1MjY5MSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L66-L99",
+          "version": "repo-lines-v1:sha256:07c6f80265e18cea5560f2d1b536f3c111f664f00458230fde09ca0f87faaed0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTE2OWY1NzkyNDZkZDAzMDJlZjAxZThkZTRmZTc2ODY3MGYxYTg3ZjIwMzFkOTA5NjMzODhiNzg2MjQ3MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NDE4ZWQ5NDhjNzM5N2RmYWQ1NDg2MDExYzE4ODNlMWExNGJlYTQxYTIzYWNjOWJjZDliZTgxNzIwYjFkZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZDk0ZDA5NzU4YjczYWU5NTdkNTExNTkyMjE1MTQwNjVhZTFlMDM1YzllZTFmZDlhMGI2Njg4YzM3YWEwODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOTUwNDgyZjQ2ODFiZWQ0ZWJmMjI3YzI3YzkwOWFlNzVmMDkyZDRkMmQ3MmViMjRjYTI3ZDIzZjYzNjAxNDUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/QuickCaptureViewModelTests.swift#L47-L59",
+          "version": "repo-lines-v1:sha256:ab082840b94ebbef51db9eb355f3266dc7e39bfa7c2e13a80b9f410bd7f2a4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTJhZmUzZTZmNmNjNDM2ZTlkMTAxM2Y3OWI1MzI5NDExNmI3YzU1NDRhOGU4OTlkN2ZiMjY0MWQzMDBiMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGJhNGM2NTAxZjQ4MjQwY2FiMjNlYjNkOTZlNDNhNTJkMzA1N2IwMzExM2RjMzkxYjMwNTBjYWEyZGNiYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab90f7485ce84247a3b04e8a262b34af",
+      "statement": "AppDelegate wires the capture window's token provider to settingsViewModel.freshAccessToken() and its onCreated handler to taskListViewModel.reconcileRemoteIssue(issue) followed by a background refresh, so a created task appears in the panel immediately.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L62-L77",
+          "version": "repo-lines-v1:sha256:f54888e7f749c1cee10157cb4b59486a3b5ab144834ef8fcd2591b45fcb64b72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDIxOTA2NDRlN2EzNTE3MGFlNTY2MTg4ZTA0ODYxMjMzMmQxNmRjZmVmOGYxODNlNTJkNDIxNTk5NWZiZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZWYxNGE1OGQ1N2Y1ZDVmZjQ4NzkwOTUxZmI5NDBkODY0ODMxZWU5MjUxODM2NGY5YjU1ZmNmM2Y4Y2I0MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZjE1NTgwN2U0MTgyMjkxNWI5ZjkwYzQyMWEzNDQ0NTkxMzY2ZWVhMWU2OWQ2MjE3M2Q1ZjI4ZmUxYTI5MDIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L253-L263",
+          "version": "repo-lines-v1:sha256:cc93b8228eb70baf43283a8a4cfacfaa36e499337f857a6bc7ffc80b05559796:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZjM1ZDAzZDg5NzI3YzljMDU4OTgxZmM4NTQ4MTA2YTFhZWMzMDY3OTZlMDQwYTAzYTljMjkyNGFkYjM2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNWZlZTk1M2YzN2ZmM2M1NTkwNGQ0ZThmMmRhYWMyMjJkMDZkZDE3NjlmZTZiZTU0OWRlOGQxNGY0MTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZDE2NDU1MTRjN2QzMGYzNWI0NWE1ZmI4NDIxNDIzNzljODVkZTlkMjBjNjI2ZTBiOTZhNzM1MDQ5ZDI1NmQifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L356-L379",
+          "version": "repo-lines-v1:sha256:874ab1ff9ceeaa76e2c827beeda6f7047d275fdef42259775697daef4b9476a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOWU0YTljYzkxNDBhNjc2N2FmZjE3NGRmODA1OTNkNDZjMWM4YmExMzI2ZGVlMzhlNWI2NzNmNGE4OTUwMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmN2E0MTRlM2Y1NzEyMmM2NmZhNTQzMzM0OGYzMjNmZDFmYTgyZGY1Y2U0YTY2YmI4Nzc1MTkxYjdmNGFlZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9e04629cd504e53b2a6aaffd80df6c8",
+      "statement": "AppDelegate creates two separate QuickCaptureViewModel instances sharing one GitHubRESTIssueClient, one for the hotkey capture window and one for the panel quick-add composer, so their drafts cannot wipe each other; the composer binds only the title and so sends an empty body.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L62-L68",
+          "version": "repo-lines-v1:sha256:246e23dbf7bfa1ef8cdca446695d99c3a921cbc76bae1cf3c90b5ec27794274a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwMjE5MDY0NGU3YTM1MTcwYWU1NjYxODhlMDQ4NjEyMzMyZDE2ZGNmZWY4ZjE4M2U1MmQ0MjE1OTk1ZmJmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBjNDUzNDNmZWE3MTdhN2YwMDJmOGExYTg4MWQ2OTQ0MjY4MWY3ZTBhNGZhOGJhYWM4NTdiYzAyN2RjM2EwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZlZjE0YTU4ZDU3ZjVkNWZmNDg3OTA5NTFmYjk0MGQ4NjQ4MzFlZTkyNTE4MzY0ZjliNTVmY2YzZjhjYjQyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M2ZTM1NDUwZjA5MDQwNjliMzczOTc3M2UzYmQzNjEzMjdlNjM2MGYwZmI2NzUyMDMwMWNhN2M1YjFlOTc1MSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L88-L98",
+          "version": "repo-lines-v1:sha256:040609f82c6c16359dbe733763e21bbc0afecaf996dee5bfc6604843dc8c70a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MTE1M2RmMTNjMTgxOGRmYmM3ZDAzZTBkZjk5YzE5YTg5OWY1MTI0MjcyZTRjZDg4NWJiNTYzYTAyYTkxOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NzkzZDVjMWY3NTk5OWQ4NWQxZjJhZGI0MjNlYmMxNGJmMTIxMzAwOWU5MmQxOWVjZjEwYzNjMzUxNGI0MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzYzY4ODViZGUwZGZhMzlmMThlMjJkNWQxOTNiZmE4YzliZDlkMzliZWM5ZjBkNzBmOTQ4NmY4MzU5OTJkZDIifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/QuickCaptureViewModelTests.swift#L75-L91",
+          "version": "repo-lines-v1:sha256:a1c56d8ed52c5567499b937263091ba11802953d6125e18fb532e3ee713202bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMjRiYmIxNDdhZGI4MGNiNDc0NTI0ODIxMzdkYjAzZjc4ODgwNjRiM2M0MzVkODJhZWE4YzM2N2Y0MTRmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMzNmMTYxZmI0MTMzM2NlNTRjYWIwNDg0OTQxMzk5NGI5MzQyZmQ3NDFmYjJhZmIyYWFkMWJmOTcyYWY2OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NjQ1MjMyYzU1MzBkYTFmNzZkNDRiMTc3MzQ0Yzc4ZDQzMTM1NWMyYTRlMGJlZDYxNzI0MTI3MTZlYTE5MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f53bc34933bd42ae8463a81589ef08b2",
+      "statement": "GitHubRESTIssueClient.createIssue trims the title and body, POSTs to repos/{owner}/{repo}/issues for the configured task repository, omits body when empty, maps HTTP 401 to a rejected-token error and other non-2xx statuses to requestFailed, and fails with emptyToken for a blank token or a repository error when none is configured.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L113-L170",
+          "version": "repo-lines-v1:sha256:ec390ddd937eec27e0548c80458f55441a4629fee4e6d55e88dad686bbd86d87:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZGJmOGUxNTI0NTNjMDQ1NjNmYjJjYjA2OTRhY2Q1MDY3ZjExNzIxNTc2MWYyMWE0MzNkYTM1OGJiZTdkNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4M2UxNGY2MjRlMWZhNmU1ZmI1ODY0OWRjNmQ4NWM2NGUzNjE3MzYyYWQ4ZmRhOTlhODM1MGY1MTI0MDhlNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3Nzc4OTIxMzY1OTM2YzRhZjdiNjcwZTI5ZTIyOTI5MzYxYTBkMDYzOGZlZGRhYjY1MzU3MTk2ZjhkMDQ2OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExOGE4MGU4YmNlYmQ2MTY0NDUxM2QwNzJjM2M0OTQ5NjFmM2Q5ZWE1NDA5Y2U0OTA4YmU1NDMxYTViYmI2NjMifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L25-L50",
+          "version": "repo-lines-v1:sha256:2239e77fe4cdedd1c822b0eec38aadeee3a1a5e21259ad491287b42cb458ccff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZjZmYzlhM2QzYmE2ZTllMDNiYzA0NTNjMjRhY2RlNGEwOWMzZmY4ZDhiOThhOTRmOWUwMTU0NGEwY2I5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNTY0ZTI1MjJlZjk4NGY1NzQ4MDk2NWQ3MGI3Y2I5NTdkNmNjYmRkMjc5NTAxNTQ4ZWEzM2Q3Njc1NTM4YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd4ae42a534e49c192ba727b5a56af85",
+      "statement": "Cancel and close semantics: Escape, the Discard button and the window's cancelOperation all route to cancelCapture(), which is a no-op while submitting; windowShouldClose refuses closing during a submission, and windowWillClose calls viewModel.cancel() so any close discards an unsent draft and error.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureView.swift#L96-L125",
+          "version": "repo-lines-v1:sha256:3b35be8ffee29cef465ed8d5e16ce75c3746e2509b540f1f77727679e6237a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYmI5OWFiNzdiZmUzMTAxYTA2NGQxNTEyNDI2MDQyMDUwNTBiZTkyYWQxMzZmNDJiMjMxODQ5YmQ2Mjc3YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZmVjNjA4MjBhNzMxYzNmMzBiNzU2ZjI5Y2QwODFhOWVmOWRlNGFiNDZlMzhiMDMxYWFlOGFhNzQwNGRkNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMWUyMzM2NzY4M2VlNWY0M2RhYjhiZWU1N2NjNWY5NjVlZTRiNGMwZGI5MjRkMTA0NGY2MDVmNzM1MWZmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZWI1NzAwNDVmN2NkMmExOGE5ZmNlOTc4MzU3MTBiNzJjMDM0NzBmOTc2YmZmMWNiODQzZjVlY2E1MTQ1YTAifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L50-L108",
+          "version": "repo-lines-v1:sha256:fb1610f9813b6e9b3d774646d4b51cb2897c19efa868ce20951217c10f4ec05f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NzgwNDgzODc2YmQ0MWMwZWQyMDhiNTU5ZDY4Y2M4MjVjNzgxNGRhMGUzNDRmY2FkMmYwMmU3ODBhNDEwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNjI1ZDQ5ZDAzZjg1NGVjYmRkMzViZGY5ODQxYTJkM2I5ZjFhZTFhMDE0MzRhNWQ0MDcxODAzMDAyMzQ4NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYjNkZTRjZTc3MmFmOGEzODYwMTU2YTFmOTg4NjlkYTdhNTJlNzhlZTUyODRhYTJmYTVjZjc1MmQyN2MxZGUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L51-L58",
+          "version": "repo-lines-v1:sha256:e1550804390cc4c53afac8b34f2ea74b71d5c215541ea55aa1131967c0950e3a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEyZjJjNTBjZDA2ZTIzMzA2OWNiMzYwMDhjZDk5YjlhYjVkZWM1NzBmOWQyNjk3OTJlM2ViNzJjZTg2NjJhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RmNTc3Y2U3YjdhNGM5NzlmMjUzZmZmYWFiZDIyNTg3MjQwMzA5NTgyZjQ4NWU3MjI5YjY0YzU5NzhjMjhlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIzNGQxNzMyNWIzMjhlZWRhN2JkMTMxYWU5ZmE5MjFkZjRiNWI0NzcyYTFlOTVlYTZjYzhlMTdhZTNjZjc2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJiYTI1ZGMxNDk1MWViODg1NTg0M2E0ODQzNjJiZGVhZDQzYTZmYjY2ZmIzMzk5MDVlYzE1YTkyMDI5OWUwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_14c474952314495195838ba1b3f55f9b",
+      "statement": "The capture window is a floating, activating, opaque titled window with hidden chrome, moveToActiveSpace and fullScreenAuxiliary collection behavior, following the Nexus MacQuickAsk pattern with two deviations (activating rather than non-activating panel, opaque rather than translucent).",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift#L18-L52",
+          "version": "repo-lines-v1:sha256:43f244be2d34aa3736fc44ec00af8f2db9afb73acb1b084e0fd3463b8abc4a49:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYTllYTMxZmU3MjVmZThiMjQ1NDk3MjM0NTQyN2Q5Y2U4ZGU5YTFiNWY2NGMzMjM4M2ZhOGEyNGM5ZTRhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTQ3NGUwODc5M2I1YmFiNWRlZTkwMzU1MjhkNmMxNzZiMjkxYjIyNTdiNjQ5YTdkNGMyM2ZhMTNhZWNjNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZDUxZTVkNDNkMjU1Yjk2MzA1OGQzZGFiMDA4ZGEzZjU2NjJjZDBjNDgxMDk2ZTJkNDBiODA3YzNmM2Q3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMDM1YmNmYzBhZjdiYjcxN2I4NDQ2ZjA2ZmQxNjAxMDA3YjkwYjMwMzEyZDNiNmY5MDFjOTZiYzliNzkwMTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

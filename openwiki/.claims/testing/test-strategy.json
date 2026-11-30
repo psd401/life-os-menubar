@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ab051e0926a4c6e8a986ce84cc2d580789ac7dafc6b8c1d5faecbc22e522ed80",
+  "claims": [
+    {
+      "id": "claim_a7f7cca904794a79ad91a6571feaaf06",
+      "statement": "All automated tests live in a single swift-testing target, LifeOSMenubarCoreTests, which depends only on LifeOSMenubarCore; the App target is deliberately untested, so logic needing tests must live in Core view models or clients. The Xcode project defines a matching test target that the shared scheme runs.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L45-L50",
+          "version": "repo-lines-v1:sha256:b955d0797c17ce8f11acfec35921e13279d728501011825b797a27c2171dcf4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VmYjUyZjc3Mzk3OWJjYWExOThhNTZkMWI2NTQ0NGQ1ZTZmNmU0MTY2ZWE2OTRhZGM5Mjg1MDliOGM3MGVmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4ODAzOWVlYTBjMmE2NzRlZmQ0NTM2MGE0ODZkODNiN2VmY2QwMjBmMmMwNzM4MTJiYzBhZTE4ZTUzMTM0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M3ZDhkNGU5ZjQ0M2ViYTZlMDlhNjhmZjgxYzY5MjE5OTZhMzY1NDcxYWMxNmI0ODUzNDE4MjcwNmFlMjcwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYxYmVmZDNjYjczZWM1YzA5MWU1MTQ5NWMyYzY3Y2UzZjBlYzE2NTM4YjZmMmRkZTVkZTRiNmQxYzQ4NjMzYiJ9"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/xcshareddata/xcschemes/LifeOSMenubar.xcscheme#L30-L56",
+          "version": "repo-lines-v1:sha256:76e4a7c5779b9f050ba3813c6756cfe64835bc9715fd7ec9bf25ef70fc58176b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OTBiNjdiN2Y0NTM3ZDJkMjFlMmYzMjlmNTE3NWU0MjYzZmVmOWNiNjQ0NWFiNGVlM2M4N2I3NWRmMGM2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYTExZTdhODA3ZDMyMjk3NjUwZjU4ZDc1N2Q2ZWY4ZmU2NzQwODFmNWUyODcyN2IyODU1ZDA2Y2E5MzhkYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3YTNhM2RkMDE2N2VjNjhiZDdlNzM5Y2FiOGExYTBjNDMzNDkzMDU5OTNiZWFhMjM5Mjc1ZDc4NDdkZThlOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjYjQzNDQwYjQ2YzA1YTI4MjY3ZmI0ZDQ0MDkzMDkxNDAxODc1OTczYTYxNTE1MjgyZTUzMTI1MDRmMDFlOGYifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L36-L40",
+          "version": "repo-lines-v1:sha256:96b6d743d3fc23b3c6ff04a96af569b77962dcb35dcf6e9d42bfc38dc751e12d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRlZDhlZDM4ZTU4MGRkMjEyZWE2ZTBiZDdkNDgxNDhhM2ExYWY1Mzc4NzMzZDUyNDIxZjAxNzNjZjFiMGZmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYzQxNGI1NGNmODZkZmI0ZjkwZGZlN2Q3YmRiZmE2NjZiN2RkZGQzMmYxMjg2ZjIzMGE1YjUzMjQxODE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZkMmNhOTg5MTA0MGEzYzI3NDRhNmJlNjU5YzhlZTVlMjU3NTY4ZmFkYzUxOTExZjRiYjc2YTkyOWI0MWY1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYyODU1MDc2YTZiYzk5ODA1Yjg2ZTM1ZmVhYjMzY2NhM2Q3MDQyNDAzODVmZWQzMmRkZjlhMWU0NjM2NWM2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a5ebd4699ed4a709482b20df1fc9e57",
+      "statement": "Core collaborators are injected as fakes: actor spies/stubs for the fetching protocols behind IssueSyncEngine, lock-guarded in-memory stores for cache/filter/repository stores, injected now/calendar closures for deterministic time, and URLProtocol stubs on ephemeral URLSessions to test the real REST/GraphQL clients on the wire shape.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L186-L310",
+          "version": "repo-lines-v1:sha256:809a519a7b672d07d6d2fc3b91c87435c3a9ac796644cf7ed2bf5c6d3e190ecc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTAyOTkzNGVmODlmMjQ4NmViZGFiN2Y0MjllYTAwMmFmMGRhYWIwZDFlZDJkNmYwNWFjZmY2Y2EwMTQzOTI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkOTU0YjRmM2MzOWI0MTMxNjg4YmY2ZGM4OTAyMWNmNTM0MzViOWVkOTQwNWMxNWE4OTI4YmVmZGUyM2U1NGYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1NTk4MjY2M2VlY2M1ODRiNGM0MTcwM2UyMjg0ZDZjYWZjYzMzZTNhZDc3YWM1OTAyODExNjNjMGY4ODg5MDkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIn0"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L200-L290",
+          "version": "repo-lines-v1:sha256:97147b4a948ca4ac09433d7c446dbed2652588521e7e0eaae3674cd19ebd20fb:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZjliNTE0NGE0M2MzMjk0NTZhYTMyYzI0N2Q4MjI1NGM4YzFhMjZhMTViYTUwYzBmNzZkM2ViNzAxNmJkZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift#L655-L720",
+          "version": "repo-lines-v1:sha256:5d4899575c98a0be11b709cd36a430f2dbee6cd87a9f9826a87ee653386e1500:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMDMwZTk3MDg3ZjY4YzcxYTE0MmQ3MTA4ZmMyZDRlOTU3OTYzZDUzZTQzMDFlMDY1NjAwODZlZDlhMWE2NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZTg4NmI0Y2QwNmJhNTAwN2JlMjAzY2U1OGNhNTRhNzhmMjUyNjAxZjBlZTNhMjM4ODY0MjVlNTkzYmFiNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZTNkMDBhMTU1MDEzNWJjNDg1N2Q2YzZkMmJhOGI1ZTVmNDAwOGE3YTgyM2I2MWU3NDk1MWMzZTIwMDJhMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae4b3f681f494138ae9075507da40176",
+      "statement": "URLProtocol-stub client suites use a static shared handler and are therefore declared @Suite(.serialized); a handler that must not be reached records an Issue and throws, so an unconfigured install reaching GitHub fails the test.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L1-L10",
+          "version": "repo-lines-v1:sha256:0529b48473b8c2b71085355117bba82f81dc254ec38d8df80f7f89da57c10258:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTAwNjBhNTdiOGM4M2IwZTQ1ODA5N2FlNThiNGZlYjY0MmRlYTFhNjQ0N2Y4ZTE0ZTlkNWQxYTA3ZjAxZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2YjIwNGFkNDg1YzQzZTBiMzY1MzUyMDlhNjU2NmM5N2U5ZjNhMWY2YjY2NjI0ZWJkMDdiNTY0MjY0MGJhMGEifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L184-L198",
+          "version": "repo-lines-v1:sha256:b4aae56b77be79b597adfb40c88b72014a5feb2fc21ccea519d23386e87da004:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZmFlYTI4ZjI2MzIzY2EyNTU2ZGNmZjhjYmVhZDBiMTNhY2E3Y2I1ZjIzNzZiM2NmOGNiNzA0ODc5YzE0NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ODIxOGYzOWNlMTExY2Y0M2E2NjM5OGUyZDM4NDliYjZhYjFhZDJjMjFkZTQ3MWU1ZmM3MWZmZTVkOWUyNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YjNkMTA2ZGRlM2QyMTgyMjdkYzBjZWRmY2NmZGFlMDIyNWE5MjFhZTMzOWViNDA0NTAzYWFmM2ExOThkMGIifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L270-L311",
+          "version": "repo-lines-v1:sha256:8736554d123454b9c74b6d2893edfffd7e43aecfd75a889abc10e493bef46702:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYTIxNGIzMTUzYTAwMzlmMjVmOTYwMWUxMGM2M2Q5NTZiZmExYmNiNzkyMDEwYzEzODBjMWNmZWMzNjU5OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNzIwZjU0YzczMWY1NTFjODVjOGQzMTJhYTI4MTE1ZWI2Yjc0MTg4YWNlZDMzNzk5ZGM2Zjg2MGMwZDI1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_941057c2cae042939f407dab97d2f436",
+      "statement": "TaskRepositoryFixtures.swift provides the shared fixture repo (octocat/tasks) used by client tests, deliberately not the maintainer's repo, plus a reference-semantics InMemoryTaskRepositoryStore so tests can change or clear the configured repo after handing the store to a client.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryFixtures.swift#L1-L44",
+          "version": "repo-lines-v1:sha256:2b2f9beb72c40536f6be04f042055dc8a86a3f2e93ce1a71410f8a6d470a01c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4a66b0223d8400aa3514fe71f5d8286",
+      "statement": "BootstrapScriptContractTests parses scripts/bootstrap-task-repo.sh (quoted name|color|description lines) and requires the declared label set to equal LabelRules.requiredLabelNames with equal counts, so the bootstrap script and the app's required-label list cannot drift; it depends on the script's one-quoted-entry-per-line layout.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L155-L183",
+          "version": "repo-lines-v1:sha256:875d072ee1f2e19a685e74afab39856bd81f770b938fab8938039882e14afdc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZTU5M2I5MmEwYmJlNTAwOTVhMjA3NTM5N2U1N2ZmYmIxMTcyYmM3MGE2YTU5NzFkOTVkYjYyOTI2YWIxZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/bootstrap-task-repo.sh#L62-L76",
+          "version": "repo-lines-v1:sha256:21177d583b5484a0a1982e5f031fbac65a1b97fd1e371f267149d532ee46ee98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGU2NTM2N2JiMmQ3ZTQ2YTAxNmYzYjc0NDI0M2NkYjI5Y2NiMTZhODI1M2FkYzdiMDc2ZWI0NjUwZWVkZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxNGUyMmY4OWRjZDJlMmIzZDY4NjBmZTNmNzY4OTNhMDc4ZGU1MGEzNTUxYTQzMzVhMzNkNzk3OGY4MjE1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNGQ4MGJkOTEyMjYyNDFkZGE4YjMzZDNhNjA4MmUyMjMwOTU3NzdiYzA1NjU4YzFiMDcxYjE5ODE2MzlmYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d56d50041d4144199599c532234b66cf",
+      "statement": "LabelRulesTests guard the label contract: status/priority swaps remove every previous label of the family, preserve other labels, repair missing families with status:inbox/priority:p2 defaults, treat swaps to the current value as no-ops, and reject contract labels in the non-contract editor.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/LabelRulesTests.swift#L1-L100",
+          "version": "repo-lines-v1:sha256:595ab41a955b537ad00c37ec051d1b5e39f7d9862631694073a0c1f378402954:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYmFmOWJhZWIxZWU5NWE5MmIzZDNiMTFjMDc4MWY3MDA0NGFmNTYwOTBkZTkyOTcyM2ZjMWJlNDdhMWRiZTdhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_11ccc2f2d714411cbae1507f5a674971",
+      "statement": "IssueSyncEngineTests pin sync semantics: first refresh uses a nil watermark, delta refresh uses the watermark and merges updates while dropping closed issues, a refresh over 24 hours after the last full sync performs a full reconcile, a failed refresh leaves the cache unsaved, and Project v2 dates merge even with an empty delta while missing scope clears dates without failing the refresh.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift#L7-L195",
+          "version": "repo-lines-v1:sha256:3e8f360dd3be4bc6c77872d6bc66773af7c9358a63bcc6b88ac7e59750e8ce9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYzA4MTU4ZjRhMGVjM2FhMmI3Nzk1ZjFjODkwYjhmYmI5OWRmMWEzNWM2NzEzOGYxMmIxMzc2MjI4YWQ3YTFkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNjAzMzk5ODliZGZiYWUzNTg1MjNhOGVhY2EzYTBjODM2YjhiMTQyNzFlZGNjOTk0NjQxMTZjN2M1YjYyZmI5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzMGFiNzhkZmMyNmM4MGQyYjcyOTliZDhhMDQxYTUxOTYwYWQ1YTFiNzE5MDY3Nzk1OWE1MTVlN2Y0ODA4ODE1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMGY2N2JiMmMyM2EyMGNiZmQwYTA4ODBmZjJhY2RmZmRiNGZjZWFhZDc5MDk1NzgzNWU2ZTA2MzZjZjcwZWIwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_510197ef145c4a40b4d36ba33c466182",
+      "statement": "TaskListViewModelTests guard cache-first behaviour: cached tasks load without a network request, a failed refresh keeps cached tasks with a non-blocking error, an empty token does not drop the cache, and clearCachedTasks clears both list and on-disk cache on sign-out.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift#L7-L110",
+          "version": "repo-lines-v1:sha256:818b20e7cbb05e51e187d7d9045c282d80e7778a24e0eccaec763f23b95fdcca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0NDc1MTQwZTI2ZTljNWExNzExZDY0NDVhMThiN2Y0YWUyMDIyZjk5M2VmNjI4NDA3NTU0MzAxYjk2ZTBkYzIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNzhhMDgzMmJlYjQxZTlkMTk4YWU1MGQ3ODMxNjM5NWQ0MWFhZTY0YTc3Njg2MmNmYTU4MjM3Yzk1MjQzMmZjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiMmZlMjZkYzI1YjJiMzA0YmQ2MGYxOGVhYjc4NjJkZDY1MmUwNmY3MDBiOWYzYTc4Njc1ZGU2YjA1MGEwZWNjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_abaea5fdfa4c47999a20532e7791fbf8",
+      "statement": "Each GitHub client suite includes a test that an unconfigured repository throws TaskRepositoryConfigurationError.notConfigured, and an unparseable stored slug counts as unconfigured, enforcing the no-default-repo rule.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L302-L302",
+          "version": "repo-lines-v1:sha256:b73ed89504fc8c8f949bcfd7be319468fc7afcb7fa6d995c40bb4b6972f86dbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjczZWQ4OTUwNGZjOGM4Zjk0OWJjZmQ3YmUzMTk0NjhmYzdhZmNiN2ZhNmQ5OTVjNDBiYjRiNjk3MmY4NmRiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjczZWQ4OTUwNGZjOGM4Zjk0OWJjZmQ3YmUzMTk0NjhmYzdhZmNiN2ZhNmQ5OTVjNDBiYjRiNjk3MmY4NmRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI0ZGYxZTdmZDk4NjEwZWVlMjY4OGM4NzlkMmZkOTJhZTA0NGYzNjA4YWUyMjdmMWQ0M2ZhMTYxNjlmNzhjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVhMTFjMDQyMzBjMDQ1YzZjNjFiMTU3NzgwN2Y5MTQ2NWU0ZTljZDcwMTlhOTJkMzE0YWY1NGM2YjgwMGRjMCJ9"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L184-L198",
+          "version": "repo-lines-v1:sha256:b4aae56b77be79b597adfb40c88b72014a5feb2fc21ccea519d23386e87da004:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZmFlYTI4ZjI2MzIzY2EyNTU2ZGNmZjhjYmVhZDBiMTNhY2E3Y2I1ZjIzNzZiM2NmOGNiNzA0ODc5YzE0NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ODIxOGYzOWNlMTExY2Y0M2E2NjM5OGUyZDM4NDliYjZhYjFhZDJjMjFkZTQ3MWU1ZmM3MWZmZTVkOWUyNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YjNkMTA2ZGRlM2QyMTgyMjdkYzBjZWRmY2NmZGFlMDIyNWE5MjFhZTMzOWViNDA0NTAzYWFmM2ExOThkMGIifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L100-L150",
+          "version": "repo-lines-v1:sha256:a28bb115c556742a1cded5f7258b799befa1a3ac8c688580b6e688e21e7f2e51:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNDI5Y2E2Yjc2OGMzYTdkZDgyZTQ2MWE1N2NmYTY2NWE2NGJjMjgxY2I2NDc1MWVmZjgwYTVlMmVkMWE3ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZGQ1MzU1NDJjZWIxNzNiYjg1MmU1MzI5NTQ3M2YyNGRiOTJkYzVkYzgzOTQ0ODFmN2M3ZmU2OTJjMWRhNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NWU2ZWRhYmI5ZWYzZTUyMzg0MjMxYWIwZjRiNDUwMDFhMzhiM2FhMWU1ZmYwNTJlNjA2NTA2ZTFiNjMyMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fcc3cb64f7d4215ae124148d05d7f08",
+      "statement": "Test policy: Core logic is test-first, lint is swift format --strict with zero warnings, and no suppressions or disabled/deleted tests are allowed; Tests contains no swift-format-ignore, .disabled, .enabled or withKnownIssue usage.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L8-L12",
+          "version": "repo-lines-v1:sha256:29e871b6666a6113e82311cac1ffe1ab3e2ee377a6f70b5a6f0c5c9d273b136a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdmNzY0MDIyMWJhMDhmOTE1MmVkMDFjZWExODg3MzI2NTJlOTU4ZmNkMDZiMzFmMmM3YmYxNTI3NjhmMGRlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRiM2M2YTYxODdiY2Q5ZDY4M2E5ZDFiMTI5NGIzZTE4YTMzZjM5ZWNiOGFhNzgxNzU0Mzg3ODM5ZGEyNjVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RkZjA0ZTRiZGQ4M2VkNmE2YjYxZTk4M2ZlYjYyMjU4MDRjNTBiY2FhMTIwNTNmNDhlODU0NDRlNjcwMmQ0NyJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L96-L106",
+          "version": "repo-lines-v1:sha256:3f974da73f18fee01e7725d23b900bd4a2ef7348a30bf32f212f83165a8f69a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZiOWVhNmRiYmQ4OGFlMDFjYTk3NGNlOTA5ZGNjNTI0ZmU0OTcyYTYyY2QxZTUzNzRlNDhlODUyZDIyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM2ODJlMjU0YzkxYzlhMzNiN2FiYmFlNGZlZjY4MGMwYTgyYTI5NmE0NmFkODY4NDU0ZWZkZjg2ZDg4NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNzM4NzY3YWE1ZmExMDY5YmQyN2I0MDE5NTNjN2EzOTdlNWM2NzZmOTdmOGY0ZGUwYjQ4ZDdkNThiNjFmNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwYzc4NDkwNGVkOGExNDM2YWUzNWI2ZDk4NWJhYjJlZDEyM2ZhYzAxMTMyMGRiNTA3OTlkMTJmMmE2M2MzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb06be31d4214cf38eefc6f2bb0d56d0",
+      "statement": "The gates are lint, swift test (fast SwiftPM run of Core tests), xcodebuild test through the Xcode project (the authoritative gate, with CODE_SIGNING_ALLOWED=NO), and a Release xcodebuild build; CI runs them in that order and skips Markdown-only PRs. The Xcode project lists test files explicitly, so a new test file must be added to the test target or xcodebuild will not run it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L63",
+          "version": "repo-lines-v1:sha256:71e4965e29dea93749653f135aaabde6742cc3f96a0e54d4df68a947e4bdad7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.psd/verify.json#L1-L6",
+          "version": "repo-lines-v1:sha256:377ee5cd7a004651be74e83eed1574364b02d95c0e7495ac9760ea644edad2ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ3YzIwOTQ5MDNhMGYwMzEzMzNkYzVhZjU4NWE4YjM5N2M3Y2QzYjA5M2I5OGFkYzNkNWUwOTVhN2FmZGQ0MSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L8-L38",
+          "version": "repo-lines-v1:sha256:acad0c10abafab11ba64c9cb8ae9462c9860d3feb0adac5ad466ad75cfe16b79:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3Zjc2NDAyMjFiYTA4ZjkxNTJlZDAxY2VhMTg4NzMyNjUyZTk1OGZjZDA2YjMxZjJjN2JmMTUyNzY4ZjBkZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OGU5ZWE5YWMyNzk0N2VhODc0YzYwNzY5NWI0ZGM0NDA1NzE2OWYwNzQ3NTgyMjg5YTlkNjViMGU0Yzc5NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YjNjNmE2MTg3YmNkOWQ2ODNhOWQxYjEyOTRiM2UxOGEzM2YzOWVjYjhhYTc4MTc1NDM4NzgzOWRhMjY1YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlN2Q5NDA1MjM3Y2YzMzdhMzRmMjg3OWY3Njg3OWUyZDUzZThiMWYxZTAzMjUwMGUyNDY0NmM2NGQ1NjdhNWQifQ"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L273-L304",
+          "version": "repo-lines-v1:sha256:b7cfe344176ac415b3b0e67113eb8d075a526e6c7aa757319d3bd9bd602adec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ODVjNjFjMmE4ZWQzNzEwMWQ2ZjJjNzMxNzkyNTc0YjI0OWM3NzZhNGNkOGU3MDFkZDUwNTUzNDk1NGU2MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOGZjNGVlZjFmZjM1YzkzZjY4MTM2ZDA3M2Y1MjA4ODU1OWQxMjQyOWM3Y2YwZjk0Y2UwMmM4ZjcwNWVkN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzN2Q1ZDJlMjk5YjU1Y2Y4MmNmNzkwZDA5Nzk3MjQ1NTcxMDhmZmZkMDU0YTY5NTIyZTQ2ZGZlZGNmN2FlYTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}
