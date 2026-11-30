@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7d0575df4b54b0f86a25793707dea01b78ed0853871b26fc79cac62a2dbe454f",
+  "claims": [
+    {
+      "id": "claim_e83c4a8cb6104e8da7f9cf09fe6e5e8f",
+      "statement": "The package is split into a UI-free, tested `LifeOSMenubarCore` library target and an untested `LifeOSMenubar` executable target (AppKit/SwiftUI) that depends on Core, KeyboardShortcuts (exact-pinned) and the local vendored NexusKit package; the test target depends only on Core.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L52-L62",
+          "version": "repo-lines-v1:sha256:631998b482c9250855dca9226d0588c9dec79991588472a51ccb5ffb16fb8059:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ODAxODgwN2ZiMDQ1YjU5YjFlYmQ1ZDgxYjIzZTc2YTlkM2JlZjEzZDY1MzNiZTQ4NjUzMzYxY2ViNGFlOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDllOGY5OGZlNTA1NTU1NzEzNmZhMjJjNjdmNDEwNmQxNjNhYTEyOTBhM2RlMzI1MDk1MTc5ZDBjYzIxZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMDQwMTY3OTRhZTk0MGJmY2FlMDUzMzU2YzNmYTJkM2Q2NjdiYzkxMWU1ZmU1OGNjMTU3OTU3OGQxMjI0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhY2IxMWI4OWRlYTM4NzU5NWI2Y2YyOTg2YTdlODczM2UwYThjOWQyYjE2NGYxMjgyZDg5ZTlmNGQ3NzUxN2QifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L1-L47",
+          "version": "repo-lines-v1:sha256:5c8f518d24bcb317414d7782748474fa47a86eaee14cb24764104d3f63eb63a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzODdmNDIxNzM2YmJjNTNkM2VhYWUxNmM5OWNmM2UxMWNmNmM0NmJkZmIyYTE3OTBkNmRkZWE4MWNkZDU1NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da084b6600f84e42beb4c6afcce7490d",
+      "statement": "Package.swift and LifeOSMenubar.xcodeproj build the same source directories: the Xcode project builds Core as a static library, links it into the app with Resources/Info.plist, references Vendor/NexusKit as a local package, and includes the LifeOSMenubarCoreTests bundle, while SwiftPM supplies the fast `swift test` path.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L8-L40",
+          "version": "repo-lines-v1:sha256:991aa8d909ef1bc5fda8ff0ba70a6a3a959e6169813a5c1b7b258d26b3730a6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3Zjc2NDAyMjFiYTA4ZjkxNTJlZDAxY2VhMTg4NzMyNjUyZTk1OGZjZDA2YjMxZjJjN2JmMTUyNzY4ZjBkZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YWZkNmIzMWFmNjIzZmQyODM0MTk4ZTQyZjZhODYxODVhMzg5M2RhYTdlZWM4NzkwY2Y4ZTdlNDE3YWIyYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YjNjNmE2MTg3YmNkOWQ2ODNhOWQxYjEyOTRiM2UxOGEzM2YzOWVjYjhhYTc4MTc1NDM4NzgzOWRhMjY1YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZmQyNDA2MTY0YTk5ODM4ZTJiN2M1MmUyODUxMWZiODYwOGQyMTk1NWU4M2EwNzE0ZGQ3ZTQxMDQ0MTUxOWQifQ"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L544-L570",
+          "version": "repo-lines-v1:sha256:536397d10419f2a2b486d0eaa555eda29d9e06ea8fa6c4f0ecd72e86dba552f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZjE0YzgxNDIzY2Y1ZmJmYjcyZGE4MGI5ZmYzNmZlOTAxMDVjZDI3YzczZTc0NGM3NjE0NmJiNTdjMWIyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZmViMzE2NzVjOWFjYzViNjZkYjJkYmIwOWY4OGQ2NWFiODU1NTRlNGFkODgyYzcwMzMxMzRkNGZiMTg0ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMmZiY2ZlMzQ1Y2I1NmQzYzUyYzVhNTZkNGZjNDQ2Nzk1MDU2NzA0ZTY0MmJlNWM5Mzg0NjBkNTM4NDJjY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhOWVhN2RlY2VmOTg0ZmEwOWM0ZDRiMWI3OGU1Nzk5YzhiZGNmYzg2NjIwZDZhODI4NDIwZDlkMDRhOTE4NjMifQ"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L687-L708",
+          "version": "repo-lines-v1:sha256:77a16107b698db42dc9c3c4b0a52fe05a09fe8e123c44487b3c76f1d100a2fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMjAwYjI3MmUzNzBkZTVjMDg1YjU3M2MyMDljYmRmODlkYmE3MzhjNGViMDI3NTQ5NjE4YjQwNmYwYWE2OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMmQ1Y2EzZjlmNDIwOTI3YTVkYzVkM2M4ZTU4MjcwMmZkZDk5NWNlZjA0OTUwMDRkN2QxMDViYjFkOGRhMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMzc3YzBlYzExZTQ5ZTg0NGY3M2EzMjA3NDQ0ODU1ODFhOWNkYmNiOTY3OGVlNTZmYWE1NDU2NjY2OGExZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNTM0N2U0NmEzMDMyZGFiZmY0MjkzNjEyNDUyYjM5YTg0NWZlZjkxZDUwYzlhNGQzZThmZGIyNTNjNjQ3MTAifQ"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L71-L72",
+          "version": "repo-lines-v1:sha256:dec6e19eb6e4ad24021e0dce709386422e85354274f008e69d34dcac66a18466:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQzYTM3NWY1ZDkxMTBiOWE1OWUyMGI3M2Y2Yzg5OGI3YTEzODdjODQ5NWQ4NzY5NGViNWVhZDdiMjkzYTY0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJmYTU1M2IxZWZiODYwOTcyMTFiOTk1NjY4ZjQyYzcxMTIzNDJlNDdhNzYwNTNhMWFhNzkyMmVmZDUzMzAyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBmOTkwYjc2NmQ0ZWU4MDkyYTg0M2RiZGZlZDliMjkyNWRkNmFlZWRhOTc0NDhhNzBkZWU4NTE5YmFlZGY0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgwNmUyZjhhNGU3NWFmZjMwYzI1NjBkYmI2YWIwMjIxZDFlYzE0ZmE2ZjE5YTZkMzFjMzhkYjI4ODAzZGJiMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc5639b23ca64d7bbb3c934b2ac199df",
+      "statement": "Core does not import NexusKit and the App target sources all visual tokens from NexusKit; NexusKit under Vendor/ is read-only, refreshed one-way from the design system via VENDORED.md.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L98-L112",
+          "version": "repo-lines-v1:sha256:c6b7ba1e5c7479ecd8defd84005b09343f39da7e36d6ab2ac267eb008761e9ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZTJkMDVlZDkyZmNkNTAyZjBjNjIyZTRlMWE0NmFhYTE2OTdjODRiMjFmYmFlYTk5OGMzOTI4OGNiMWE4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YzQyY2FiMTE2Y2Y0ZTE5NmQzNjMxNWQ5OTI3ZmYwMGZiNmUyZDkyN2FkYTNkNTUzMzU4NmJlYTM5YTA4NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ZTBmYmIxOGJlZDhjZjQ3YWEyY2YzNWYxNGRlZGI5MzRiODJjMzQ0NzQ2MDQyODZlMWE5Mzg4NTU0MmUzNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiODQ5ZjE0MmZlZGEwOWE1MmUzZGYzZjI0NDhiZmE1MjA2YTc2MWRjODFjNjg1YTZjOGZmMTE0NWViMzkzMTMifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L24-L38",
+          "version": "repo-lines-v1:sha256:4963111cebd4356895feffbd54353758fc4d532c7b31e1cc7b4b5bf42aef21ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM0MTRiNTRjZjg2ZGZiNGY5MGRmZTdkN2JkYmZhNjY2YjdkZGRkMzJmMTI4NmYyMzBhNWI1MzI0MTgxOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NDE5MTE5Nzk5YTUwNDVmOWY5OTkxY2YxZjkxMGE0OGZjYmNlNDU4MmRlMDE3NmM4MzJhNjRhYmM3ZmYzNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NjM4ZTFhMTU0ZTQyOTNhNDU5Y2I3NDQyOTAxNDEyYmJkMDU1ZGFhNTFjY2VmNzA2NDY3M2Q3ZDU3NWM3NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5M2QyMjdlNzM5MTg1MjYyZjFlYjkyZGRmNGJmM2Y4M2EyNWYzOGZlMDk2MGExM2VlNjUyYWU4NWQ1M2NkNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_359fd6dc5f27454580d8d9eb27e05ee1",
+      "statement": "LifeOSMenubarMain registers the bundled Nexus fonts via NexusFonts.register() before creating the NSApplication delegate, because unregistered font families fall back silently to the system font.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/LifeOSMenubarMain.swift#L1-L20",
+          "version": "repo-lines-v1:sha256:fad510258432015d1f4ba54a647fe3d1f2e8348f3d9e497c0da3327b65353753:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMzYyZGQ0NjUwMDgyZDM0N2RhMTFjMmRlYzc0MjBjNDJjNmMwZDEzMzYwNTAzYjg4OGZjOTgxZmU3Njk3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f231d5212ed4d4b97166d8b5989faa5",
+      "statement": "AppDelegate is the single composition root: on launch it sets the accessory activation policy, builds the cache store, sync engine, task list view model first, then the settings view model (with AppKit-dependent behavior injected as closures: opening the device-flow page, sign-out clearing the cache, repository change resetting the list and refreshing), then controllers and views, with no DI container.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L5-L131",
+          "version": "repo-lines-v1:sha256:09ef76bcf0dc979a16cd09b6f9d4ba142d8ec07ea64ca2d6957d50c258a9487d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0NDc1MTQwZTI2ZTljNWExNzExZDY0NDVhMThiN2Y0YWUyMDIyZjk5M2VmNjI4NDA3NTU0MzAxYjk2ZTBkYzIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5OTFmODIyNWRjMTVjYjQ0NGZkZDY0MDhmZDhkZmU5MzkzNGVlMGY2ZGM0YjE4M2M3MDQ3NDIwZDdjYmUxMTJlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f606353b3094c059f718b095233b2c2",
+      "statement": "Quick capture uses one shared GitHubRESTIssueClient but two independent QuickCaptureViewModel instances (hotkey window and panel composer) so drafts do not clobber each other; created issues are reconciled into the list then followed by a refresh.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L61-L83",
+          "version": "repo-lines-v1:sha256:886193e1eac7a58f648db7ef41183651c702ab2f403937ef7f4e719bebf175c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NzA0OTYzOWVhN2M4MjA1OGM4MzNlNmE5Mzc0NjllZTE4OGJmODQ3YmQ3MDk2Y2YyZDA0MzFhMjJlZTNhMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMGU1OTE3MGJiYjAzYzY5YjFlZGRhMjBjM2YzNzI0N2E5MTFiNmYxOWEyNjM1NTVmYmFkZmNkZTNlMWI5MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhZmNiYjZlNjQ5MWRjYTNhODk5NzAwMGFmMzEzMzMwODYwN2FkZjk1M2FhNjAyNzA3MDk1MjhhYzYxNDllNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_03a29d9f5c2a4b1a8f8876b772fb265c",
+      "statement": "All request paths obtain tokens through settingsViewModel.freshAccessToken() (not a stored token), because expiring GitHub access tokens are rejected after eight hours and this renews them first; background refresh starts at launch and is stopped in applicationWillTerminate.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L108-L131",
+          "version": "repo-lines-v1:sha256:3622bad31bddfb5eced2ab9608bb5940f7ef57a8cada178caceffdbf52bbd48e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOTZhNDgzZTgwMGMyOWYyMzJmMWU5YjVjNzJjNTQ3MWFkODg3MGY5ZTZkZDhkMzc1NmE2NjI1MDFhOWIwNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift",
+          "version": "repo-file-v1:sha256:6cb13b714a560c1cabc152ac7e6136063662d7b715aca55d240c94eea83720be"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a7587deb1c94e1a8bdc493ef0322d3c",
+      "statement": "Resources/Info.plist sets LSUIElement=true (accessory app, no Dock icon) and AppDelegate returns false from applicationShouldTerminateAfterLastWindowClosed so closing windows does not quit.",
+      "evidence": [
+        {
+          "resource": "repo://Resources/Info.plist#L25-L26",
+          "version": "repo-lines-v1:sha256:8f86626e09bc328fe4fcf39a96e277433821d64ab5cd911c909ca19cb2ffcb23:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E1Mzg5M2EyNDVkNTEyYWM3NjkxODAyMzA3MzY5YTdmOTZiMWU3NzViNDdjNTZlODM2NTZlMzRiOWM3YTA3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY4NDk4NDllMGYwNWMwYTAwZDU1YzRkZDNmNGE4YzU4MzhmODI3MTUyNzViODczOTNjODFlZTA3Mzk2ZGM2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDViNDI2YmM3MmUwZDdkOWQ1MzYzM2UwMzgyYjZkMzhmZjQzMTE4ODFlODE0OTk3MDJkM2UzNjMwY2ZkNzRlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ5OWZlMmY3ZTYzMDhiODkxNDVlNDc0MTM4NGM4OTVhNTRlZTUzYjc3YWEyZGQ4MjdiMzRkZDUxMTkxMTg5MiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L122-L124",
+          "version": "repo-lines-v1:sha256:5c49458c407e6101e3ad620154add8c739aad2d1fc486da6ba06c93bf679be3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlNDc2MTg3NjZmMDg3YzZhZWUxNDliNWU0MWNlMjgzZmZiNWQxYzEzYTJlNDJmZThlMzkxMWI0M2RlMGQxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFhZmE4ZDc3MTlmOTI3YWViOTU4ODAxNDk3YjNkNTViYzIzZmY5Y2I2NmYwMWQ4NTU5YmQ1YmE4N2QxMzliNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzEzZDc2ODQzZGIyYTg0ZjU4MmE5MTAxODZmZTkzYWRlYmIxMDJkODlmYzdhODZjZWJkNmJlZTg0YTJhOTM4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_624ecb84bac64d62856dfc73fe6f57a9",
+      "statement": "Persistent state is split by sensitivity: issues.json and filters.json live in ~/Library/Application Support/LifeOSMenubar (issue cache written atomically), the task repo slug (`taskRepository`) and menu bar count (`menuBarCount`, with legacy `todayBadgeEnabled` fallback) live in UserDefaults, and the GitHub credential lives only in the Keychain.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift#L53-L107",
+          "version": "repo-lines-v1:sha256:0e636e94e3fa059da8407ba2045c853ae5404890a102f1e6f3d1d23d677d7a6f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmY2IzYjk4MmQ1YzM0MDY2YzZkN2M1OGQ2ZjZiNjAzYTRkOGZlOTExMDNlMTk3ODc2YTE0MzU2NzRhYjMxNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift#L28-L101",
+          "version": "repo-lines-v1:sha256:6335f7fc8881cbb7f030dcdcc39e82f88a4e7b14726afb6e2f3c77f478b8052e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYjUzYzYxNGY2YzQ4Y2M0ZDFiZWU1NmIzNmQ0OTkwMzY3NWQ3ZGZiZjgwZTlmY2VlZmE0NDE5N2NkYTc1ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/MenuBarCountPreferenceStore.swift#L33-L68",
+          "version": "repo-lines-v1:sha256:2b20faaab46395535185a0662ba6a96d522d608e8b2772600ab856490178ca81:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MWJiZjhiMjMyODQwZTcwZDQwNjI3NDk1M2JhNTg4M2MxNzNmYjRlYTdlZjcxYzdiYzdmMjJjZGNkODFlNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1OTZiMjJiZDlkODIwNjYxNjJkMmFmYTBlMjQxMGM4OTcwZDI1N2MyYTcxMWE2ODNhM2ZiYWVmNTYyZjcwNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskFilterStore.swift#L70-L87",
+          "version": "repo-lines-v1:sha256:a31db8efe4f518876489607ac0d72ef76c0f53b7a5d5815b83bf1c68c5d9de40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MjczZmU2OWZlZGRiYTM2NDliOTYyZTAwMmI0MTg2NGQ4ZjRlZjFiNGIwM2RlNGM5YjdmNzYzYWUyNTU0OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L127-L160",
+          "version": "repo-lines-v1:sha256:85f6a6e52af9adee12ca71172d3986f829d7d1aa384ac531738ecebf77803964:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOWVlOWU1Y2I3MTEwMTRiOWQ1ZGYxNmMyOThhMjhjODVlZmEzMmYyYTA3NjgzM2M5ZmE3ZjhkNDZlZjVlMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a81f51826dd545ab95fcb6a249595691",
+      "statement": "KeychainTokenStore keeps access token, refresh token and expiry as a single generic-password item updated in one write (GitHub retires the old refresh token on refresh), with accessibility AfterFirstUnlockThisDeviceOnly, service com.krishagel.LifeOSMenubar and legacy account name github-personal-access-token retained for compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift#L1-L101",
+          "version": "repo-lines-v1:sha256:112b3f10e6801def833f703df6d69f1864011be5648aa9a6c50152a44c30bf96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZGE5Yjc1ZjY0YjEwNmViNTQ0ZGUyMDFmNTk5MTIyZDc1YWJjNDgzYzViMTU2YmJhNmMwNWMwZjk1NmRiYzNjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_94a87281c4df43219ddcfbad27bb5871",
+      "statement": "The four GitHub issue/project clients resolve the configured repository through TaskRepositoryStoring.requireRepository() on every request, so repo changes apply without rebuilding clients, and an unconfigured or unparsable stored slug yields TaskRepositoryConfigurationError.notConfigured before any network call.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L47-L47",
+          "version": "repo-lines-v1:sha256:0f8e8191138c66d3dd2441c26a593dd9cbdec2ec0323997d97fb54bd89041549:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4NjUwOTVjNDlhZWZkZGFjNDAwMTdlYTc3MzdlOGIxYzFjNTA4MWRhN2VmNzEyNjJkMzhkMTc1YzBkOGJiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzMmE4ZGMxYjNkY2EwNjQ5OGIxODE1MjYwNjBhNzc4Y2NmM2U4N2MxZWZjMDdmODhiNmQ2MzA5ZjM0ZGExNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift#L47-L47",
+          "version": "repo-lines-v1:sha256:0f8e8191138c66d3dd2441c26a593dd9cbdec2ec0323997d97fb54bd89041549:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4NjUwOTVjNDlhZWZkZGFjNDAwMTdlYTc3MzdlOGIxYzFjNTA4MWRhN2VmNzEyNjJkMzhkMTc1YzBkOGJiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzMmE4ZGMxYjNkY2EwNjQ5OGIxODE1MjYwNjBhNzc4Y2NmM2U4N2MxZWZjMDdmODhiNmQ2MzA5ZjM0ZGExNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L62-L62",
+          "version": "repo-lines-v1:sha256:0f8e8191138c66d3dd2441c26a593dd9cbdec2ec0323997d97fb54bd89041549:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY3Y2RhMDcxNTBjZmUwZTBmNWMzMGM4N2Q4Y2IyYmY2ZGI1NmRkNDhiOGYyNjE4YTc4NzIwYzQ3ZDY1YjIzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzMmE4ZGMxYjNkY2EwNjQ5OGIxODE1MjYwNjBhNzc4Y2NmM2U4N2MxZWZjMDdmODhiNmQ2MzA5ZjM0ZGExNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L43-L43",
+          "version": "repo-lines-v1:sha256:0f8e8191138c66d3dd2441c26a593dd9cbdec2ec0323997d97fb54bd89041549:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4NjUwOTVjNDlhZWZkZGFjNDAwMTdlYTc3MzdlOGIxYzFjNTA4MWRhN2VmNzEyNjJkMzhkMTc1YzBkOGJiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzMmE4ZGMxYjNkY2EwNjQ5OGIxODE1MjYwNjBhNzc4Y2NmM2U4N2MxZWZjMDdmODhiNmQ2MzA5ZjM0ZGExNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L94-L160",
+          "version": "repo-lines-v1:sha256:dfc8ef7eda264894181538803f1c1dadd0dbf8e74908f6c192bb1ed9d02a4c2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmN2I4N2ZhMGVhNDFlMjI3MDJjYzUzOThlMDc4MTIxODY3Y2VjYjE4ZWVhMDMzZWZjOTEzNzU3ODFhOWEzYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd4978e06def4641b5d00130b299bf8f",
+      "statement": "Changing the task repository clears the issue cache via TaskListViewModel.resetForRepositoryChange() (wired in AppDelegate's onRepositoryChange), because the cache is keyed by issue number alone and the delta watermark would otherwise suppress correction.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L43-L54",
+          "version": "repo-lines-v1:sha256:a1e07acff0f0679c5a71c3883221c4e69f3d4c18e729827760f5d6021e51271f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YTc4ZDQ2Y2Q1MzU0Mzk5OTNkZDExNzVjZDNmMjljMzFkMGUyZGI2MmZkMjhlNTYxZTUwZjFiY2MyMmQxODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDJkMTU3NmFlMjYxZTZlYmM4Y2MzNTdhY2M2NjAzNDgyZDIzMDA2NzcxNDU1NzQ1MjM4OThiOTAyZTcwNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNmU3MmJkZGEyMTY1MDczNzQyZWZhNzFhYzI4MDM4MjU0NTg1OGYzMDVjODZjYzkzZjVjMDIwMWRmYzM4NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmOTZhNDgzZTgwMGMyOWYyMzJmMWU5YjVjNzJjNTQ3MWFkODg3MGY5ZTZkZDhkMzc1NmE2NjI1MDFhOWIwNTkifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

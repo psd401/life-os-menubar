@@ -1,5 +1,23 @@
 ---
 okf_version: "0.1"
+type: "Reference"
+openwiki_generated: true
+title: "Decision 0002: OAuth device flow"
+description: "Why the OAuth device flow is the default GitHub sign-in, why token entry stays as an advanced least-privilege path, and how DeviceFlowClient.swift implements polling, refresh, and input hardening."
+tags: [decision, oauth, device-flow, authentication, github, keychain]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-e82673c4c1ee2f8e344e94e2
+    resource: repo://Sources/LifeOSMenubarApp/AppDelegate.swift
+  - id: openwiki-source-fc8a2cf3b5cd68df696b9e24
+    resource: repo://Sources/LifeOSMenubarCore/DeviceFlowClient.swift
+  - id: openwiki-source-c8ccec3443cb5fbe528a5501
+    resource: repo://Sources/LifeOSMenubarCore/GitHubCredential.swift
+  - id: openwiki-source-f2941cda923bbf5e92919d9f
+    resource: repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0002 — OAuth device flow by default, token entry as the advanced path
@@ -113,12 +131,75 @@ standard 04 rule 15a does not apply to it.
   its keep: it is now the expected steady state of the advanced path, not just a
   misconfiguration.
 - **One manual prerequisite.** An OAuth App has to be registered under the
-  psd401 org with device flow enabled before sign-in can work. Until the client
-  ID in `GitHubOAuthApp` is filled in, `GitHubDeviceFlowAuthorizer.isAvailable`
-  is false, Settings disables sign-in and says why, and token entry is the only
-  path. The registration steps are in the README.
+  psd401 org with device flow enabled before sign-in can work; its client ID is
+  the `GitHubOAuthApp.clientID` constant. If that constant is empty,
+  `GitHubDeviceFlowAuthorizer.isAvailable` is false, Settings disables sign-in
+  and says why, and token entry is the only path. The registration steps are in
+  the README.
+- **Where the credential lives.** See
+  [Credentials and secrets](../concepts/credentials-and-secrets.md) for the
+  wider storage rules.
 - `KeychainTokenStore` stays the only persistence for the credential; this
   decision changes how the token is *obtained*, not where it lives. The item
   now holds versioned JSON (access token, expiry, refresh token). A bare token
   string written by an earlier version still reads as a non-expiring
   credential.
+
+## How the decision is implemented
+
+`Sources/LifeOSMenubarCore/DeviceFlowClient.swift` holds the whole flow.
+`GitHubDeviceFlowClient` makes the three HTTP calls (device code, device-code
+redemption, refresh) behind the `DeviceFlowRequesting` protocol, and
+`GitHubDeviceFlowAuthorizer` runs the polling loop on top of it. Both the client
+and the clock (`DeviceFlowClocking`) are injectable, so the tests in
+`DeviceFlowAuthorizerTests` and `DeviceFlowClientTests` run without a network or
+real sleeping.
+
+```mermaid
+sequenceDiagram
+  participant S as SettingsViewModel
+  participant A as GitHubDeviceFlowAuthorizer
+  participant G as github.com
+  S->>A: requestAuthorization()
+  A->>G: POST /login/device/code (client_id, scope)
+  G-->>A: device_code, user_code, https verification_uri
+  S->>S: open verification page, show user code
+  loop until approved or budget spent
+    A->>A: sleep(interval)
+    A->>G: POST /login/oauth/access_token (device_code)
+    G-->>A: authorization_pending / slow_down / grant
+  end
+  A-->>S: GitHubTokenGrant
+  S->>S: store credential in Keychain, validate
+```
+
+Behaviours that follow from the decision:
+
+- **Requests are form-encoded POSTs asking for JSON.** GitHub answers
+  form-encoded unless `Accept: application/json` is sent. It also answers HTTP
+  200 while a grant is still pending, so the body's `error` field, not the
+  status code, decides the outcome.
+- **Polling is bounded.** The interval has a one-second floor, and the total
+  wait is capped by the authorization's `expires_in`. A server that kept
+  answering `authorization_pending` ends in `DeviceFlowError.expiredCode` instead
+  of polling forever. On `slow_down` the interval grows by at least five
+  seconds, or to whatever GitHub requests if that is larger.
+- **Untrusted numbers are clamped.** `expires_in` and `interval` pass through
+  `DeviceFlowSeconds.clamped` (0 to 86,400), so a bad response cannot trigger an
+  integer-overflow trap in the poll arithmetic.
+- **The verification URL must be `https`.** The URL is handed to the system to
+  open, so a response with any other scheme is rejected as `invalidResponse`.
+- **Refresh sends no client secret.** A device-flow token refreshes with only
+  `client_id`, `grant_type=refresh_token`, and the refresh token. In refresh
+  responses the OAuth `error` is read before the HTTP status. A spent or revoked
+  refresh token (`bad_refresh_token`) therefore reads as "sign in again", not as
+  a retryable HTTP failure. `SettingsViewModel` treats only OAuth refusals as
+  ending the session; transport errors, non-200 statuses, and malformed bodies
+  keep the credential for a later retry.
+- **Sign-in attempts are generation-guarded.** `signInWithDeviceFlow()` bumps a
+  generation counter so a newer attempt wins over an older one still unwinding.
+  Cancelling the task, whether it surfaces as `CancellationError` or
+  `URLError.cancelled`, returns the state to idle rather than showing a failure.
+- **A failed Keychain write keeps the previous credential.** The sign-in reports
+  the persistence error. A failed write after a *refresh* still uses the new
+  token in memory, because GitHub has already retired the old pair.

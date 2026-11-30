@@ -1,11 +1,51 @@
 ---
 okf_version: "0.1"
+type: "Reference"
+openwiki_generated: true
+title: "Decision 0005: configurable task repo"
+description: "Why the app has no default task repository: owner/repo is a validated user setting resolved per request, an unconfigured install shows a first-run state, and the repo standard is documented rather than auto-provisioned."
+tags: [decision, task-repo, configuration, validation, github]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-9157c31c7407b97014266d1f
+    resource: repo://docs/life-os-repo-standard.md
+  - id: openwiki-source-e43d639ec54280e4f2a258d5
+    resource: repo://scripts/bootstrap-task-repo.sh
+  - id: openwiki-source-e82673c4c1ee2f8e344e94e2
+    resource: repo://Sources/LifeOSMenubarApp/AppDelegate.swift
+  - id: openwiki-source-5739e2149bcc649979706c60
+    resource: repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift
+  - id: openwiki-source-35fdbdee8446336692ab02cb
+    resource: repo://Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift
+  - id: openwiki-source-7cf88f32dcaafd492d378f1a
+    resource: repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift
+  - id: openwiki-source-bbca3453a896be49c55613aa
+    resource: repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift
+  - id: openwiki-source-966685e3d4397228b7412ff3
+    resource: repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift
+  - id: openwiki-source-f2941cda923bbf5e92919d9f
+    resource: repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift
+  - id: openwiki-source-85398d5cdd35de9f7b3bcf8c
+    resource: repo://Sources/LifeOSMenubarCore/TaskRepository.swift
+  - id: openwiki-source-d6b8deb0b3656cd61aee1951
+    resource: repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift
+  - id: openwiki-source-d1355db876bd43357f0307b6
+    resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0005 — Make the task repo user-configurable and publish the repo standard
 
 **Date:** 2026-10-31 · **Status:** Implemented 2026-11-01
 ([#21](https://github.com/psd401/life-os-menubar/issues/21))
+
+**In short:** there is deliberately no default repository anywhere in the app.
+A shipped default would point every new install at someone else's repo, so
+"not configured" is an explicit state the UI handles. For the label rules the
+repo must satisfy see the [label contract](../concepts/label-contract.md); for
+the user-facing steps see [task repo setup](../workflows/task-repo-setup.md).
 
 ## Context
 
@@ -86,7 +126,11 @@ else:
   warned.
 - Changing the repo clears the issue cache, which the original decision did not
   mention: the cache is keyed by issue number alone, so two repos' tasks would
-  otherwise merge.
+  otherwise merge. `SettingsViewModel` calls `onRepositoryChange` after a
+  successful save or a clear; `AppDelegate` wires it to
+  `resetForRepositoryChange()` and, if signed in, an immediate refresh.
+- A stored slug that no longer parses is treated as unconfigured rather than as
+  an error, since the first-run state is the one place that can fix it.
 - `docs/life-os-repo-standard.md` and `scripts/bootstrap-task-repo.sh`
   (`--dry-run` prints the `gh label create` commands without contacting GitHub).
   A swift-testing test asserts the script and `LabelRules.requiredLabelNames`

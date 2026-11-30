@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2ea92acf6f8deec96cae4bf8224e2f725e3a497e077fe349702c335da0c28a31",
+  "claims": [
+    {
+      "id": "claim_055f74fbfe114167a213c5327abc6b9a",
+      "statement": "`main` is the default and only long-lived branch; work branches are `feature/<issue>-<slug>` or `fix/<slug>` cut from `main`, and CI runs on every PR to `main`.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L134-L137",
+          "version": "repo-lines-v1:sha256:b76a64151c5bc94cfda4eabbbb1930a54f23c63b5871893dadfd7e8a92a89627:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MyMDZkZmY1YWVlYzVjMjMzOGUyNzU5OTgzYWFmOGE0OWQ2M2ZlNjNjYmE3NTU0MDlmYzZiNjQ2NDk0NjVjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRhNTdlN2VkYWYxY2JmYTBmNmIxNmQ1OTM3NjI3YTE4OTUyYmY1NWU0ZWUzYjY5ZjJlZDEzMmIyYzNjOGMzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBjODFhMDBlNjA4NTAzZWMzYWVhMGUwNjUwZTQ3ZTQ3MDQ4YmQ5NmEzYzNhNWRmYmJmMjA4ZmFlZjZkOTliZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY4MmNmOGI4MDRiOTk0ZGNhN2I3N2I0YmU5ZTNlOGM0NGEzYWZjYTQ3YTY3N2NhNmVhODZmNTRlZTViZDY4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6127fa8092a841e58194680babbdff4c",
+      "statement": "CI (`ci.yml`) triggers only on `pull_request` to `main` and skips Markdown-only changes, while `security-scan.yml` also runs on push to `main`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L9-L16",
+          "version": "repo-lines-v1:sha256:911086529a57d4a116391bc200d30ef454884f77f18c8d15d0869abb0cb9a5da:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRhMzdlMTIwYThjNzU4ZDFjMDQzN2RmYTc3MTZiZjdiM2YyNGE3NjY5YWE3Y2ZmMDdiOTEwNTkyMzcxN2U2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE5MTZmMTVjMWJhNjc4YjFmY2FhMDRjZTI1NzNmMzFjOWVkMDJhNGRmNDEwNGIzMWZiOGQ2MWEwNzY0MWQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYxZDcwZDcyYmFkMjMxZDQzYzU3NWFjZWY2OTQ2NTgwZTQzOWM4Nzk3OTRlZDJlYTFmNGE0MDM0MDI0NTE3MiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L10",
+          "version": "repo-lines-v1:sha256:3ce67583601944140e6c26311584c4c79e89891106fd9881de6cd263ff1d841a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmZhNzNmMDcwNDg5ZDk3MjRhMDI5ZGZiNTAyYWEwODg1MDdkMDg1NzliYmJjYzk0ZWQ5MzVjMWEwNTMzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

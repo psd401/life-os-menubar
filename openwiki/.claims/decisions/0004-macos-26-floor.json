@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:80ac3031b44aaba1b735bfdb38a04528e9fc7a60185e059ee44f7486cd05bd6e",
+  "claims": [
+    {
+      "id": "claim_fd795476fddb444c805207ffaf9155c4",
+      "statement": "The macOS 26 floor is enforced consistently: Package.swift declares swift-tools-version 6.2 and platforms [.macOS(.v26)], and all six MACOSX_DEPLOYMENT_TARGET entries in project.pbxproj are 26.0; the floor derives from the vendored NexusKit package, which declares iOS/macOS v26 and tools 6.2.",
+      "evidence": [
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L689-L765",
+          "version": "repo-lines-v1:sha256:3993a90d0dfeef1eb393650753634f9f0058fbb049ff944e1f876a30a8eb9d3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTNjMzgyZmUyODViZTY4M2ExYzBkY2JlYTg1MzUxMGY4ODQ3MTljZGZmMDY1YjkzZGI0ZmY3MmNmMTk3ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTNjMzgyZmUyODViZTY4M2ExYzBkY2JlYTg1MzUxMGY4ODQ3MTljZGZmMDY1YjkzZGI0ZmY3MmNmMTk3ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NWEzOGYyNjJkYzJiOGRmMDUxOTIwODAwZTFlYTM1ZWZhMmNiZGMyMTIyYjU4NTNlMTU4ZDVmYzc4NDA0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNTFjMTY2NmNlYzY5YzE1NjM2ZGQ1MGVlY2VjZDYzMzg5NzUzOGY1MDUwNjBjM2EwY2ZjYzE3MzY1MzI5NGEifQ"
+        },
+        {
+          "resource": "repo://Package.swift#L1-L10",
+          "version": "repo-lines-v1:sha256:c09744dcd479fd8d726873ef11a24bf9556002638a470df77987473cd6e83719:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzODdmNDIxNzM2YmJjNTNkM2VhYWUxNmM5OWNmM2UxMWNmNmM0NmJkZmIyYTE3OTBkNmRkZWE4MWNkZDU1NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODI0ZDA1MDZhNjhkNmNkYmU0ZWE0MjMxNDg0YjcyOTU3YmQ1OTFmYTI4YzM5N2UwNjJlMTE4Zjk1MGNkNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YThhZDZmNGM5NWU1OThjZDU5NTdmODE0NzMzNDljNmU3ZmIxYTliZDNiNGEwYmVhOTg0ZjJlNmJiY2UyYWEifQ"
+        },
+        {
+          "resource": "repo://README.md#L25-L30",
+          "version": "repo-lines-v1:sha256:886d4df8aeba610c0747761ab7c5a672a1058303191c37faad100ac8e59f978d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg0MTZmMTg2M2NlNTI5MGYwZjQxZmE1MzNmYjllMTBmZWY1ZDQwNWMxMzAwYzAzZTI3NmEwYTg5NDM4MmI2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY2MTFlZmIxY2VlZmQyY2I3Y2NiNDcwNDI0MjdkOTcxMjdkYTQ5OTNkYjQ2Nzc3YjAyMzE5NGVkODgxOWExMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA1NDYyOGUyMzY4MzM0Nzg3NThjYWNlZjU0YTk5OTA0ODMyNTQ0MzE5NjFhMTgxMTk1OTFmNDEyYWRkODgyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODcxZjRlNjA0Nzg0OGU0NzlkYTdmODBjOWY5Mzc0MTY3YzE1YTRiNzRiMmUzNjY5OWFhODFmNDkxYTE4N2U4NSJ9"
+        },
+        {
+          "resource": "repo://Vendor/NexusKit/VENDORED.md#L44-L50",
+          "version": "repo-lines-v1:sha256:7426cfaa1a3a8a41b926354d42e55755d1eff69034a17eb9f00c307f33742b52:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkOTU2M2U2ZWZhMjJkNWM5NGQ4YTRmNzM5MDEwNTA2NTM2NzQ4OWViMWU4ZjhmMmIxZjZlMWYzMDhhOGY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M4ZTc2MzFmOGE1OGY2NDI0OTBjMWM4ZTI5N2Q1MmE0ZDdiNzExMDU1MzhmODc4N2YwZjE0MzkwZTAwYzJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_75e049d908724b018dc44f46759937e4",
+      "statement": "CI runs the Swift validation job on the xcode-27 runner label (a preview image), not macos-15 (Xcode 16, cannot build for macOS 26) and not macos-26, because the vendored NexusKit once failed type-checking under Xcode 26.6 until fixed upstream in psd-dev-standards#194; CodeQL autobuild now builds with Xcode 26.6.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L24-L35",
+          "version": "repo-lines-v1:sha256:1d1ca696aab5e5cc823efa8c10cc97b0bae9f128cc8a013fa4e4b6bb9c07ead3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MGUyMWRmNDRmZmZiMTg3ZmIwZjVlYzI3YzU3ZTFiZmQxOTZhMmE2MTIxMDkwZTdhNzI2ZjI4MjdmNjVhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGM5MGVmMzgyODY1MDNmYTAzOGM1Mzk4NTUyYTRlMjBhMTUyYzVkNDYzZTFlOWViZDE0ZDYwMGVmMTI5MjEifQ"
+        },
+        {
+          "resource": "repo://Vendor/NexusKit/VENDORED.md#L9-L14",
+          "version": "repo-lines-v1:sha256:58694bf7f6587d06e93c4f8a6837e856749ca68d624d3b5373df89e5cb4569bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM5MmQxYjA5MWIyNWFmY2VkNDI2NWFiOGNjMmY0MGFmMGFkOGZmYTEzZDNiYTU2MDcxMGExY2FhMTRiZmEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2N2YzOGI1OTBiOGRkZTdjMzQyYmY2ZmUxOTQxYjZlMDA0MjVhMDE1OWQ2Y2Y1ZTg2Njk2MmM0M2NlNjBkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI4YzFmM2Y1MjY5NTFjOWFkOTYxODZjNWJhYjQ4YzBhN2FkNjQ1YzY5YTI5YzZlNmQwNDQwZjVlMzRkZmY3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUwMDliYzk5MjA4OGYxZWYxMGQxNzA3MmE1MWIwMjBhNzg4YWI0NGViMjVkZTAyOTFhODlhOGY0YjU3ZDQxMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

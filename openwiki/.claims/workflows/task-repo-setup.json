@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:285fd00544f16dd6ca5aac69ea02aaceca520c669cb597864c306de37b5d5d09",
+  "claims": [
+    {
+      "id": "claim_ceb7b79d8b5c4f9a94ceb3acf18f72cd",
+      "statement": "The app ships no default task repository; an unconfigured install is an explicit state. When nothing is stored, requireRepository() throws TaskRepositoryConfigurationError.notConfigured, and clients call it per request so a changed setting takes effect without rebuilding them.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L60-L60",
+          "version": "repo-lines-v1:sha256:4b91485798d1d76e86e5049c3d29396e6ffe2f6b03da4e9a789672e1b691f21a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5MTQ4NTc5OGQxZDc2ZTg2ZTUwNDljM2QyOTM5NmU2ZmZlMmY2YjAzZGE0ZTlhNzg5NjcyZTFiNjkxZjIxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5MTQ4NTc5OGQxZDc2ZTg2ZTUwNDljM2QyOTM5NmU2ZmZlMmY2YjAzZGE0ZTlhNzg5NjcyZTFiNjkxZjIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ1N2Q0N2U3YWE2NzBlYzIxMWJkYThhYjZhNTcyYzNmMGI2MWM1NGU0ZDI4ZWJkNDA1ODZlMzRmZDI3ZTY4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMyOTg3ZDRjOWVlMzhhM2IzN2M4OTU5MGMwYzBjOGQyYTMwNmFmODVlOTAwYmEwNTRhMzlkOGEyZGEzZTAzOCJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L1-L20",
+          "version": "repo-lines-v1:sha256:b6d66fb00724b1eb79ffcecb859fd118a1263b1cdec775321b0868fdfd95ffa1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NDEyM2Q5ODNlMzM3NzZlMmRmODRjMmRiZjk0YzM1YjhkMzRiODRkYzA5Mzk1NWVkMDk4Y2YwMTE1ZTdlYmEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L96-L125",
+          "version": "repo-lines-v1:sha256:452d5bcd8a961a97def31597432cd08c87199f89a640ba10ca33a7f73ae9ca91:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxMzQxMjYwZGRmNTQ5ZDZlNGRmMGRhNWJhMjNhNGFmZTgwMjA1MjViNWNmYTQzNGQ4ODkwYmMyMzg4MThlNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZmE0NjUyMGExNTE5Y2QyNWI1YjhiYjI5MjNjMGNmNmMxZGNmZTM3N2QzMjgwZDhhNTA3MGIxMGE3MjU4MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10b603cfcf7b499f837ac72c0e5f5b0a",
+      "statement": "TaskRepository.parse accepts owner/repo or a pasted GitHub URL (stripping scheme, www.github.com/ or github.com/, trailing slash and .git), requires exactly two non-empty components, limits owners to alphanumerics and '-' and names to alphanumerics plus '-', '.', '_', and rejects '.' and '..' as names.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L45-L92",
+          "version": "repo-lines-v1:sha256:7840585e8bfb9fe14ebcb94df6e7df67ea3fa278e4e0c8af8caad58a871a0f93:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjEyNWNhNTUwNTQ3YTRiOTk0MjkxNDcyMGIzOTdkODU5MGQ0NDY1MjEzYjc0MDlkNjI3OWFjNjg2NTU0MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MDlkMjYzZDhmMmQyZDc2NGZmNzJiNmI3Mjg3NWNkY2M2MjU0NzBkZjEyYTMwNTU4ZWI3NDk0Y2Q4OGI2OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMzQxMjYwZGRmNTQ5ZDZlNGRmMGRhNWJhMjNhNGFmZTgwMjA1MjViNWNmYTQzNGQ4ODkwYmMyMzg4MThlNGQifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L1-L70",
+          "version": "repo-lines-v1:sha256:340786e7eb22b6a72ffd8db7073cd4b413436a24f55e1dc373eabdcffffed310:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1M2NhYzI5YWU3ZGQ3YTk2MTNjMTYzYWM5MWI5OGE5ZWIyZWNlYWViNmMwZjY3ZDMzMjA0OTUzNWVkNjdjNWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ef63e4b6037446eb672b46eaf92e850",
+      "statement": "UserDefaultsTaskRepositoryStore persists the repo as an owner/repo string under the 'taskRepository' UserDefaults key (not the Keychain, since a slug is not secret), and a stored value that no longer parses loads as unconfigured instead of throwing.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L127-L161",
+          "version": "repo-lines-v1:sha256:78159628769ed6eb65d42eec5f800b2a6580a3e721b8198b54eab96a6dfaee83:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOWVlOWU1Y2I3MTEwMTRiOWQ1ZGYxNmMyOThhMjhjODVlZmEzMmYyYTA3NjgzM2M5ZmE3ZjhkNDZlZjVlMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L88-L140",
+          "version": "repo-lines-v1:sha256:a5775b3302a27783e24ce0837a4f269148973195a03a6ab2e5a6599a31277ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MDcwYzBlNTRjZWNiNjEyNjI2ODUxYTViODIyODA1ZjYzOGY1ZGZlZTRmYjdhMjYyY2UyYzIzZjNiZjBlY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMTFiN2MzMGRhYWY2MTQ0ZTc2ODdiOTdkMmZlY2ExYzUyYTY5ZWRlMDg2NTlkMGFiZmMxMDFmOTgyZTE0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4Y2NjMTQ4YmU4YjlkNzBhYTM0MGFhZWIwOGE3ODBlY2FjN2Y3MDBjNGRkZTE5ZTYwNDBiZTlhZWJmNjk1Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8b2e4bd719c4755b4856471818de4a7",
+      "statement": "TaskRepositoryValidator lists the repo's labels via paginated GET /repos/{owner}/{name}/labels (100 per page, 100-page guard) with a bearer token and compares names case-insensitively to LabelRules.requiredLabelNames, reporting missing labels in the contract's order; an empty token throws before any request.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L45-L50",
+          "version": "repo-lines-v1:sha256:4373ba1a8d8a30b138d13a375ad729c875f287d134823162192187b8149c1898:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgxYmQ1NmQyNWUwNjNiYzAwMGJlMDExODBmNTdlNzM3YTM3ZjQ5OWZhZjA2YjQ2MjhmMGEwZDhmMTQzYmRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJmZTBmY2Q1MzNlYTZjNzY1NzdhODMwMmFlODRjYjk5ZWY4NzlkN2RlYzI0NWVmYTcxNDgzZjgzN2I2ODE0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhiNjhiYTgxNzc5OTdjY2IyMmYzNjE5NTlhNmE0ODlhM2JkY2E2Y2I5MWFkN2Q5ZTU0YmI0NTIxM2E4MGY2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc1N2MyNmQxYTA4MjQxNjQyNTE5NmY4ODdhYmU3MDIwNmRhNmRjNzU3Mzc1YjY2NmVjMDg4ZWM0OTU4NGE0MiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L65-L145",
+          "version": "repo-lines-v1:sha256:c3f0261b66bd17b1e0b7aa9ae60bcf4fac14ca162f679caf9429937ead25b304:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZjViNDVhNjVlMjkxYTdhNDViYmI1Yzc1ZThhNzZiMmM0ZmM2ZmM5NDQxM2Q4MGVkNWQxODQ0NWIyZjNhYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNTY2MjNjZmUwNDJlZDQyZmI0NmQ4ZTMwYTkxMGJiODRlMGI3M2VjMTIwMjAwMGQzYTJjMGM1ZTI3NzIwZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkODVmMmVkNzhmMTcxY2ViOWNlMGUxNTMxYzJhNWQ3MTc5YzBjNjc5Njk4MDE1YWQ0NjU0OWEzMWMzNmJiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNzI2ZTBmODY4YjZlMjM2N2NhODc2NWRhZDY5ZjkwYTYyZDdiYzE5MTc1MGY5ODFiYmU3ZTAxMmRjYjVhOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b1ba9e5db9d4de1959b23d72e8e04e5",
+      "statement": "The validator maps HTTP outcomes to distinct errors: 401 rejected, 403 forbidden, 404 repositoryNotFound (repo missing or token cannot see it), other non-2xx requestFailed(statusCode), and an undecodable body invalidResponse.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L148-L170",
+          "version": "repo-lines-v1:sha256:de3709b276d6a8f108c846c524a4c9232289ed989ec10655ee359c0190e6d7e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YzMzZjI1ZWQ5OGQ0NjQ2ZjY3ODYyY2Q3ZjhiOTM5YjZkNGFiOTlkOWU2NmZmYWMxNDc3NzFmNGQ4MjMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YTUzMmRiYjQ1ZmE3MTFiZjI2YmUzYjlmZDMwZTEyMzJkODY1NWZmODA3MmYzMzlmODc3OWRjZDZkNzk5NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZDA4Y2RlMWE4NjExMTg2YzkyNTQzYWUwODI1M2MyNmI4ZTM4YzU5NzY5Mjk5NTAwNTg0MGM4MDJjYTk0MWQifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L29-L63",
+          "version": "repo-lines-v1:sha256:18f748e1d22d30eb9be22957e465b3d56baa6cc308c786c1c98a1a10cb3cf435:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlOWMwZWJmMTE4Y2RiZjc2ZWNiOGM0MjliN2RjNTcyYmQ2OTgzZmZiYzg3ODlhNWEyNDY0NGVmYWE5MWUwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZDI3NmQ0MzVkMTNiYTMzNTJjNWM4YTYwZTM0OTU2NDc2ZDlkOGMzM2NiNWYzYzg1NTBhNDBmOWQxNTgxMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMGE5ZWUwYTk5ZDhhNmVkNDMxNThhNjA1MTNjZGYzNzY1ZTVkNzYyNjM5YTI1MjdlODZjM2Y4OTE3OGI5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwY2FkMGYxYjUwMmJlMDJiNTcyMTQ2Y2Y3YTIyOTRjYTZlYmUzZWY4YmMxYjMyMTk4NDJjZmIwYzU5N2VlZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbec4d471b784486af071c1b3c8d1c6a",
+      "statement": "SettingsViewModel.saveAndValidateRepository parses the slug and checks for a token before calling the validator, and persists the repository only when the report is conforming; parse failures, missing token, validation errors, or missing labels leave the previously saved repo untouched, with the missing-label message naming every missing label.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L450-L530",
+          "version": "repo-lines-v1:sha256:91ad67b33504561221873be8adcc53f0b88e1148a0c6cba9434fafa206fb8e1c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNzIxYTg5NDkzMTQyZWYxYTgwYzIwZTlhMDg2MjUyZTlkOGViNTlhNDY1MWQ1ZjhjYzE3YzJlNzc2OGQ1OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiYTU2MzNkMmVhYWFmNjRhZWE4ODM1NTYyMTM5NDlmYTc1NmE4YjVmM2JhMTg3ZmQ3OWY3MGVkYmRkYjdkMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMmY4NGJhYTczYWFhZDI3MDRjMjJkMDRhNDUyMTM2MTI3OTQ1YzA0ODRlOWIzYzE1YTYzZjQ2OGM0ZWI0Y2IifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/SettingsViewModelRepositoryTests.swift#L36-L125",
+          "version": "repo-lines-v1:sha256:c86edc0adce786715341434374bb288480e1c093e35b6cbb112c27c13c4b61da:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMmEwMGZkY2Q0YTg1OGM0N2RiN2IzMGIwZWU4ZTY0MDUzZDU5YzQ1OTBkNGUwYjQzNGJiNDhkMzg5MTYzYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiM2ZiODcyYWQzNmY5NzQxYTVhY2E0NTRmNTI4N2Q4M2EwMDViYWNiMzQ3MzE5ODgxZDhkNDhiMGJlY2JiYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwOTUxZjA2MGNmOWRiZWE5ZWE0OTNkMjBhNDljMzA3ODA3ZDgxMGM4M2Q2Yjg2YmNhMWNhZGFjODViNmI0NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NzhlMjc1M2YzY2QzY2Q4NDFkZGRkOTRjMjEyMjY3Y2NiYmUwYmZkNGIzNjAwNmNmNWIyYzE5NzE3YjEyNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65c4553e362e408e90658ad3e9258667",
+      "statement": "A generation counter (repositoryValidationGeneration) prevents an older, slower repository validation from overwriting a newer result, and clearRepository bumps it to abandon in-flight validations.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L450-L525",
+          "version": "repo-lines-v1:sha256:508281220369e7b2555881cedadd756f6a120070aeab6712c974985832252e75:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNzIxYTg5NDkzMTQyZWYxYTgwYzIwZTlhMDg2MjUyZTlkOGViNTlhNDY1MWQ1ZjhjYzE3YzJlNzc2OGQ1OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMTQzMmNhYWQ1YTFiZTg1YjY1NjAxMTdlYmVjZWU1OWFjOWVmYjk1NjIyMDUxN2JiNjAxNzViYTQ2NDE5YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiYTU2MzNkMmVhYWFmNjRhZWE4ODM1NTYyMTM5NDlmYTc1NmE4YjVmM2JhMTg3ZmQ3OWY3MGVkYmRkYjdkMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzJhYzhiOWUxMDQ5YjNhY2I4YzdiZWRhMTkyYzFjY2JkNWUyMzFiZWVlOTQxY2M3MTI3ZTBmZjUxZTRiN2YifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/SettingsViewModelRepositoryTests.swift#L142-L165",
+          "version": "repo-lines-v1:sha256:822ffaf74e2bcd5404ff3c1597452d013d7fd8bfd36ef22f055dad23edbc3e5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOTA5ODFlNTZjZTgzY2ExNTMwZjEyMjlkMjQyNDNjOGZhM2Q5YjZkODcwNzc0NzM4YTdhMjFlZDMwZTIyMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYjhlYjUwMzBmN2ZhNTYyMTc5YjFkMWM3N2M5N2IxZmZjMTA5MDVkMTlkN2Y0ZjY5NTYyNzY2NDJkMmNjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOGZkYWM1NTgwYmZiNzk4MjhiM2IxNjk2NzRhM2Q1MzE4MTE0NTVjMTQ1ODhmMmRkYzNhNDcxMDBkZTc0Y2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6144815cbd2648788d44b069109ce89e",
+      "statement": "Saving or clearing the repository invokes onRepositoryChange, which AppDelegate wires to TaskListViewModel.resetForRepositoryChange (dropping cached issues, sync watermarks, project-field access state and the persisted cache, because the cache is keyed by issue number only) and then refreshes if signed in.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L28-L60",
+          "version": "repo-lines-v1:sha256:e805d71e90f781d0cd03ca5cd7fed236f50e0cfe301a0737409ef9355423fb3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZGRlMGQ3ZDExNTIwNTcwYTI5YWY5ZDEwN2EwMjJlNDAyZDk5NWJhNzAyYzAzNDcyMjdiMDAzYTA2MzJjOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYzA1ZTViMTBjYjRjNzEzMTVjMWM5YjQzOTI3MmFjNGZjMzU2MWVmN2FjN2RhYmY1YzZlMTY3YTgyY2Y4OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MjI3NmI3MGYwOTMxMDgwODAwZWFjNTlkMzdlNWJkMzdjOWY4ZjUzOTJjYjMzYmI1YTEyOWFiNTM0YmFhMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOGM4ZTZiYzg3NzUyOTMzYmE3Y2QzYThkNTFlZTFlYmMxMzQ3MDRmNzM5NmQ5OGVkM2U1NTNlYjE3NmRhNzgifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L503-L525",
+          "version": "repo-lines-v1:sha256:e406a6f9ac475bdb998a930956c9ebbee3173dedcd9b847e98c6135b9c6f55ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMTQzMmNhYWQ1YTFiZTg1YjY1NjAxMTdlYmVjZWU1OWFjOWVmYjk1NjIyMDUxN2JiNjAxNzViYTQ2NDE5YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzODNhMTQ3NzYzMTU1YjgzNTg5NzEzMjgwYTE4MzM4M2IwNmNmZjZkNzgxNjA1NDA0MTEyZTUwNmVkNjJhZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzJhYzhiOWUxMDQ5YjNhY2I4YzdiZWRhMTkyYzFjY2JkNWUyMzFiZWVlOTQxY2M3MTI3ZTBmZjUxZTRiN2YifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L330-L345",
+          "version": "repo-lines-v1:sha256:1689ce788d26e37ad5276507021e428c664d282a3c0838cf38ea2ccbb301d644:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMDllYmY2NmJmMGY0Y2IyYjgwYWIyZWJiYmYyMTgwM2U3ZTkwZTg4MjE3Mzk3N2U2ZThjNGExNmIyMDRhMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYjM2M2ZhOTBmY2JmNmJhNzk4ZTQyYTY1ZDFmOTAwZmY5NTY5MTYwZWJlMDdlOGFjMTNjZjY2YzZiZDVjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZDI5YjkyZTBkOWJjMWFlZmQ5MzJlMzExZTc0NGMyZjMyZWYwNWVlMjg3MjAyY2I1MDNlNmUyMTI3ZDk2MDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26dbd574d1de4ac486b33af24b6b4050",
+      "statement": "When isRepositoryConfigured is false, PanelView replaces the task list, detail view, and quick-add with a 'Choose your task repository' setup card whose button opens Settings, because nothing else can work without a repo.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L15-L75",
+          "version": "repo-lines-v1:sha256:9eab4726bacb9d6b7ab9340862ac291a629e42532ff7f572a43b534e5ab004c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOWM0NDg1ZDExZDRjYTA4OGU3M2Y1YTRmNjAzYjU3Nzc5YTEyY2E1NWE1MzdkNzllNGNiZGQ2MTY5MjcyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMWIwNDcxY2NmNWE3NjY4NWNkZTVlZWVlZWEzM2EyODM1NTlkODE2NmYzNmI1OGQzYTk1NmM2MGRmNDY1NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZmU4YzZkOWJkZWY5NDJhN2QzOGY0NTcyYzA5M2VlOGI1NzM0MzQ3MTIzM2Q4ZjZiYWYxYmIxMzcyZTQ5ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97bf53867d49460f908c476ccb64ebaa",
+      "statement": "scripts/bootstrap-task-repo.sh requires --repo owner/repo, supports --dry-run (prints the gh label create commands, contacts nothing, does not require gh) and --force (overwrite existing labels); otherwise existing labels are left alone, other failures are reported as FAILED and cause a non-zero exit.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/bootstrap-task-repo.sh#L1-L136",
+          "version": "repo-lines-v1:sha256:63409c88aa126e8e6580552b477af7d5fb74afecc1e443266c3633e535189863:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZDk1ZmMwNGE4MGM5NTJmNDljZTQxODg2MjdjNTNiMGZiZThjNDQwNDFiOTUyZDU5MmFjZDFkZTk5ODYxNDY2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNzY5ZDIzN2NkNDIwYjlkMzhiOTgxYTBhNGY2NzcwMTkwYTRhODNkY2ExZmU1NmM0ZjViYTFlMmNiYzBlZjc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b72a9c729f0d402fbf9fba6659595197",
+      "statement": "The bootstrap script's hand-maintained LABELS table must match LabelRules.requiredLabelNames; BootstrapScriptContractTests parses the quoted name|color|description lines from the script and asserts set equality and equal count, but does not check colors or descriptions.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L45-L50",
+          "version": "repo-lines-v1:sha256:4373ba1a8d8a30b138d13a375ad729c875f287d134823162192187b8149c1898:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgxYmQ1NmQyNWUwNjNiYzAwMGJlMDExODBmNTdlNzM3YTM3ZjQ5OWZhZjA2YjQ2MjhmMGEwZDhmMTQzYmRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJmZTBmY2Q1MzNlYTZjNzY1NzdhODMwMmFlODRjYjk5ZWY4NzlkN2RlYzI0NWVmYTcxNDgzZjgzN2I2ODE0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhiNjhiYTgxNzc5OTdjY2IyMmYzNjE5NTlhNmE0ODlhM2JkY2E2Y2I5MWFkN2Q5ZTU0YmI0NTIxM2E4MGY2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc1N2MyNmQxYTA4MjQxNjQyNTE5NmY4ODdhYmU3MDIwNmRhNmRjNzU3Mzc1YjY2NmVjMDg4ZWM0OTU4NGE0MiJ9"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L155-L183",
+          "version": "repo-lines-v1:sha256:875d072ee1f2e19a685e74afab39856bd81f770b938fab8938039882e14afdc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZTU5M2I5MmEwYmJlNTAwOTVhMjA3NTM5N2U1N2ZmYmIxMTcyYmM3MGE2YTU5NzFkOTVkYjYyOTI2YWIxZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/bootstrap-task-repo.sh#L62-L77",
+          "version": "repo-lines-v1:sha256:af7a961c6cae00243e0fb09f9ac9d997bfc4b7ac6bdc5566595d12e954dc512b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDBiMTRkMTY0MmVjNDQzZmJjZGFmMTRlMmRlNDA0ZmY3OWIxZGVhYjEyNjc4MWE1NzIwMmI2MDI4ZTgwMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxNGUyMmY4OWRjZDJlMmIzZDY4NjBmZTNmNzY4OTNhMDc4ZGU1MGEzNTUxYTQzMzVhMzNkNzk3OGY4MjE1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMWEwZTVmZjdkODQ1NmNmYzMwZWE1MTc0ZDU3MzY1OGQ4MTc2MThjZTIwMjMwMWI0YWZiN2FiNzVkZGFjNjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

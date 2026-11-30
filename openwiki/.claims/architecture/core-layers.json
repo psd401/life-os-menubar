@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fb6e06c65842600e09a8cbcf83891ae2e196cc88fb25e3e88f9e8e3e70ed87c4",
+  "claims": [
+    {
+      "id": "claim_afcb15aac0ad440e85de24a6c793c7e9",
+      "statement": "LifeOSMenubarCore is layered into model value types and pure rules, per-conversation GitHub clients, a sync/storage layer (IssueSyncEngine actor plus JSON, Keychain, UserDefaults stores), and @MainActor view models; the App target only constructs and renders them.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift",
+          "version": "repo-file-v1:sha256:6aac712ce4f850a64f651f19afe7a82860eb24df48d06607a28639f88e97163b"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift",
+          "version": "repo-file-v1:sha256:e55a20e0bb81f59962902d8f2c0109149c27571b0a2c73cec90f2bbc27cac143"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift#L1-L10",
+          "version": "repo-lines-v1:sha256:eaa6078c94e053d6879b8a4d0c14e3371984b161292b35fa74c159c4f6ff29bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzQ4OGFiYjZmZmRhNWExNTA0MDg0YWI1ZTY0MTVlNGFkNjRkYzNjZDEwMTMwYTgzOWYyYmZhZTA3NjBjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZTQzMjEyNzhkY2I1ODYyMTA3OGIyOTU5N2VhYzNlMDhlNDQ4ZjljMjhiODI0Zjk3NDg1YTMxMzU0MTgxZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkMjI0NDE5ZTFhMjc4YzlhNjUyMjRhMDhiNDUzMDE4M2M3M2ZjOGQyODIzNDU0YjFhZTMxZTNlNmE5YmFiY2YifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L1-L10",
+          "version": "repo-lines-v1:sha256:1c0d94672dd0e5e8406be6c98697d9e25416ecb0daa186b4f957ff69695cceff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzQ4OGFiYjZmZmRhNWExNTA0MDg0YWI1ZTY0MTVlNGFkNjRkYzNjZDEwMTMwYTgzOWYyYmZhZTA3NjBjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNmUwMGUyYzE0NWJkMTMyYWQxZmM4NzdmNjA1Y2QxODFkM2NhMDMwNTA4MTkwN2NhODAyZjIxMTg1ZDRhMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTBkYjNkMGVlMmU5MTQ2MGY4MGU2NDlhOTFlZTY4ZTlkMmM0ZjNiNTE1ZDkxZTYyZTZmODUzOWM5YjQyZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19c4dc035a574c119715238453b4d3ce",
+      "statement": "External dependencies are Sendable protocols (GitHubIssueFetching, GitHubProjectFieldFetching, IssueCacheStoring, GitHubIssueDetailFetching, GitHubIssueMutating, GitHubIssueCreating, TaskFilterStoring, TaskRepositoryStoring, TaskRepositoryValidating and others), with concrete types chosen at the AppDelegate composition root or as default arguments; mutation and creation are separate protocols implemented by one GitHubRESTIssueClient.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift",
+          "version": "repo-file-v1:sha256:6aac712ce4f850a64f651f19afe7a82860eb24df48d06607a28639f88e97163b"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L1-L5",
+          "version": "repo-lines-v1:sha256:e781476d1c86707f927ad6b7285f23e7c11133ca6677c0612babf3e69581a361:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRhOWI3NWY2NGIxMDZlYjU0NGRlMjAxZjU5OTEyMmQ3NWFiYzQ4M2M1YjE1NmJiYTZjMDVjMGY5NTZkYmMzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNlMTIzNzgwMTY5ODE1ZjNhNWZmZGIxNDRkOTRjZTY2NDQyYTdjMGY3ZTBmYzQwMzdmMDMwZGZmOWYwOGYwMyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L1-L20",
+          "version": "repo-lines-v1:sha256:833c783d359f61f8c4121f54c3073f609f01699f1e97fb192d32e3ce8e051ad9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNGY2MDc0NmZmMTJjZmVlZmZmMjhmZmU3OTNhMmFhZjkyZTkwYTIxMjYzZTE2YjJmNDRlMTlhZjY2YWQyYTkifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift#L54-L57",
+          "version": "repo-lines-v1:sha256:95e32cf7e2f478180993082e5e34aa22011a57e0408d8dca8d2e2a42aae45e6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NDc3ZjgzMGI5ODljNjNlNDQ0NTk2M2MwMjFlZmU5OGUxMDBjNGUwOGFjZjJhNTI2NzZhNDQxZDg4M2E2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI2MjA1MjczNmY3N2FiNmFjOTgwY2E3NWFlZjM5MWJkYTljNDA2YTMyOGE5NDBjMzRkZTJmOTZiN2Q2MGRhYyJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift#L20-L50",
+          "version": "repo-lines-v1:sha256:2e2ad8604179863e4561a194f1f31c3c9698921e339b86d2346b4519f6cf5bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmM2VlZWNkY2E2Nzg0NzUwOWM4YThhNzZkMzQwZGUxNjIxM2RhNTllZmVlMzExMmU2MTA5NDYzYmMzZmVkMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NGFlMTZjZTc5YjEzY2YyZTFlMjgxNWMxY2YzYzBjMDY4Yzg2ZDA0MWNiNmNmNTQ5YzYyNzdlYTM0NjM1MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZDk0ZDA5NzU4YjczYWU5NTdkNTExNTkyMjE1MTQwNjVhZTFlMDM1YzllZTFmZDlhMGI2Njg4YzM3YWEwODYifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift#L1-L25",
+          "version": "repo-lines-v1:sha256:046b620a665e895c20cbfcad7bf49e5a3982ca328f753a9b7d02330918e7b124:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzQ4OGFiYjZmZmRhNWExNTA0MDg0YWI1ZTY0MTVlNGFkNjRkYzNjZDEwMTMwYTgzOWYyYmZhZTA3NjBjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMTM5MjQ1NTlmNjk4ZGEzOTY2MjBkZDcwNmFjMmJmZDE3YTcwYWZiMjhjNTg5MTNhOGExMjNlYmI5ZjU2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_995f2f68761b49a48f8e3e944e0ab970",
+      "statement": "GitHub clients resolve the task repository per request via TaskRepositoryStoring.requireRepository(), so a saved repository change takes effect without rebuilding clients and an unconfigured install throws TaskRepositoryConfigurationError.notConfigured before any network call; TaskRepositoryValidator instead receives the candidate repository as an argument.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L38-L65",
+          "version": "repo-lines-v1:sha256:08b04df590c450636c2f958747ad271c78bf99e976cc8cf9d83f186c2a82e785:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwN2VlYTc3NDllOWVhY2MzYWUyNzFhZmI2NWQ5YWEzNmYyMzJmOGQ1NmMwNzFlZWZjMzQ3YjVmZjJjMjg0YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGY3MjkzZDE1NmE2ZDEyNTI4ZGIxMjkzMzc5ZTUyYTVmODM2NzA0NDI5N2IyMjgyYjk3ZmYyYzg2MDQzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYzU3NmIxYzdhNGM3MzZmM2UzNjI1ZjgwMGI1YzcyY2UzZjJmMjQ0OWFkNGMzZDJjOGU4OGI1MjE1YjI0YTIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L53-L80",
+          "version": "repo-lines-v1:sha256:acd1b95e77530140d1309613a77ed8c3d7c7120bc00be51979cf25c41211063c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZmViMGJlZTIzNGE3MzU0Y2E3ODJiM2I1NTIyNDY4MTRkZmMyMWY3NWY1Mjg0ODA4ZDQ1NGEzNTcxYTE4MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGY3MjkzZDE1NmE2ZDEyNTI4ZGIxMjkzMzc5ZTUyYTVmODM2NzA0NDI5N2IyMjgyYjk3ZmYyYzg2MDQzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNzJhZjg2YzgyYzgwM2Y0ODFjZDdmMDRkNzk2OTNlNTQ3NTQwYjFhZGM1ZDI2ZjU5NjY4NTU2YjI0MzFmYzAifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L100-L130",
+          "version": "repo-lines-v1:sha256:a0b8e1be5a1c7e82e44a1136afa009b5959b3a17c873e56782ffe9bd7969d14d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5Zjc1NWQ3ZmFlYzAxMDYzMDk1MWE1YjZkZDhlMGVmYjAzMTE0NjdiNWZhNzA4MjQxOWViMzc1ODZlMTg5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Mzc1N2ViNDUyMThlM2Y3MTk1OTE2MmI4NGMzZDcxOTlmMWQ4MDRjOWRlYTg5ZmExMDk4Y2FhNTAwMDQzNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMDhkZWI3NzZlMjRmMDVjM2EzYmI0ZjIwZGMyNWVhNjk3Njc1NzcyZDhiYjk4NDZjOTNkMmFiMzZkNjNhYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMzc2YWQ5ZmU1YTJmMTcyMDMwNmI2YjNkNWU3N2FjMGZjNzU5OWVmMzU2ZDkwNzcxNjJiMTc1Y2JjNDllODcifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L22-L28",
+          "version": "repo-lines-v1:sha256:1bd2f87083a39ccc4f592c5a65c97d4a31787c56ff48e60286ceb37ed731819a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5YzY1ODFmMzc4NDRiNGU3MGY1MjFjOWU1NDA0NTUyYmJhMDA3OWUxMWE3ZWIyZTQ3Yjc0ZDJiMmMzODdjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5OGM2YzJmNDFkYzMzNTNhMjdhYTIzZWM4MjM0ZDRkMjMyODc0ZTYzMzU3NDY3OWNlZTUzMjc1ZDkxNmM1MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52b9e6fbc3374ff981be4ea46d1abd26",
+      "statement": "Reads (issue list and delta, Project v2 fields, issue detail, token check) use GraphQL, while mutations (add comment, update labels or state, create issue) and the repo label check use REST; both send the same GitHub headers and reject an empty token before any request.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L38-L125",
+          "version": "repo-lines-v1:sha256:161ad93508454226f26279be9f7ba58ca04ea07fa32a6d16166946c107756a94:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZWNlZTQ3MTAzYWI2NjViNDc1ZTY2N2Q4ZGFiMmEyNmI3NjlhODljZWM2ZDdkYjMyNTkzMjdkNGMzZDhlNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGY3MjkzZDE1NmE2ZDEyNTI4ZGIxMjkzMzc5ZTUyYTVmODM2NzA0NDI5N2IyMjgyYjk3ZmYyYzg2MDQzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5ODZkZjczNGI5MWRmNTJhOTE5YzBlMjE0N2NjNjBhMWE1OGQyZTBmZTFlZGNhMDZmZTU4NzQwMTZlYzg0YTMifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L53-L150",
+          "version": "repo-lines-v1:sha256:b99bf2654774e426213479f2c6a489486d07b17d039f1246aa4264c7032d21f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGY3MjkzZDE1NmE2ZDEyNTI4ZGIxMjkzMzc5ZTUyYTVmODM2NzA0NDI5N2IyMjgyYjk3ZmYyYzg2MDQzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYTljODgyNjc2MmJjMjMxMDAyMGE3NmM2MTI0NjRjZmQ0ZTg0ZjQ5NDUxMDIxZDJjYTZmMzRmODZlMzExZjEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L38-L100",
+          "version": "repo-lines-v1:sha256:97ef39234e86679def6bc198eb1b3a4d822336b5504a3963eb4a88e0d716a11d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZWY5Y2NkYjczODFlOWVhZWJjZmMyNDI3YzljMTg1NTIxMWQ5NjQxMjhjM2QzZjg5ZTM2ODM1ZWUyYzYwNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjA3MjE1ZTFjNDAxNGE4YWFkMjNhZTRjOWFhM2EwZDFlZWUxNTdiODc5OTBhNWNkMzIzMmYyNmZkOTRiNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMjE0NDllY2JjMDM2OGQ4NGU0M2IzMzEzNWM3OTMwYzkzYmI0ZWQyNzc0ZTYxNjQ3MjlmMmQwNDk0ZjZhYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyOTVmYTIzMDI3NDgyODljY2UyODA1NzUxZDA5ZmJjOGY0ZTJjNDc5NGZlODAxNzNkN2IyYzkzMDA4ZGJjZWEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift",
+          "version": "repo-file-v1:sha256:5c5d9eccef1e237dd6b544c8393c2024be45ddd05cc041ca4c11b10d26bbd090"
+        }
+      ]
+    },
+    {
+      "id": "claim_82824fe335e44ac28dff490ce91943fe",
+      "statement": "The GraphQL issue client succeeds only on HTTP 200, maps 401 to rejected, surfaces GraphQL errors even on 200, and errors on a missing repository, missing page cursor, or invalid updatedAt; the REST client accepts any 2xx, maps 401 to rejected and throws invalidState on an unknown state string.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L51-L125",
+          "version": "repo-lines-v1:sha256:13d0f0fcc8b9e0019e90bd06d4b9b3779d934b23d29f664c268adc7358eefb95:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZGFiNGQ1ZWQ1ZTU0YzI0ZTM0ZDNjMDFhYWJkMjUzMDQ2YWQ0YjM5ODUyY2UwOGJjNTRjY2MwMmY1NjlkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZWNlZTQ3MTAzYWI2NjViNDc1ZTY2N2Q4ZGFiMmEyNmI3NjlhODljZWM2ZDdkYjMyNTkzMjdkNGMzZDhlNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MzJhOGRjMWIzZGNhMDY0OThiMTgxNTI2MDYwYTc3OGNjZjNlODdjMWVmYzA3Zjg4YjZkNjMwOWYzNGRhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5ODZkZjczNGI5MWRmNTJhOTE5YzBlMjE0N2NjNjBhMWE1OGQyZTBmZTFlZGNhMDZmZTU4NzQwMTZlYzg0YTMifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L140-L195",
+          "version": "repo-lines-v1:sha256:cd20973faee03eee01786c6fc8c6314b4304f04404064ec714551a17439ead5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWIwM2ZiYzJkNDA0NTQ5YTJkOTY1MzcwZDNiNWY4OTgzZDc1MDI3YzE5YjdmMWVjZmZmZmI3OTkwYzIxYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMWIzMzQ5MWEwMTcxMjY2ZWYzNmMyOTRlMmIxMDdiZjAyNjgwNmQ3YjhhNmViOGRlZmJkYWE4M2Y0ZmI1YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b87539b8fb3e44da9823a31372bc4d5c",
+      "statement": "A missing read:project scope is returned by GitHubGraphQLProjectFieldClient as a non-throwing ProjectFieldFetchResult.missingScope value, so the issue refresh still succeeds and the sync engine clears project dates.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift#L38-L100",
+          "version": "repo-lines-v1:sha256:97ef39234e86679def6bc198eb1b3a4d822336b5504a3963eb4a88e0d716a11d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZWY5Y2NkYjczODFlOWVhZWJjZmMyNDI3YzljMTg1NTIxMWQ5NjQxMjhjM2QzZjg5ZTM2ODM1ZWUyYzYwNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjA3MjE1ZTFjNDAxNGE4YWFkMjNhZTRjOWFhM2EwZDFlZWUxNTdiODc5OTBhNWNkMzIzMmYyNmZkOTRiNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMjE0NDllY2JjMDM2OGQ4NGU0M2IzMzEzNWM3OTMwYzkzYmI0ZWQyNzc0ZTYxNjQ3MjlmMmQwNDk0ZjZhYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyOTVmYTIzMDI3NDgyODljY2UyODA1NzUxZDA5ZmJjOGY0ZTJjNDc5NGZlODAxNzNkN2IyYzkzMDA4ZGJjZWEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L88-L108",
+          "version": "repo-lines-v1:sha256:cd1f351a9e17fbcc9625a4018865bbb0a76ebf2ef60a3dd5d0310c81396d7fb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OTM4YjBmZjFhNDZkZTZmODdiNmFkMjkxNTFjNDhkYmI2MjcwNGYxOGExZWJlZmExZTUyOTI3NjFiNDc3NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGNjNGYwNTZhMzcyNzU0ODhlZTZlNmMwZjgwZjBhZDIxMTk0ZWRmNzljNDk3Y2Q4MDBkNDAyMTEwNGJlNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/ProjectFields.swift#L55-L105",
+          "version": "repo-lines-v1:sha256:28d1da56bd43e300781e41c46b978746c3c4d7af3e20606983e23042f5706197:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYjgwMWM4NzNiZmExZTQ1NzE5Nzc4M2EzYzQ1MjNjZmJlMzllNWU2MDM5YjA5ZDc1ZTZkMjQ0ZGZjNGM4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NDRiNDYzMjQzOGZhODY3MmZmNzRhMjRhODQ0ZjcwMTA0MjE4Y2FhYzYyY2U4MDA0ZjIyZTA5ZWRiY2MzOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMGU1YTI4Njc4MzExZjI4N2U2MDFjZDhiNDgzMWRiMTllN2MyNmUzM2I4YzRjNTI0NzgyNTQ5YzgwNWIzNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5b63ad5b5244cc5a216e990f5853743",
+      "statement": "IssueSyncEngine (an actor) does a full refresh when there is no lastSyncedAt or the last full sync is at least 24 hours old, otherwise a delta from lastSyncedAt including closed issues; a full refresh keeps only open issues, a delta merges updates, removes closed issues and preserves existing project dates, and nothing is saved if a fetch throws.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L51-L70",
+          "version": "repo-lines-v1:sha256:e487fe461f97b061c2efa8e528a020c4dac516c1aa71648925756a78edaa003d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZGFiNGQ1ZWQ1ZTU0YzI0ZTM0ZDNjMDFhYWJkMjUzMDQ2YWQ0YjM5ODUyY2UwOGJjNTRjY2MwMmY1NjlkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTBiNTNjNjhhMjgxZWYxODhjMGU4MzQ1NTFhOTBjMmQ5MzlhNDllMDAzMDA1ZjEwOWEyYzVmMzIyYzA4NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MzJhOGRjMWIzZGNhMDY0OThiMTgxNTI2MDYwYTc3OGNjZjNlODdjMWVmYzA3Zjg4YjZkNjMwOWYzNGRhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMDkzMDQ0MGMwYzZlNzk2MWY3MWRlNDAyNzhlMjc5MjZlZDk1MTliYmVhNWE4ODM5MWE2NDc4ODI0N2VkZTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L24-L88",
+          "version": "repo-lines-v1:sha256:4ff0ed2af2ae38e769faadf35fa9dddbcb933ebe5995a76866b4aa20bb89db7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzVmZjk0Y2Y5ODZjY2UxZDRiYmYzMDMwOTBmZDVjY2U5OGY0ZjI4MWZlY2QzYWJiYWVkY2ZiMTgyYzcwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OTM4YjBmZjFhNDZkZTZmODdiNmFkMjkxNTFjNDhkYmI2MjcwNGYxOGExZWJlZmExZTUyOTI3NjFiNDc3NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NjYyNDFkOGY1NTY1MWI0NTY1MTM3MzEyYmFlZDNmYjkwNWJiYjg2OGE0Nzc1MzNlYTY2YmUzNmJlOTY3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1OTc0MjY2ZjFjM2RjYTllYjQ3ZDQ0ZmJiMDAwMzBjOTRiOGQwN2UxNjdkYzQ2MzA4YTA5MmY2NDhjOGM1ZjAifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift",
+          "version": "repo-file-v1:sha256:bc8a2ca3bf63c01dd8de42a67a47a9b0623cb1420c55b0b37801b990d34682b4"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5dce3906c5a452598ec9c0b401f7d38",
+      "statement": "IssueCacheSnapshot decodes newer fields (lastFullSyncedAt, projectFieldAccess) with decodeIfPresent so older cache files still load, and JSONIssueCacheStore writes issues.json atomically under Application Support/LifeOSMenubar.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift",
+          "version": "repo-file-v1:sha256:904eb95838ba0816e7c861bbd72903f1f0071ff573a0eb7127868c24a9c018ba"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueCacheStoreTests.swift",
+          "version": "repo-file-v1:sha256:a9ba787fc7d60820c6361cabffe5317b46d8829f6d9724437c2686a6e140be49"
+        }
+      ]
+    },
+    {
+      "id": "claim_2078b5b2916c4cab8eea3e85faf96ec5",
+      "statement": "TaskListViewModel.refresh is single-flight: a request made during an in-flight refresh is queued by token and run afterwards rather than dropped.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L124-L150",
+          "version": "repo-lines-v1:sha256:c9d13fa20afdb3a5d10ae59de2d126c1f306e31c08809af76b9233391e48d8ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNDMzN2EwOTFlYTg2NGUxNjk2MjFjOGVlNjMwYWY3MjczOGU4NzU4NjgwZWM1MGM1NDZhODJlZjUxOWQ4NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViY2RhOTUzNjUxOGU0OGUzMmY1MTk3MjE3ODM5MDAyNmZhN2FhMjBjYjEzMjUyYWM2ZDBmZWFjYTUzZWI0ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNWMxOGU3MTViOTdhMjk5MGE2M2RhNDkwMWY4MzNkOTJmZmFjMDc3NDI2YzU1Y2EzZWNjNjI5N2E1NTkzYTUifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift#L477-L507",
+          "version": "repo-lines-v1:sha256:b1212e7917d43a15793e814a1edfcc9a2c137f7873f2a188f8a65d2705c07782:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MWQ5Y2I2YjNmN2FiZmNkMDI4ZDY3OGM3ZjIwYzgzNjg0MTM5MDBhY2JhZjlmZjcyMDY5ZmU4ZjhlM2UyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDgxNThmNGEwZWMzYWEyYjc3OTVmMWM4OTBiOGZiYjk5ZGYxYTM1YzY3MTM4ZjEyYjEzNzYyMjhhZDdhMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NDg4NWQ3ZmM4NTgzMzcyNWFlOWIxZmQ3YjY4MDQwZjM5YWIwN2U0YzIwNmI3YWZmMTIzZjkwZmIyYjM4ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2257f9e5a2e42f28d51f0a2bd572b1e",
+      "statement": "TaskListViewModel uses a repositoryGeneration counter, bumped by resetForRepositoryChange and clearCachedTasks, so a refresh that completes under an older generation has its snapshot discarded, its cache write and both sync watermarks cleared, and its errors ignored; sign-out also drops the queued refresh, and an empty token alone does not clear cached tasks.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L124-L215",
+          "version": "repo-lines-v1:sha256:d2316ecee22ecfb460e26a75838cfc89e903ab560e3e155e04a66f4bb3792181:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNDMzN2EwOTFlYTg2NGUxNjk2MjFjOGVlNjMwYWY3MjczOGU4NzU4NjgwZWM1MGM1NDZhODJlZjUxOWQ4NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZDhhOTBlNjMwYjFkMTczZGNlYmFlMDYwYThkYjgzZDViYTE3ZjU1OTBhNDAyOGIxNzVkMDQ3M2MzMDQ0YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViY2RhOTUzNjUxOGU0OGUzMmY1MTk3MjE3ODM5MDAyNmZhN2FhMjBjYjEzMjUyYWM2ZDBmZWFjYTUzZWI0ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMTFlZGY2YWY0MDViMmMzNmY0YjMxNGRhNTA4NGRiYTBiZDhjMzI2N2QwMjJkMzFhMTliMzU1YmJhNDEyZWUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L325-L350",
+          "version": "repo-lines-v1:sha256:42bec998b225d9e46c6f38ab17e7b2add2f3ed2777eb9f509462c6be130e81db:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlY2I5MjAxMTA5NjM3MjczZmQyMDY4MDZiYzJmMDY2MTY2OTkwY2M1YzgxNDY4YjFlYWMxNGNkNjcwZmM0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNTUxYWY5MjQ0NzI4NjhkOThhMTFlZTU1M2I0MDRiNzAxY2FhMTg0OTA0YzBhZmJhZjY5OGNiZDRiYjc0ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZGNhOGE4YWIyN2I1NzE1NTYyZTQ2MzllM2ZlOGEyYTU4NTBjYmJhNWM4Y2ZmYjcyYjNmNDZlNzIxNDc0YjgifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift#L375-L476",
+          "version": "repo-lines-v1:sha256:6cfebaf23d28c63e1d9eabd7571f31eae4074aab8d1ad9ca5be2f543e6d15644:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZTA5NDBkMWZiZGY4ZTJmMjFiOTE3MzRhMjZhMDc3Yjc1NzY5MjcyYjA4Mjg4ODAwNmZhMzcwM2NiOWJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiYzA4MTU4ZjRhMGVjM2FhMmI3Nzk1ZjFjODkwYjhmYmI5OWRmMWEzNWM2NzEzOGYxMmIxMzc2MjI4YWQ3YTFkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2NGFkZWJhNGI0MDVkZmYyN2EyNmVhNWI0NzFiMDNjN2FmODFjNmZiMjc4MzNiZGIwNGFkYjNhNjY1NzhmODFhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYjJjN2QxODEzOGM3MzQ4YTQ1YjBhMmE2YWE5YzI3MjUxOTBiZDQ3NmUwZThjOTRjOWFiMDQ1OWY5YTIwNWM2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_dced5ed64341441ab2a954f9c36241e8",
+      "statement": "TaskListViewModel.reconcileRemoteIssue merges a mutation result into the visible list without a re-fetch (closed removed, known replaced with project dates preserved, unknown appended) and re-saves the cache with existing watermarks; PanelView and AppDelegate call it after detail edits, quick add and hotkey capture.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L62-L80",
+          "version": "repo-lines-v1:sha256:3a21a5cdbd79eee56a222af66fe5aad7e8d934db702adcf8d93448e7a9ff8a27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDIxOTA2NDRlN2EzNTE3MGFlNTY2MTg4ZTA0ODYxMjMzMmQxNmRjZmVmOGYxODNlNTJkNDIxNTk5NWZiZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYTU2NzM1YmUyYmE1NjUwMjExZjEzYWRhOTk3ZWIxMTI5ZTJkN2M1MzQwZWNiYjcwODcwMjU2NmMyZDJjODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZWYxNGE1OGQ1N2Y1ZDVmZjQ4NzkwOTUxZmI5NDBkODY0ODMxZWU5MjUxODM2NGY5YjU1ZmNmM2Y4Y2I0MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YWJjZTI3ZDYzYWJiODJkODZhYTk2NjI2OGVkYWUzNjI0N2MzY2E4Nzk3YmFlODZmYmUzYWI2ZWExNWI2YWUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L20-L100",
+          "version": "repo-lines-v1:sha256:a2d4453b54cfab3823cb77dd013292071dd0c5a28a815093ef6433ae78593c1d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OGRiMmE2NjI1OGIwNmZmZTAyMmM5NDJiNjRmZDgxNDA4NmVkNWM5MTI5NmUxZmM0YTg2Yzk1MjA0NDI3ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYmJiOWM2Mjk4ZWM3ODdiOGIzNTNmYzFlNDIxNWYzNjcyZjdmMjAyMGRkYjg3YjVjMWRjMjczZThiNTE2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNzU2ZGYyYTMyNjE5M2QyMTI3NWRlZGI0MjM2ZTMyNzA1ODFhZWQxNjIzN2UzMzQzYzUwNjI1NTM5ZmU5OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlZTFhZjhhMjVlNWYwYWY0ODAzNjRjMDM0MDM3OGU1ZTdiZjdiYTY3NTlkMDBmNGM3NTMwMGNlOTdhOTBlNGIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L356-L380",
+          "version": "repo-lines-v1:sha256:9c9109789f1169235b3f7926130283cc1854d660b6559c2002d5abd59c693e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOWU0YTljYzkxNDBhNjc2N2FmZjE3NGRmODA1OTNkNDZjMWM4YmExMzI2ZGVlMzhlNWI2NzNmNGE4OTUwMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZDYzNDJiOGRkOTJhYWE2NjFlYTg4ZTc2MmU5ZWJhN2JlYjc1YjIxY2FmM2M2NjY4NjA4NDZmMjE3ZjE1ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a62d4de7a2a45ce84e4ba543d199a77",
+      "statement": "The menu bar count is built from the values the @Published publishers emit rather than from the properties, since @Published emits before assignment; the Today count is 0 without available project field access and the Inbox count ignores search and filters.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift#L45-L90",
+          "version": "repo-lines-v1:sha256:7b850e0dd9c7530405cc9403bf661baff0987d7ca967866e54716b1503803c59:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiM2RiN2NlZWRjZDZjNTUyYjNmYTkxMWI0ZjE5MTM3ODExODFhNTkxZTQ3ODRkOTc4YTFhZDBjZjE0ZjkyYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Yjg0OWE1MTU0N2NjZjRlZWYxMTI3YWNkZjA3NGQ5YmNhYTllOTgxYWYyZGRiZDJiODcxMWY3YWYxZmExNzEifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift#L508-L595",
+          "version": "repo-lines-v1:sha256:8694e127cd2af001ad7e3bb6571b088ac5105e8649583ae58f3f80b2198b9c80:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODhmNmQ4MWRhOTRlM2I0MDBkZmMyZDg1NThiZDEwYWU0NmE1ZGJiZTA5OWU2ZjgxNjJjOTVmZDI5ZjE3YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmFkM2YyZmZmZjQxOGI4NmY4YTY5MDllYWRhMGQyMWZiMjk4YjNkYzY0Yjg4MWNhNmJlMDVjMmIzMzFjMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQ1ODNlZTBlZjU5MGVmOGUwYWExNWUxYWZjOGUwMzM0NzFjYWQyZjM1NTcwZDZhYmY2MzYyZWEwYzZkYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyYzJiMGUxNDBlYWVkNDgwODA4ODQ1ZGJmNmU5NmU5OWJhZmQ5ZWMxOGM3NTMyZDhmNmFlYzM1MDdmMDY3MWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e00a40f0138460dbd86acba4ac81fea",
+      "statement": "TaskDetailViewModel refuses mutations until detail has loaded or while another mutation is running, computes label changes through LabelRules, skips the request when labels are unchanged, closes with status:done plus state closed in one update, and replaces the local issue with the server response while preserving project dates.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift#L45-L183",
+          "version": "repo-lines-v1:sha256:1a7ac9bc961abc9dfaa44ddd018f66f591800f3a958ac2e62b893ad21d6518ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNjY2ZWY5N2Q0M2ZmNWNiOWZlZjc0NmIxNDMwOTY2NGM2Y2M1MTZiZjBmNjQ1MDE0M2UwMWI2NWUxNzMwNzhhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskDetailViewModelTests.swift",
+          "version": "repo-file-v1:sha256:037adf1cc1d5ed37b80e0890c8280e9ccfd2153da8a448912f15fbe7739b4a17"
+        }
+      ]
+    },
+    {
+      "id": "claim_d34af39f6fcd4bbabe1b7cf2cca8cd26",
+      "statement": "AppDelegate is the single composition root: it builds TaskListViewModel first so SettingsViewModel's onSignOut and onRepositoryChange closures can clear or reset it, shares one cache store between sync engine and view model, and gives two QuickCaptureViewModel instances one GitHubRESTIssueClient so their drafts stay separate; Core receives AppKit actions (such as opening the verification URL) as injected closures.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift#L10-L100",
+          "version": "repo-lines-v1:sha256:3e7e82654ee0e24528fe027b52abd323176d793901ff455f280a9adda2b0a3bf:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZjczOTViOTk0NGZlNTM0ZDA4OGJlZTllNzdlYzJjZTJlM2ZkZjQwZmI1MTkwMTQ4N2RkZTA2Nzk2ODAxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OWQ0ZGU4ODEyN2I3Y2ZjMDY2NWU5NDU2NmIzZWQxMWY4NDRiN2U0NmIwOGZiOTgzZTQ2MTQ2MzFhOWFmNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ODE2NWNlYTUzODc5ODc4YmFiMGYwYzA1OTlkMzFhNDkyYTE1NmYyODJkMTE0OWViODI1ZDM2NmJmMjgyNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMjBjYmE3NWQ4NjE5YmViYTc1OWU2Mjg2N2U2NzIyYmU5MWJjM2E5ZTYxMDE0MWJmYTNlODEyNWE0ZTA0MWIifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/SettingsViewModel.swift#L60-L100",
+          "version": "repo-lines-v1:sha256:8cd2fba62e31632191133ffab6de20445190077b9147ceadbcb439f0803d4cf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZjg3YmYzYjg3ZjY4MjljN2ZhNzY2Mzk1NjE0Nzg0MzA4YTU2MzlhODUzNWFkMTJlMGQyZjM2NGIyMTEyNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YzRlN2FiYTM0YTY1Mjk1MDFhNWIxMTZjMmM3ZGU1ZDU2NmI5YzkxNzc4Yzg4MmRiZTA0MzliMjAxZDA3ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MGNlMDE2MTE3NmRiYjUzMGUwNjllN2E3ZTFhYjUyNTAwNjAxOGU5ZTgyMzViNmZmOWQ3N2VhYzlmZjU2NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZDczYzUwNDE4NWIxN2NhODc5NDRkYmFkYThkMDU5ZjIxZmFiODE2ZWU2NzgwN2MxZDA3NDEzM2YzMDQ3NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a9c3190622d4265ba26497fa48713b4",
+      "statement": "Core tests exercise clients by injecting a stub URLProtocol session into the real client (checking request bodies, pagination, error mapping and the configured-repository behavior), and exercise the sync engine and view models with in-memory protocol fakes.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift",
+          "version": "repo-file-v1:sha256:398524e9f8c610d04d9385502b7a189b4efe0a59715e651f6d76203621356381"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift",
+          "version": "repo-file-v1:sha256:1943f319630aa12fb0e12154432e1f3cb9bd890b789fd4cd1c8e5f05e090225d"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/IssueSyncEngineTests.swift",
+          "version": "repo-file-v1:sha256:bc8a2ca3bf63c01dd8de42a67a47a9b0623cb1420c55b0b37801b990d34682b4"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskListViewModelTests.swift",
+          "version": "repo-file-v1:sha256:67608b59fc3bcc52ad2bf954d1378ef7e6d9d40786338e821a0faa549ff46742"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

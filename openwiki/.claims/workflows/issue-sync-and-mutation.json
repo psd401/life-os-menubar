@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7e0a78655f4f936af6b547e554564eb1751dcd8f35d527c424311d46134904e3",
+  "claims": [
+    {
+      "id": "claim_a70585a586eb4fa1872f5ec73feb5e77",
+      "statement": "TaskListViewModel.refresh delegates to IssueSyncEngine.refresh, which loads the cache, fetches issues and Project v2 fields through the GraphQL clients, merges, saves the snapshot, and returns it; the view model applies the snapshot only if the repository generation has not changed since the refresh began, otherwise it discards it and re-clears the cache.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift",
+          "version": "repo-file-v1:sha256:e55a20e0bb81f59962902d8f2c0109149c27571b0a2c73cec90f2bbc27cac143"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_f72217af4ce44f3b89c6527ee7a99929",
+      "statement": "A refresh requested while another is in flight is queued (latest token wins) and run afterwards rather than dropped; a blank token only sets an error message and leaves cached issues alone; a failed refresh keeps the last good snapshot and shows a non-blocking errorMessage because the engine throws before saving.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift",
+          "version": "repo-file-v1:sha256:e55a20e0bb81f59962902d8f2c0109149c27571b0a2c73cec90f2bbc27cac143"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d1425b909b64195af33a9fd54c976be",
+      "statement": "Refreshes are triggered at launch, by a 300-second background loop, on panel open and the Refresh button, after quick capture, and after a repository change when signed in; each obtains a token via settingsViewModel.freshAccessToken().",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift",
+          "version": "repo-file-v1:sha256:6aac712ce4f850a64f651f19afe7a82860eb24df48d06607a28639f88e97163b"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift",
+          "version": "repo-file-v1:sha256:783c3167f1feb796bab5a6349ce5978c971bb5e3a44b2b696a74b9bce7cca3d1"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_857c60f6a32045a394ae21d386f75224",
+      "statement": "The menu bar badge count is derived from TaskListViewModel via menuBarCountPublisher using CombineLatest3 of issues, projectFieldAccess and the MenuBarCount setting, computed from emitted values rather than property reads; it ignores panel search and filters, Today is 0 unless projectFieldAccess is available, Inbox counts the inbox section, and Off is 0; StatusItemController renders it.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/StatusItemController.swift",
+          "version": "repo-file-v1:sha256:dba6b2faf9ed4cd2789b05c77dd4cb070088eabb8888259bf76173f221f345cb"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_9090ef00693f4bcbac204e8092fd7a8c",
+      "statement": "The MenuBarCount preference is persisted in UserDefaults under key menuBarCount, falling back to the legacy todayBadgeEnabled Bool (true to Today, false to Off) and otherwise to Today; saving removes the legacy key.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/MenuBarCountPreferenceStore.swift",
+          "version": "repo-file-v1:sha256:2b4adaa3f0a997b30971298288b6b4912b00c981443f447b2aa63e758914b9e8"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6950be34fb44ad8b235c533b14c7a78",
+      "statement": "Filters are label-family based (eight families, OR within a family, AND across families, empty selection matches all); TaskListViewModel is the sole writer and persists active and saved filters immediately via JSONTaskFilterStore to filters.json; saved-filter names are trimmed, blanks rejected, and case-insensitive duplicates overwrite in place keeping their id.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskFilter.swift",
+          "version": "repo-file-v1:sha256:f71cc7487bc63c9c5d9a9e096a84e65071e921e2624251557273e81d503def80"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskFilterStore.swift",
+          "version": "repo-file-v1:sha256:ccbc60f663ff5c8db35f50dbae225fae000651112abb98ca2358edf5ba34d5b7"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bed5b1b62904541b0fcf19d09803b2a",
+      "statement": "Filter load and save failures are reported through a separate filterErrorMessage and do not block in-memory filtering; filters are not cleared by repository change or sign-out.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift",
+          "version": "repo-file-v1:sha256:783c3167f1feb796bab5a6349ce5978c971bb5e3a44b2b696a74b9bce7cca3d1"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_f66c27f9c52445c38536bb9a67f9d979",
+      "statement": "Mutations are not optimistic: TaskDetailViewModel computes labels via LabelRules, requires loaded detail and no in-flight mutation, short-circuits no-ops without a request, sends one PATCH with the full label set (plus closed state for close with status:done) through GitHubRESTIssueClient, and updates its issue only from GitHub's successful response; errors set errorMessage and return nil leaving state unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift",
+          "version": "repo-file-v1:sha256:5a671fa91c54914d73c18d3e34817b45647f67c8e0663ca23bebbf0f78b6a8c1"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift",
+          "version": "repo-file-v1:sha256:f4d789f52a266d7bbb9bc64a152278ab8ba333093b537e409f505778aa1c3d1b"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskDetailViewModel.swift",
+          "version": "repo-file-v1:sha256:f3b6b4a1281b8216979478489262fb66b1dd989505dbe0501a56021b5b353a0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_24299cf00806434da78602832eaf3d33",
+      "statement": "After an accepted mutation, the view invokes onIssueUpdated, which PanelView forwards to TaskListViewModel.reconcileRemoteIssue; that removes closed issues, replaces or inserts others preserving project fields, sorts, and saves the cache while keeping the existing sync watermarks, reporting a cache-save failure as errorMessage while the in-memory list stays updated.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift",
+          "version": "repo-file-v1:sha256:783c3167f1feb796bab5a6349ce5978c971bb5e3a44b2b696a74b9bce7cca3d1"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/TaskDetailView.swift",
+          "version": "repo-file-v1:sha256:c0b7e7977829ec7f0c89c54c512a5da6bdfdf068f0fbbcc255287f3d887bc9be"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    },
+    {
+      "id": "claim_02082c58f17a4fc5806a01ce37456810",
+      "statement": "GitHubRESTIssueClient maps failures to GitHubIssueMutationClientError: empty token, non-HTTP response, 401 as rejected, other non-2xx as requestFailed with status code, plus invalid timestamp and invalid state; the repository is read from TaskRepositoryStoring per request and an unconfigured repository throws.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift",
+          "version": "repo-file-v1:sha256:5a671fa91c54914d73c18d3e34817b45647f67c8e0663ca23bebbf0f78b6a8c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbf940fe64e140c696bf896520d25ba0",
+      "statement": "Repository change and sign-out bump a generation counter, clear issues and the persisted cache and watermarks, and abandon in-flight or queued refreshes so a stale repository's or account's snapshot cannot be written back.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/AppDelegate.swift",
+          "version": "repo-file-v1:sha256:6aac712ce4f850a64f651f19afe7a82860eb24df48d06607a28639f88e97163b"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift",
+          "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

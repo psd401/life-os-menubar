@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9491f5b468913ffd0693cdf8aeb7bb20410859150b8d66c453bee8cafb608654",
+  "claims": [
+    {
+      "id": "claim_adacd90d2f34488083911db11c75c0b5",
+      "statement": "The app target signs in both Debug and Release with manual signing, identity \"Developer ID Application\", and DEVELOPMENT_TEAM 87DL7L9GU6; Release also sets CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO so the installed app lacks get-task-allow.",
+      "evidence": [
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L681-L713",
+          "version": "repo-lines-v1:sha256:6881ebe565fc02d41b9b2c96d6a67c52a3d49150599942855f91f86b9330c895:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYThhNzA5NzBhZjQxOTdiNmRkZDg0NjI1MTYyYTJhZTg1OWRmNjU5ZDRkZjc0OTJlNzMxZjUzMDY2ZGNhNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjODU0OTQwYzE5ZmIxMDA2YTE3NmQxYTQwMmY3MWQyNGE4ZDUwZWRmMDlkMzY1NDIxNmFiYjhjZWNmZWQ1ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2NTI5ZWQ0MjIyOTA2M2ZjYmQwNTkyYmE4N2JiNTgyYTJlNzUyMGZlM2M0ZTkyOTVlNWUxMTMyOTdiODhjZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmNzY4OGViZjIxYjc4ZDUwNDExYjc4MzU5OWExMmQ1NTViMTlkYzU2NjBhMDRhM2UyYTdjMTg0ZmExNmJjNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19b376cc6f68427cbc625d62ce0fb851",
+      "statement": "CI runs xcodebuild test and the Release build with CODE_SIGNING_ALLOWED=NO, and AGENTS.md requires that flag on gate commands because a runner or Mac without the PSD certificate fails the signed build; Xcode Run also needs the certificate since Debug is signed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L46-L63",
+          "version": "repo-lines-v1:sha256:cfd174d7e0d01711817d6602300bd56dfb890c67fc6d932d944a29ac75e81c72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMTJjMjRhMTZlOTczZDE1MDY4ZTA1NTk3Y2QxMTJiYjRjZDE5NmNmNDhlMzdkNGFjZDVlZDVlN2ZhNDFjMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMmI1YzYxMzY3MTdhMTE1ZjI4ZDAxOTMxNzYwNGVmYjZiNWQ0YWZhYjAzM2EyOGRlOTZkYTMwYzljMzgxZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L40-L48",
+          "version": "repo-lines-v1:sha256:5f073f131264a6a2b9879a84509139ab23b2fb6344b381fc2f17f2c3e3edede4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhZmQ2YjMxYWY2MjNmZDI4MzQxOThlNDJmNmE4NjE4NWEzODkzZGFhN2VlYzg3OTBjZjhlN2U0MTdhYjJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFiODJhOGRjOGUzNTEyM2UyNTE3N2UzZTBhNjkzMGUxMjg1MzVkYTA0NDM0MmIwMTNkYjA3NTZjYjIxOGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YwNDAxNjc5NGFlOTQwYmZjYWUwNTMzNTZjM2ZhMmQzZDY2N2JjOTExZTVmZTU4Y2MxNTc5NTc4ZDEyMjQ2MiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

@@ -1,24 +1,8 @@
----
-okf_version: "0.1"
----
+# Files
 
-# Decision record
-
-One page per decision. Each records the date it was made, its status, what was
-chosen, what was rejected, and what it costs. A decision whose code has not
-landed yet says so — "accepted" is not "implemented".
-
-| # | Decision | Date | Status |
-|---|----------|------|--------|
-| [0001](0001-single-main-branch.md) | Single `main` branch; `dev` merged and deleted | 2026-10-31 | Implemented |
-| [0002](0002-oauth-device-flow.md) | OAuth device flow by default, token entry as the advanced path | 2026-10-31, amended 2026-11-01 and 2026-11-19 | Implemented ([#18](https://github.com/psd401/life-os-menubar/issues/18)) |
-| [0003](0003-nexus-design-system.md) | Adopt the Nexus design system via NexusKit | 2026-10-31 | Implemented ([#19](https://github.com/psd401/life-os-menubar/issues/19)) |
-| [0004](0004-macos-26-floor.md) | Raise the deployment floor to macOS 26 | 2026-10-31 | Implemented ([#19](https://github.com/psd401/life-os-menubar/issues/19)) |
-| [0005](0005-configurable-task-repo.md) | Make the task repo user-configurable and publish the repo standard | 2026-10-31 | Implemented ([#21](https://github.com/psd401/life-os-menubar/issues/21)) |
-| [0006](0006-psd-developer-id-signing.md) | Sign local builds with the PSD Developer ID | 2026-11-19 | Implemented ([#47](https://github.com/psd401/life-os-menubar/issues/47)) |
-
-Standing decisions that predate this record and are enforced in code rather than
-argued here: GitHub Issues as the task store, the one-`status:`/one-`priority:`
-label contract, GraphQL for reads and REST for mutations, Keychain-only token
-storage, and the Core/App target split that keeps all logic testable. Those are
-documented in [architecture](../architecture/overview.md).
+- [Decision 0001: single main branch](0001-single-main-branch.md) - Record of merging dev into main with a merge commit and deleting dev, so main is the default and only long-lived branch and CI runs on pull requests to it.
+- [Decision 0002: OAuth device flow](0002-oauth-device-flow.md) - Why the OAuth device flow is the default GitHub sign-in, why token entry stays as an advanced least-privilege path, and how DeviceFlowClient.swift implements polling, refresh, and input hardening.
+- [Decision 0003: Nexus design system](0003-nexus-design-system.md) - Why the app takes all colors, fonts, spacing, radii, and motion from the vendored NexusKit SwiftUI package, why that copy is read-only, and where the app deliberately deviates from Nexus macOS patterns.
+- [Decision 0004: macOS 26 floor](0004-macos-26-floor.md) - Why the app's deployment floor is macOS 26 (Swift 6.2 tools, Xcode 26+), what had to move together to enforce it, and why CI runs on xcode-27 rather than macos-26.
+- [Decision 0005: configurable task repo](0005-configurable-task-repo.md) - Why the app has no default task repository: owner/repo is a validated user setting resolved per request, an unconfigured install shows a first-run state, and the repo standard is documented rather than auto-provisioned.
+- [0006 — Sign local builds with the PSD Developer ID](0006-psd-developer-id-signing.md) - Why the app target signs with the PSD Developer ID (team 87DL7L9GU6) in Debug and Release so Keychain trust survives rebuilds, and what that means for CI, Xcode Run, and local builds.

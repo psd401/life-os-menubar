@@ -1,5 +1,21 @@
 ---
 okf_version: "0.1"
+type: "Reference"
+openwiki_generated: true
+title: "0006 — Sign local builds with the PSD Developer ID"
+description: "Why the app target signs with the PSD Developer ID (team 87DL7L9GU6) in Debug and Release so Keychain trust survives rebuilds, and what that means for CI, Xcode Run, and local builds."
+tags: [decision, code-signing, keychain, developer-id, ci]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-c1b04ad1debf204fb553c8e9
+    resource: repo://LifeOSMenubar.xcodeproj/project.pbxproj
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0006 — Sign local builds with the PSD Developer ID
@@ -95,9 +111,13 @@ The CI gate keeps `CODE_SIGNING_ALLOWED=NO`, unchanged.
   identity, with its private key, in the login keychain.** A Mac without it
   stops with `No signing certificate "Developer ID Application" found`. It can
   still build with `CODE_SIGNING_ALLOWED=NO` and accept a prompt after each
-  install.
+  install. Debug is signed too, so Xcode's Run button needs the certificate as
+  well; without it, build from the command line with the flag, or switch the
+  target to **Sign to Run Locally** in your checkout without committing that
+  change (`AGENTS.md`).
 - **CI and code scanning are unaffected.** `ci.yml` passes
-  `CODE_SIGNING_ALLOWED=NO` on every `xcodebuild`. So does CodeQL's Swift
+  `CODE_SIGNING_ALLOWED=NO` on every `xcodebuild` (the test and Release build
+  steps; see [CI and release](../operations/ci-and-release.md)). So does CodeQL's Swift
   autobuild: it runs
   `xcodebuild build … CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO`, as
   seen in the `Analyze (swift)` log of run 43329516680.

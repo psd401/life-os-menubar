@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:553f9d6ebc70ce8194adbc177794c5d0fbc5202c8b768735343e55379054778d",
+  "claims": [
+    {
+      "id": "claim_08222bf10c9b469cb8385172560b7772",
+      "statement": "The CI workflow runs a single 'Swift validation' job on runner label xcode-27 for pull requests targeting main, skipping Markdown-only changes via paths-ignore, with no push trigger, a cancel-in-progress concurrency group, a 20-minute timeout, and contents: read permissions with persist-credentials: false.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L38",
+          "version": "repo-lines-v1:sha256:bd9e14099973f499564c207bbb40d4342b8029a04531452ce1160e9a4a4eca10:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYxMDA4MGMzNjZmZTFjMmFlNjFiMzJmZWY4MjM1M2U1NmY4MTIyNzBmYTIzMTNjOWI0M2Q4YmYyNWY3ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3N2ZjZWQxMjlmZmVhNWE0OWRkNzFmNjVjZjhlMmY2MjJlYWM1MmZmODZjMTY5MGZlYjhmNGJiYjcxMGVlOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ff00d42faf34720afb88ca1e99fd9fe",
+      "statement": "CI runs, in order, swift format lint --strict, swift test, an xcodebuild test of the LifeOSMenubar scheme, and a Release xcodebuild build, and both xcodebuild steps pass CODE_SIGNING_ALLOWED=NO. .psd/verify.json mirrors these as its lint, test and build commands.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L40-L63",
+          "version": "repo-lines-v1:sha256:644c29566c5157666e82c34524d7c97afa258a164161f87033d2e6761ed66f51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZjU4YjBhNzM1NjEyMWVhOWU3ZGY2ZTIxNzc4MmExYTk3NzU2Mjk0MjE2N2JkMzY3ZjUxNWNkZTkxN2M2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.psd/verify.json#L1-L6",
+          "version": "repo-lines-v1:sha256:377ee5cd7a004651be74e83eed1574364b02d95c0e7495ac9760ea644edad2ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ3YzIwOTQ5MDNhMGYwMzEzMzNkYzVhZjU4NWE4YjM5N2M3Y2QzYjA5M2I5OGFkYzNkNWUwOTVhN2FmZGQ0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc0e29327628459498ea03eab78f804a",
+      "statement": "The app target in the Xcode project signs both Debug and Release with the manual Developer ID Application identity for team 87DL7L9GU6; Release additionally sets CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO. Builds on a machine without that certificate therefore need CODE_SIGNING_ALLOWED=NO, which yields an ad hoc signed build.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L40-L48",
+          "version": "repo-lines-v1:sha256:5f073f131264a6a2b9879a84509139ab23b2fb6344b381fc2f17f2c3e3edede4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhZmQ2YjMxYWY2MjNmZDI4MzQxOThlNDJmNmE4NjE4NWEzODkzZGFhN2VlYzg3OTBjZjhlN2U0MTdhYjJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFiODJhOGRjOGUzNTEyM2UyNTE3N2UzZTBhNjkzMGUxMjg1MzVkYTA0NDM0MmIwMTNkYjA3NTZjYjIxOGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YwNDAxNjc5NGFlOTQwYmZjYWUwNTMzNTZjM2ZhMmQzZDY2N2JjOTExZTVmZTU4Y2MxNTc5NTc4ZDEyMjQ2MiJ9"
+        },
+        {
+          "resource": "repo://LifeOSMenubar.xcodeproj/project.pbxproj#L682-L710",
+          "version": "repo-lines-v1:sha256:c76a398825a465aca21f4967958d5807070061028f2096828dc7615ecbfc6f82:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZjQxMGI1YzZiYzZhOTM2MGMyODY2ZDdlMzJlNWRjZjg2OTZmZDBlNTZmYWM4NjE4ZjQxMGEyZWQ3ZGM3ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGE5ZWFjMWFlNWVjNWU1ZGRhOTk3MWQ4MWRjZmEzYTc0ODcyMGRkOWFiNWQ4NTkzZTVkYzI0OWJkMjU0ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYzMzZjUxOWE0ZmJjNjc0NGM4OTE3YjY5NDMwMDUxZmU2ODAyYWI2NWQ2NDI0NjI5NWE5MWM5NmRmYTZmMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxMWEzOGU3NDI5MjgyM2VhY2RlOTZkZTA2ZTNmMTFhMGU0YTYxYjhmODQ4ZDE5ZDczY2Q4MzBiNWFjODI3NzQifQ"
+        },
+        {
+          "resource": "repo://README.md#L120-L127",
+          "version": "repo-lines-v1:sha256:4e0aff1178d448306843c821ac598e71f85653f8397e5a20b9431a0ca15f35f7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhkNjY0ZjYwNGRmNGM3MGY4ZTkxMTI2NzE5MmVjYjNkZTY2ZTFlZGRiZWQ5YTE1NzA1MDBkNzZmMDA1YTk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJjMjQ4ODc3ZTMyN2U2NTM3ZWJjNDlhZDQ3YzBhMmQzNDA3ZTNhYjU4NjU0ODczMjVkOTNkNGE3NzM0Nzk0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzYjMxOTNkYjc4ZGI3YTU1YjYwMDIxMTlhZGNjM2M0Y2U3ODg5ZmMwOGFjYjhmNTQ4MWI4YmFhODY0ZjRmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZhODYwNDk2NDkyYzM2ZWM1YzRiYTk1OTNhODEzYTk4NmZhOGIzMDg1ZmVlYjJmMGIwNWRiY2Y2OGE2MzMxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7274843e914249c3810dbf636f9cda78",
+      "statement": "No workflow in the repository builds, notarizes or publishes a release artifact; release means a locally built, Developer ID-signed, un-notarized Release build installed with ditto after removing the old bundle.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L63",
+          "version": "repo-lines-v1:sha256:71e4965e29dea93749653f135aaabde6742cc3f96a0e54d4df68a947e4bdad7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://README.md#L169-L172",
+          "version": "repo-lines-v1:sha256:780e58a85bc09bd6a2c59c82fb6d19f83f75c001a13d9af242eac977f690af61:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NkMDYzNTE3MmUwNGU0MWNhZWI2MjQ1YjcxNzM1ZDEzN2E2YTE4ZjlkNmUxNTYyZjI3ZDEwZGQ1OGQ3ZWY1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY0ZWMxMDE1NjUwNmI1ZWFhMTU5ZWYyYmNhZDQ5Y2M2MDI3YzQ4N2Y2NmU0YTQ3NTY5ODM5NjIyM2IxZTlhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MwMGU4MTAwODZkMWEwMmU0NTJlZThiM2YxYjc3MDJjYjk3Yzc4OGY1YTczZmY5NGU3MzJmM2MwMDM3ODkwNiJ9"
+        },
+        {
+          "resource": "repo://README.md#L58-L100",
+          "version": "repo-lines-v1:sha256:96b47a93b881d14e9eb4bfb55d56be6510fcde95b6ce2dac7a9c785c1850d05e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZmNhZmY3N2ZlM2FmZTQwOGQ5MTJjNDc1NDdhOWMyYTI0MDM0ZTExYmFkNjNlZWQzOWZkMDI4YmY3ODlhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MmFiMDRjZThhMTRmZWM0NTA1ODNhMmVjNzQ3NjdmYjg1ZGY2ZTE4NDlkMzNkNjEzYjVjODVmMzBjNDMwNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZDk1MDEyNzllYzQxNjhjYmFmMmQ2MWJiNzUxMTZlYzZkNWIwNDA1OTJiMmI0MjdhZjQwNmMxZDg3NWE4ZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26a9ab80698a4a1b8a266df92b88e092",
+      "statement": "Workflow actions and org reusables are pinned to full commit SHAs with version comments, because org policy fails tag-pinned uses at startup.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L33-L35",
+          "version": "repo-lines-v1:sha256:1b3bb5021fd3d6aa69cfad3551ec286ec95460b36ad2c765c1bee7ae99d40ac1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM2NDU4Y2Q3MjBhMTk2YWYyZjdkZDlhOGU1ZjU4YzQ0M2IyNzQ4MTYzMDI4N2U3NDhmYmJjNGM1YzhkNDcyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYwMjY4MmJhZDVhYTMzYmRiZThmNDE4NjhhZmI2MmUzOTkwYmNiODgwM2VmODc2MDYxNTcxMTc0NDAyMWNkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjIwYzkwZWYzODI4NjUwM2ZhMDM4YzUzOTg1NTJhNGUyMGExNTJjNWQ0NjNlMWU5ZWJkMTRkNjAwZWYxMjkyMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:74413bec48c9cbd449211facbf7b340fd64f50dc331c49f92f2786bcb07d8fc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM1MTBkY2I5ZWJjMjNiZWUwZjZhNTNiYmY1ZDdkZGY4MTc4MWMyMGRjN2RhZjAwMDUwYmI1ZTk0N2Q5OWZjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYxODVlZjQ0NmI0MzdhNjkyYzA3ZmU2ZDNmOTkxOGJiNjZkZjMwZjM0ZmVlMDc4Mjg5ZTcyYTE0MDMwYTYwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L19-L19",
+          "version": "repo-lines-v1:sha256:fed7fa2e360acce0b9a6a870a58216300ca300d7455138a43352421106934642:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZjE1ZjBhNDQ2NzA5ZTY0NjFjZmIxMjBmYjJlYjBiYjg3MGNlMThiNDY5MGFkMGQ3NDU0ZWE4ZGVlMjg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L125-L127",
+          "version": "repo-lines-v1:sha256:f621bfae6ad73c62a2abf1cb8a484045346258ed390f2fcae1a4e55badd64b2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjMzdlYzM3MmY4MjY3ZmUwNWJiNGY2ZmU3OGE3ZDhhOTBkOTNlMDk5YjUxNzc0ODYzOWZmZTc2NzBkMzc3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZjMWQ4OWJhZjdiNTMwNTdkODlkZmFmNGQ2MGY2OWNmODFmMzkxYzRkMWYzZmUzNzYyODI2MGMwZDVmNTJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc1OWVlNjAwOWJjMTMwODUyYWI3MTE5NmY5NWQ5NjU2YTljNmExMzIxNTAxNjAzYzdmM2E5ZTgyYjUwZjRkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM3MGIzNDg2MWUzM2FmYTE4MzRhOGI0ZTczNWEyZmQ4MGQ3NDBkYWM2YWM1NzljYTM0YmZmZDdkYjhmMTcxOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_25a43a4ec37443cb823c649b81c180df",
+      "statement": "security-scan.yml calls the org reusable security scan on pull requests, on push to main (the only workflow keeping a push trigger), on a Monday 09:00 cron, and on manual dispatch, with contents: read permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L19",
+          "version": "repo-lines-v1:sha256:df6fcae3c3a5097bed2c34fbf770c45ff8ac0145396164ba1c6c3f7fb52f7b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDdmYTJlMzYwYWNjZTBiOWE2YTg3MGE1ODIxNjMwMGNhMzAwZDc0NTUxMzhhNDMzNTI0MjExMDY5MzQ2NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bc50125e04b4eaf99686a65c8c26660",
+      "statement": "dependabot-auto-merge.yml runs on every pull request but its job only runs for dependabot[bot]. It calls the org reusable with squash merge and psd_reusable_pins, grants only contents: write and pull-requests: write, and auto-merges only dev-dependency patches or patch/minor bumps of PSD401/.github shared workflows; other updates wait for a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0897dfd3732d402c802bf67b2b18e2ec",
+      "statement": "openwiki.yml rebuilds the generated wiki on a Monday 08:00 cron or manual dispatch with no push trigger, calling the org reusable with base_branch main; GITHUB_TOKEN is read-only and writes use the psd-automation App key, with BEDROCK_API_KEY for the model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:01fc594763ba96544cea98e0afb5fd0cd5572bf8bb66512a3de612dea7ce927f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5aff721400b4ffbb09769b43506af79",
+      "statement": ".psd/verify.json is a local agent gate (strictness block, no preexisting failures allowed, no e2e, reviewer claude[bot], screenshots in .verification) that defines build, lint and test but no typecheck; it is only satisfiable on macOS with Xcode.",
+      "evidence": [
+        {
+          "resource": "repo://.psd/verify.json#L1-L15",
+          "version": "repo-lines-v1:sha256:c8ff038d9f28244cf7545d53c4a7a863962caf3c60896094cb2403d1762ab8e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L34-L38",
+          "version": "repo-lines-v1:sha256:8ffb0dcd90711258bb968b5b3c8d22df2aeccc76b65d940368ba84e925c7ea2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY4ZTllYTlhYzI3OTQ3ZWE4NzRjNjA3Njk1YjRkYzQ0MDU3MTY5ZjA3NDc1ODIyODlhOWQ2NWIwZTRjNzk2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY1YzAxMDkxOWU2ZWVkNjc3YWU3MTI0NzBhMzdmMjNkNGFiYzhhNTRkNDE5OGJiZThhOTFiMjBmMGIyMmQ5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU3ZDk0MDUyMzdjZjMzN2EzNGYyODc5Zjc2ODc5ZTJkNTNlOGIxZjFlMDMyNTAwZTI0NjQ2YzY0ZDU2N2E1ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6da86e37bf1a41e9833ce721db63ae4d",
+      "statement": "The PR evidence bar requires the issue and purpose, lint exit 0, full swift test and xcodebuild test output with pass counts, a Release build exit 0, a screenshot for UI changes, a regression test for bug fixes, and AI-assistance disclosure. Suppressions, disabled tests and weakened CI are blockers.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L121-L145",
+          "version": "repo-lines-v1:sha256:dc30f016b99f944d33a41aadef09cc57c550c10f8f9c70ae35d01a15a8db3f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNTkzZjgyOGQyNDgwMzgyNTQ0MDllNTVkODI0OGQzZDcyYzk0NzJlYjNmOWVhZmRhZDYxNDNjZDJlMmUwYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDI3MWI1MTIxMjhlYWIzMGIxMTllNDUzZTkzYjZiMGFmMWVlNDg5Nzk2MmFiMTk5MzRiMWJlOGNkYmI3OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ODg3YjNhMDRmYjhlYWE2NzBmOTllM2NjYmM5M2U5ODBkYzA5MGZhMTI4OTMyYjBkMDJkZThhNmUzNDZhZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYzZhZTAyMDgyZDgzYTlhYjhkZjMxZTMzYjA4MDAxM2RhNGEyZmU1YTczZTljNmU4ODhjZDg2ZTQyM2M1ZjIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}

@@ -1,5 +1,33 @@
 ---
 okf_version: "0.1"
+type: "Decision record"
+openwiki_generated: true
+title: "Decision 0003: Nexus design system"
+description: "Why the app takes all colors, fonts, spacing, radii, and motion from the vendored NexusKit SwiftUI package, why that copy is read-only, and where the app deliberately deviates from Nexus macOS patterns."
+tags: [decision, design-system, nexus, nexuskit, vendoring, swiftui]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:08:37.846Z
+sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-16a6a536c0a5303df5e05c6c
+    resource: repo://Package.swift
+  - id: openwiki-source-33ee8fe081f15f72b0b9aec1
+    resource: repo://Sources/LifeOSMenubarApp/LifeOSMenubarMain.swift
+  - id: openwiki-source-3a0ac59be334d578b573803d
+    resource: repo://Sources/LifeOSMenubarApp/PanelController.swift
+  - id: openwiki-source-8d0cccb82ec9f8fc73d8165a
+    resource: repo://Sources/LifeOSMenubarApp/QuickCaptureWindowController.swift
+  - id: openwiki-source-6b98ac04972fa575d18ee84d
+    resource: repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift
+  - id: openwiki-source-33a7895eb1e0aa5a3ceeea4f
+    resource: repo://Sources/LifeOSMenubarApp/StatusItemController.swift
+  - id: openwiki-source-0ad04b3370f88a2ed7db0bc7
+    resource: repo://Vendor/NexusKit/Sources/NexusKit/Nexus.swift
+  - id: openwiki-source-4dddd0db076a14b4e76a695e
+    resource: repo://Vendor/NexusKit/VENDORED.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 ---
 
 # 0003 — Adopt the Nexus design system via NexusKit
@@ -46,6 +74,27 @@ patterns would mean inventing an agent to justify them.
   `QuickCaptureView` — all in the untested App target. Visual regressions are
   caught by screenshots in the PR, not by the test suite, which is why the
   evidence bar requires a screenshot for any UI change.
+
+## Vendoring policy
+
+NexusKit is not fetched from a remote; it is a **verbatim copy** of
+`design-system/nexus/apple/NexusKit` from the internal `psd401/psd-dev-standards`
+repo, pinned to a recorded source commit in
+[`VENDORED.md`](../../Vendor/NexusKit/VENDORED.md). That file is the only file in
+`Vendor/NexusKit/` this repo owns. Nothing else there is ever hand-edited:
+changes flow one way — design-system artifact → `psd-dev-standards` → here —
+because a local edit forks the design system, the exact failure this decision
+adopts a shared package to avoid. `AGENTS.md` lists this and the token rule among
+its non-negotiables.
+
+Refreshing is a documented recipe: sparse-clone `psd-dev-standards`, record its
+`HEAD`, replace `Sources`, `Package.swift`, and `README.md` under
+`Vendor/NexusKit/`, update the source commit in the table, and re-run the
+verification `diff -r` against the upstream directory, which must show no
+differences other than `VENDORED.md`.
+
+NexusKit declares `swift-tools-version: 6.2` and macOS 26 / iOS 26 platforms,
+which is where this app's deployment floor originates.
 
 ## As implemented
 

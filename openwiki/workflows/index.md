@@ -1,0 +1,6 @@
+# Files
+
+- [Authentication: OAuth device flow and pasted token](authentication-device-flow.md) - How Settings signs a user in to GitHub, either through the OAuth device flow (code request, polling, Keychain write, refresh) or by pasting a fine-grained token, and how sign-out clears the credential and cached tasks.
+- [Issue sync, filtering, and mutation flow](issue-sync-and-mutation.md) - End-to-end flow of how the panel refreshes issues through TaskListViewModel, IssueSyncEngine, the GitHub clients and the cache into the menu bar count, how close/status/priority mutations update local state only after GitHub accepts them, and how filters persist and fail.
+- [Quick capture flow](quick-capture.md) - End-to-end flow from the global quick-capture hotkey through QuickCaptureWindowController, QuickCaptureView and QuickCaptureViewModel to a GitHub issue created with the default status, type, source and priority labels, including how failures keep the draft.
+- [Configuring and bootstrapping a task repo](task-repo-setup.md) - How a user points Life OS Menubar at a GitHub task repository — owner/repo parsing, token-based validation of required labels, the first-run panel card, UserDefaults persistence, and the bootstrap-task-repo.sh script that creates the labels.

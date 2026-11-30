@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:654d9171340a85a5fa7c39f8244be75f9c63e0aeaa6f7f3c9e8eac981b98b273",
+  "claims": [
+    {
+      "id": "claim_c0c812bdd11a43459b285f482935590a",
+      "statement": "LabelRules defines the required label definitions as the six TaskStatusSection status labels plus status:done, priority:p0–p3, type:task, and source:manual (thirteen total); the list is derived from TaskStatusSection so the panel and list cannot drift.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L44-L50",
+          "version": "repo-lines-v1:sha256:ec5a818fd7bfec02570c5b5d3fc13bca5a3c814100d0a16aee760284fbcab090:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ0NGQ5Mzg5NmU2ZjVjZjIxYzRhNWIyNmJjZDIwYWY3NTM0MTQxMDRkMjA1OTQyNTI0N2Y0MGRmNjVjZjBkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJmZTBmY2Q1MzNlYTZjNzY1NzdhODMwMmFlODRjYjk5ZWY4NzlkN2RlYzI0NWVmYTcxNDgzZjgzN2I2ODE0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYxZGJlYjE0YzQxYzA4ODcxOGJkOTQwNDY0OTIxZTk0Yjg2NTk5NjI1NGI0NWY1ODZkNTkyYzBiYmM5NzczNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc1N2MyNmQxYTA4MjQxNjQyNTE5NmY4ODdhYmU3MDIwNmRhNmRjNzU3Mzc1YjY2NmVjMDg4ZWM0OTU4NGE0MiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LifeOSIssue.swift#L79-L96",
+          "version": "repo-lines-v1:sha256:32f3ff4a579629efe5e43490929a8133462c5bb9cd23dc0007b6f07f5be7421d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNzRiNWE3OTkzOGU3ZGFlNDQ1NzhmMmQ2ZjU5M2FlMzdiMGM2NjQ3YWExMWY4NjBkYzU0M2ZhYjQyYWE4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZGRmNzYzM2FhNzAxODkxNmY3NDA2NmY3YjAwODdkMjgzYzNmMzZmZjAzZTQzNTVjOWRlMDU5YTAzMDBlZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c8fc6d351ff4d9ba22b79a4141c4ead",
+      "statement": "Every label mutation through LabelRules normalizes to exactly one status:* and one priority:* label, keeping the first existing value of each family and repairing a missing one to status:inbox / priority:p2; the generic non-contract editor rejects contract labels and empty names.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L36-L148",
+          "version": "repo-lines-v1:sha256:86529eac8685e5d5efd980909bbae0ef8446d95df5354a5e4f3625dddd368331:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMThkYjFiNTcyMjJlMmFiNWNiNTdhNzliOGVmZDc3ZDM5ZDgxMGE5MTUyMDFiYjBkMDk3M2UxZjNlNDYwYWM3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3NDBmMDk5YjZkZGExNGE2YWU2Y2M5OTEwMzRhYmQyNzA2Y2ZmNjQ4NDQyYjlhOGY4YTgxMzRlOTZmNzkzNjE2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmYjU4MGU5NjRmODNhNDczZjQzZDQ0Mzg0NjI5NDlkNjhiNTYwMGZkYTc4N2YxNjM3NDVkMDBkZTg5Y2JmMzZhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_158ea302a0be4684bdaf3b1f360d7017",
+      "statement": "A full reconcile runs at least every 24 hours (fullRefreshInterval) in IssueSyncEngine, alongside watermarked delta refreshes.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L10-L20",
+          "version": "repo-lines-v1:sha256:8a6ec2193abfd266f2bb974b0d9b3d08ab6e06efd34618bce9c31da92bea6b43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YjRlZDdkNWE0YjlkMmM3ZThhM2NlODJkNzQzNTA2MmQ3OWEyODA3ZDZiZWY0MGJhNTA3ZWQzNjEzZDFhMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjM2Q5ZGQyMzVmMjdkNWMwZjBmMDhkZmE1ODYwZThiM2ZmNDIwNjhmM2FmNGI0NTZjZGU3ZDJjMDdkMWQ4OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MzJlMjAwODM3MzI3MzIyNGY2NjhmYjNiYjM3YTljNjM5N2EwMzRjMjA4MDgwOGEwNjM0Y2RlMGM4MmRiMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NjYyNDFkOGY1NTY1MWI0NTY1MTM3MzEyYmFlZDNmYjkwNWJiYjg2OGE0Nzc1MzNlYTY2YmUzNmJlOTY3ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e154261171d497b83adae4208441480",
+      "statement": "TaskFilterFamily covers status, priority, area, context, person, energy, estimate, and type; MenuBarCount offers Today, Inbox, or Off for the menu bar badge.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/MenuBarCountPreferenceStore.swift#L4-L12",
+          "version": "repo-lines-v1:sha256:57c4ecad3cd36df7f5a3c7894cb191299ab10db69693539393efb1634141d3f1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIzZDgxYWJhYzVlZDVkYmE4NjQ0MWI3NjQ0MmUwOTMxOGQxOTFkYTlkZDUyODg2ZTQyOWQxM2Q2ZWQ1ZjFmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUyYzVhNDU3ZWQ5MzU4NGJmZTAzNzY5ZDg0ZjI5NWM1ZmEwNjM2MTdmMGI2MWI2ZTkzMzMwODM5Nzc1NDJkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIxZDEwYzI3NWY0NGRiMDkwOTQ3NGJhMmRmNjM1NWNhNGFiYzE1Y2Y4YTBhODJkMDc5OTk1NzNkNTQzMmU3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTY5M2FhMzcwOWU5NDEzMzAyMTllY2I4NmFjY2ZlNzM3MTEwZDE1MzI5ZTBmYzc2OThkOGNlMDM4Yjc5MjEzZSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskFilter.swift#L3-L12",
+          "version": "repo-lines-v1:sha256:4ed77059c789a0171bb6a6b1e108de1e27da85bdca6156fc3ba79e7f86420b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZjk3YjEwZGRjYzFlZGZlYzBiYmUyMTI5OTkyNjEyNzYxMmM4NzE1OWYxZmY2NmUzNGQ0NDIwMTU5NWU5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExOGJmY2MwNWRhNWVkOWI1NWRjNTcyNWE0ZmNkYWVjNWMyNTc1ZmRmNGNlMjJhMTk5MDliMWIzZjRkZTgxZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZjkzYTYxNDc5Y2NjYWVmNjcxNGMyZDkyZTYzZDZmYzVhNmQwM2Y5NDVhZDU4MjViMGJkMzk2YTQ5MDZjYmYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:08:37.846Z"
+  }
+}
