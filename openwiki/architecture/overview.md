@@ -7,7 +7,7 @@ description: "How Life OS Menubar is split into a testable Core library and an u
 tags: [architecture, swiftpm, xcode, composition-root, core-library, nexuskit, persistence]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-07T08:07:52.530Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -31,6 +31,8 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift
   - id: openwiki-source-6ad6a3a568c75ba7fa30b4cd
     resource: repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift
+  - id: openwiki-source-f20b7bc525fa88183315f6ff
+    resource: repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift
   - id: openwiki-source-966685e3d4397228b7412ff3
     resource: repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift
   - id: openwiki-source-57278201813469d6058aa133
@@ -43,7 +45,7 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift
   - id: openwiki-source-85398d5cdd35de9f7b3bcf8c
     resource: repo://Sources/LifeOSMenubarCore/TaskRepository.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
 ---
 
 # Architecture overview
@@ -106,13 +108,13 @@ presentation in it. See [App UI shell](app-ui-shell.md) for the presentation sid
 ## Core, by layer
 
 ```
-Model      LifeOSIssue · IssueDetail · ProjectFields · TaskFilter · LabelRules
+Model      LifeOSIssue · LifeOSIssueDetail · ProjectFields · TaskFilter · LabelRules
            TaskRepository · GitHubCredential
-Clients    GitHubIssueClient · GitHubIssueDetailClient · GitHubIssueMutationClient
-           GitHubProjectFieldClient · GitHubTokenValidator · TaskRepositoryValidator
-           DeviceFlowClient (OAuth device flow + token refresh)
+Clients    GitHubGraphQLIssueClient · GitHubGraphQLIssueDetailClient · GitHubRESTIssueClient
+           GitHubGraphQLProjectFieldClient · GitHubTokenValidator · TaskRepositoryValidator
+           GitHubDeviceFlowClient / GitHubDeviceFlowAuthorizer (OAuth device flow + token refresh)
 Sync       IssueSyncEngine (actor)
-Storage    IssueCacheStore · TaskFilterStore · KeychainTokenStore
+Storage    JSONIssueCacheStore · JSONTaskFilterStore · KeychainTokenStore
            UserDefaultsTaskRepositoryStore · UserDefaultsMenuBarCountPreferenceStore
            LaunchAtLoginController
 ViewModel  TaskListViewModel · TaskDetailViewModel · SettingsViewModel · QuickCaptureViewModel
@@ -121,9 +123,18 @@ ViewModel  TaskListViewModel · TaskDetailViewModel · SettingsViewModel · Quic
 Every client sits behind a protocol (`GitHubIssueFetching`,
 `GitHubProjectFieldFetching`, `IssueCacheStoring`, `TokenStoring`,
 `TaskRepositoryStoring`, …) so tests inject a fake and no test ever touches the
-network. Reads go through GitHub's **GraphQL** API; mutations go through
-**REST**. View models are `@MainActor`; the sync engine is an `actor`. Layer
-details are in [Core layers](core-layers.md).
+network. Reads go through GitHub's **GraphQL** endpoint
+(`https://api.github.com/graphql`); mutations and issue creation go through
+**REST** (`https://api.github.com`, `GitHubRESTIssueClient`). View models are
+`@MainActor`; the sync engine is an `actor`.
+
+`IssueSyncEngine` owns the refresh path for the issue cache. Each refresh
+loads the snapshot, asks for issues updated after the `lastSyncedAt` watermark,
+and merges them into the cached open issues. It performs a full reconcile
+instead when there is no watermark yet or `lastFullSyncedAt` is 24 hours old or
+more; the full reconcile drops closed issues and rebuilds the set. The snapshot
+is saved only after the fetch succeeds, so a failed refresh leaves the cache
+unchanged. Layer details are in [Core layers](core-layers.md).
 
 ## The App target's composition root
 

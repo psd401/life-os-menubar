@@ -2,12 +2,12 @@
 okf_version: "0.1"
 type: "Reference"
 openwiki_generated: true
-title: "Repo plumbing"
+title: "Repo plumbing and quality gates"
 description: "How quality is enforced on life-os-menubar: single-main branching, the macOS CI workflow, org reusable workflows (Claude review, security scan, Dependabot auto-merge, OpenWiki), Dependabot, SHA-pinning policy, CodeQL default setup and the .psd/verify.json gate."
 tags: [ci, github-actions, dependabot, code-review, verify-gate, codeql, branching]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-07T08:07:52.530Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -29,7 +29,11 @@ sources:
     resource: repo://AGENTS.md
   - id: openwiki-source-16a6a536c0a5303df5e05c6c
     resource: repo://Package.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+  - id: openwiki-source-e43d639ec54280e4f2a258d5
+    resource: repo://scripts/bootstrap-task-repo.sh
+  - id: openwiki-source-d1355db876bd43357f0307b6
+    resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
 ---
 
 # Repo plumbing
@@ -38,16 +42,20 @@ What enforces quality on this repo, and where each piece lives. The commands
 below are the same ones listed in [AGENTS.md](../../AGENTS.md), `ci.yml`, and
 `.psd/verify.json`; this page explains how those pieces fit together.
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart LR
-  PR[Pull request to main] --> CI[ci.yml: Swift validation<br/>skipped for Markdown-only]
-  PR --> REV[claude-review.yml<br/>org reusable]
-  PR --> SEC[security-scan.yml<br/>org reusable]
-  PR --> CQL[CodeQL default setup]
-  PR --> AM[dependabot-auto-merge.yml<br/>Dependabot PRs only]
-  LOCAL[Agent session on a Mac] --> VG[.psd/verify.json gate]
+  PR["Pull request to main"] --> CI["ci.yml: Swift validation (skipped for Markdown-only)"]
+  PR --> REV["claude-review.yml (org reusable)"]
+  PR --> SEC["security-scan.yml (org reusable)"]
+  PR --> CQL["CodeQL default setup"]
+  PR --> AM["dependabot-auto-merge.yml (Dependabot PRs only)"]
+  LOCAL["Agent session on a Mac"] --> VG[".psd/verify.json gate"]
 ```
+
+The pull-request checks that gate `main`, and the local verify gate that
+agent sessions run before finishing. Each PR-triggered workflow is
+independent; only the Swift validation job is skipped for Markdown-only
+changes.
 
 ## Branches
 
@@ -55,6 +63,12 @@ flowchart LR
 and was merged into `main` (merge commit, history preserved) and deleted — see
 [decision 0001](../decisions/0001-single-main-branch.md). Work branches are
 `feature/<issue>-<slug>` or `fix/<slug>`, cut from `main`, merged by PR.
+
+[AGENTS.md](../../AGENTS.md) states that CI runs on every PR to `main`. That
+holds for any PR that changes a non-Markdown file: `ci.yml` filters with
+`paths-ignore: "**/*.md"`, so a Markdown-only PR gets no "Swift validation"
+status (see [CI](#ci) below). Other PR-triggered checks, such as CodeQL and
+the security scan, still run.
 
 ## Workflows at a glance
 
@@ -283,6 +297,14 @@ its body pastes lint, `swift test`, `xcodebuild test`, and Release build output,
 a screenshot for UI changes, a regression test for bug fixes, and a disclosure of
 AI assistance. Assertions are not evidence.
 
+`scripts/bootstrap-task-repo.sh` is the one script in the repo's gate
+surface. It is not run by CI. It creates the label set a task repo needs, and
+its label list is checked against `LabelRules.requiredLabelNames` by
+`BootstrapScriptContractTests` in `Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift`.
+That test runs inside the CI `swift test` step, so a label added to one side and
+not the other fails the PR. The script's own behavior is documented in
+[task repo setup](../workflows/task-repo-setup.md).
+
 ## Community health files
 
 This repo carries only `LICENSE` (MIT) locally. `CONTRIBUTING.md`,
@@ -299,3 +321,9 @@ differs from the org default.
 Set at the org level, not in the repo: `tier: c-experiment`,
 `lifecycle: active`, `owner: krishagel`, `iac: none`, plus discovery topics.
 Visibility is public; the license is MIT.
+
+## See also
+
+- [Architecture overview](overview.md) — the targets and layers these gates protect
+- [CI and release](../operations/ci-and-release.md) — operational view of the same gates
+- [Quickstart](../quickstart.md) — exact commands and branching summary

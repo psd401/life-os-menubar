@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2398f172465fd86133a58b263112258e98d322771c82dad216c2ecf14fe77c63",
+  "pageVersion": "sha256:fb4c99ba70e563bb20d744ebbc1ae1ca9b84bc4183264d062d06559a27df0d7e",
   "claims": [
     {
       "id": "claim_eecfef5e11b446d79b935a8f8fc75a54",
@@ -145,10 +145,42 @@
           "version": "repo-lines-v1:sha256:fed7fa2e360acce0b9a6a870a58216300ca300d7455138a43352421106934642:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVkN2ZhMmUzNjBhY2NlMGI5YTZhODcwYTU4MjE2MzAwY2EzMDBkNzQ1NTEzOGE0MzM1MjQyMTEwNjkzNDY0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZjE1ZjBhNDQ2NzA5ZTY0NjFjZmIxMjBmYjJlYjBiYjg3MGNlMThiNDY5MGFkMGQ3NDU0ZWE4ZGVlMjg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_53b0a0d14ff5465daa138d4623e84359",
+      "statement": "The bootstrap script scripts/bootstrap-task-repo.sh is not run by any GitHub workflow; its declared label list is verified against LabelRules.requiredLabelNames by the BootstrapScriptContractTests Swift test, which runs in the CI swift test step, so label drift between the script and the app fails the PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:71e4965e29dea93749653f135aaabde6742cc3f96a0e54d4df68a947e4bdad7d"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L157-L183",
+          "version": "repo-lines-v1:sha256:be1670413226a95b6efdd70882ea3e106b3da930274ed9a8e78bdd9c1297509f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZmY2YWVkNzgzMTY3OGY4OTExMDQwMWIxMzQxOTk5YjQ3NmE1NmFkMjYzZjg4ZjQxZjUyNWJmZDAxNTIwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhY2EyYmQxNTg1MDc1YTBjZDkxZDg3ODY4YjU0NzIzMTdkOGZkNTE3OTE4ODViYTQ0NTJlNmRlNjYxMDAxMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/bootstrap-task-repo.sh",
+          "version": "repo-file-v1:sha256:63409c88aa126e8e6580552b477af7d5fb74afecc1e443266c3633e535189863"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cbc6f22fbf44d4a8f68bc3858d4b07a",
+      "statement": "AGENTS.md says CI runs on every PR to main, but ci.yml's Swift validation job is filtered with paths-ignore for **/*.md, so a PR that changes only Markdown files gets no Swift validation status; the qualifier is needed to read AGENTS.md accurately.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:8ba1336060c2d3b70fc0d5fefca7255e1145a4f2d49a3e526208e94e2d94f8a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMmFiZTBiZjdhNGZkMjhlYzM0MDIzYjA5NWI4YmExMDg5ODIyYjFmMjkxMWM4M2U0YjJlNDJhYTE3OWZjZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L127-L130",
+          "version": "repo-lines-v1:sha256:2b04134f3ba69d84bd364febaf32a2c8ab4658efd3da61b41185c0003dcd68a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZjMWQ4OWJhZjdiNTMwNTdkODlkZmFmNGQ2MGY2OWNmODFmMzkxYzRkMWYzZmUzNzYyODI2MGMwZDVmNTJjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ4MmE0ZDZjNTJmODJlOTc4NTQ3NmQyMDZiNzNiNTgyMWI2NjViNGI4NmQ0Y2MzM2Y2YjFlZWIwYmJlYjEzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQyNDZjMzg5NmVhNGI2NGNkMzY5Y2MyZTU3ZDcwNDlhNjY0NWY1MjExYTExOTA1Njc5ZWU0ZGM3NGMxZjVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDBjODFhMDBlNjA4NTAzZWMzYWVhMGUwNjUwZTQ3ZTQ3MDQ4YmQ5NmEzYzNhNWRmYmJmMjA4ZmFlZjZkOTliZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:37.846Z"
+    "at": "2026-12-07T08:07:52.530Z"
   }
 }

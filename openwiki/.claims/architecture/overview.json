@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7d0575df4b54b0f86a25793707dea01b78ed0853871b26fc79cac62a2dbe454f",
+  "pageVersion": "sha256:038535be01c364c44902e53d34c03751168b13e3695ccedb2d00e2be5f5d5df6",
   "claims": [
     {
       "id": "claim_e83c4a8cb6104e8da7f9cf09fe6e5e8f",
@@ -185,10 +185,46 @@
           "version": "repo-file-v1:sha256:21b048dc0368c5d40222b791e49f4420bf2f5e08aacb9a928c44cdae465fc661"
         }
       ]
+    },
+    {
+      "id": "claim_bd4e67f96af1434e82c0362b89639a3a",
+      "statement": "Core is organized into Model, Clients, Sync, Storage and ViewModel layers. GitHub reads use the GraphQL endpoint (https://api.github.com/graphql), while mutations and issue creation use REST (https://api.github.com via GitHubRESTIssueClient); each client and store is exposed behind a protocol (for example GitHubIssueFetching, IssueCacheStoring, TokenStoring, TaskRepositoryStoring) so tests can inject fakes.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L1-L47",
+          "version": "repo-lines-v1:sha256:ea8c91aed02b87bf86a02ee46e56b37f613a6fe9871eaec0f7b076735769efaf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOGU4MTkxMTM4YzY2ZDNkZDI0NDFjMjZhNTkzZGQ5Y2JkZWMyZWMwMzIzOTk3ZDk3ZmI1NGJkODkwNDE1NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MzJhOGRjMWIzZGNhMDY0OThiMTgxNTI2MDYwYTc3OGNjZjNlODdjMWVmYzA3Zjg4YjZkNjMwOWYzNGRhMTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift#L54-L62",
+          "version": "repo-lines-v1:sha256:54cf4c61fb085995bee8bcd15f028e45ba207b8a7e0e7ca11a48fd60599e86a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ2NzViYjA4ZGQ0ZDYyNGNjYTI0MGU1NDdlOWY0MzUzOGExNTI4ODdmNDJkMmE4MmYyYjFiYzc2Zjg1N2Q0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZTgxOTExMzhjNjZkM2RkMjQ0MWMyNmE1OTNkZDljYmRlYzJlYzAzMjM5OTdkOTdmYjU0YmQ4OTA0MTU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzMmE4ZGMxYjNkY2EwNjQ5OGIxODE1MjYwNjBhNzc4Y2NmM2U4N2MxZWZjMDdmODhiNmQ2MzA5ZjM0ZGExNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueCacheStore.swift#L54-L56",
+          "version": "repo-lines-v1:sha256:37fe9f7a79724394e2e1d18daf3f7d0ced622d3fca0a918fd71febfbe87ad6d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NDc3ZjgzMGI5ODljNjNlNDQ0NTk2M2MwMjFlZmU5OGUxMDBjNGUwOGFjZjJhNTI2NzZhNDQxZDg4M2E2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYzUxZjFhYjg3YjIzNTA1MWJmMDU5OWM2OTRmYTljYjk4NWEyOTY2M2ViNzczOTRhOTc3MmE5ZGE2NWU3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4YmU4MjhlZGMzYTliOTJlYzdlNzIxNGQwZTQ3MGNmYTM5MzVjNzMxMjU1MzBmNWUzYjJjZDk5MTU1MTUxYiJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift#L9-L13",
+          "version": "repo-lines-v1:sha256:083450f27fe5f2f8eb443730aa3382cc119c3174f7ead4163a33b11eab6dec01:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcxMzA3MGRlYTM4OTJjNjU5MTQ3Zjk0NjVmZTkyMzI2NWM1ZGRiZmUzZWM5NmVkM2Y4MjI1ZDYzYWYyOWIxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE5NTZmZDZmM2RjYmJlZDdiYWI3MDk2NTM3MDczNzBmYTFmZDU4ZjBmMDAwZTJkNmJkZDY1NmI4NjVlNWEyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU5ZmY5MTA3NWM0NjY5YzdjN2VhNWU5YjM4MjY1MTllZmMzMGVjMjJiNGUzOWE1ZjU1OTAzMWY2ODVmZmRmNSJ9"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L108-L112",
+          "version": "repo-lines-v1:sha256:a4b1ee6a795542d7a20c6dad611b5f9922da4c6ee981865f4762cb9d76df0c26:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM2Nzc5OTdhZjk2MjRmMjkyZWZhMDQ0ZDI5NGU5MTE3ODE4MDQ5NDEzM2ZjOTczYTQwNzI4MzI0NjNjMWVhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRjNTI0OGU1NGU5Zjg3MGI4YWNmNGZjMDE5YzE5OTk5NjQzYzlmYzI2YmZkM2NkNGI3ZjI2ZjRkZGU3NjM0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd0ce72a88b2446db97a2d4b8be6f7cc",
+      "statement": "IssueSyncEngine (an actor) runs the issue cache refresh: it sends a nil watermark for a first or 24-hour-expired full reconcile, otherwise it requests only issues updated after lastSyncedAt and merges them into cached open issues, dropping closed ones; the snapshot is saved only after the fetch succeeds, so a failed refresh leaves the cache unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift#L1-L59",
+          "version": "repo-lines-v1:sha256:5b606718b1f522a52dc686be207a7d4c0c3321e5f9d594f926d8475a376e6f49:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZGY2MmYzYTkxMGViN2M2MjBlMjUzNDU5OTAzMTBkYzc2NWY1MjY4OThmZjI0YmEyYmZiODcwNjliZDNiMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NzkyYjMzNjc2NGNhZWQ2ZWEwZjFmOGUwMDFhYTEwNTNjNDIxOGRiMzUxN2NkMTk0YTAxYjA5MGRiMTcxYTcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:37.846Z"
+    "at": "2026-12-07T08:07:52.530Z"
   }
 }
