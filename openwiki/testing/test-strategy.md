@@ -5,7 +5,7 @@ description: How the Core-only swift-testing suites are organised, how fakes and
 tags: [testing, swift-testing, fixtures, fakes, ci-gates, label-contract]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-07T08:07:52.530Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml

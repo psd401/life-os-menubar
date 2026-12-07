@@ -5,7 +5,7 @@ description: Operational view of life-os-menubar delivery. It covers the CI gate
 tags: [ci, signing, developer-id, release, github-actions, dependabot, security-scan, openwiki, verify-gate]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-07T08:07:52.530Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -23,7 +23,7 @@ sources:
     resource: repo://LifeOSMenubar.xcodeproj/project.pbxproj
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
 ---
 
 # CI, signing, and release operations
@@ -34,17 +34,19 @@ quality pieces fit together (branching, AI review, CodeQL, Dependabot config) se
 way it is, see [decision 0006](../decisions/0006-psd-developer-id-signing.md). For
 why the runner is `xcode-27`, see [decision 0004](../decisions/0004-macos-26-floor.md).
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart LR
-  PR[PR to main] --> CI["ci.yml: Swift validation<br/>(skipped if only *.md changed)"]
-  PR --> SS[security-scan.yml]
-  PR --> DAM[dependabot-auto-merge.yml<br/>Dependabot PRs only]
-  PUSH[push to main] --> SS
-  CRON[Monday cron] --> SS
-  CRON8[Monday 08:00 cron] --> OW[openwiki.yml]
-  MAC[Agent session on a Mac] --> VG[".psd/verify.json gate"]
+  PR["PR to main"] --> CI["ci.yml: Swift validation, skipped if only Markdown changed"]
+  PR --> SS["security-scan.yml"]
+  PR --> DAM["dependabot-auto-merge.yml, Dependabot PRs only"]
+  PUSH["push to main"] --> SS
+  CRON["Monday 09:00 UTC cron"] --> SS
+  CRON8["Monday 08:00 UTC cron"] --> OW["openwiki.yml"]
+  MAC["Agent session on a Mac"] --> VG[".psd/verify.json gate"]
 ```
+
+The diagram shows which workflow each trigger starts. The local verify gate is
+not a workflow; it runs in an agent session on a Mac.
 
 ## The gate commands
 
@@ -103,10 +105,11 @@ That leaves two build modes:
 | `CODE_SIGNING_ALLOWED=NO` | CI, CodeQL autobuild, the verify gate, any Mac or runner without the certificate | Builds and tests, but the output is ad hoc signed. Use it to test, not to install, because the Keychain prompts after every install. |
 
 Failure signature: without the certificate and without the flag, the build stops
-with `No signing certificate "Developer ID Application" found`. No runner holds
-the PSD certificate, which is why every `xcodebuild` in `ci.yml` carries the flag.
-Keep the flag on every gate command. Dropping it from CI would fail the build,
-and removing it from the gate commands is not an option.
+with `No signing certificate "Developer ID Application" found`. CI runners are not
+expected to hold the PSD certificate, which is why every `xcodebuild` in `ci.yml`
+carries the flag. [AGENTS.md](../../AGENTS.md) makes the same rule: keep
+`CODE_SIGNING_ALLOWED=NO` on the gate commands. Dropping it from CI would fail the
+build on a runner without the certificate.
 
 ### Local build options
 
@@ -186,8 +189,9 @@ on manual dispatch, and has no push trigger. It calls the org reusable
 `reusable-openwiki.yml` with `base_branch: main`. `GITHUB_TOKEN` is read-only
 (`contents: read`, `pull-requests: read`); writes go through the `psd-automation`
 GitHub App using `PSD_AUTOMATION_APP_PRIVATE_KEY`, and `BEDROCK_API_KEY` supplies
-the model. Do not hand-edit generated wiki pages. Change the source and let the
-next run regenerate them.
+the model. Generated OpenWiki pages are regenerated, not hand-edited. Change the source
+or docs and let the next run regenerate them; AGENTS.md says the same. Check the
+workflow's completed runs before relying on automatic updates.
 
 ## The verify gate
 
@@ -210,7 +214,7 @@ macOS with Xcode. An agent in a Linux container cannot reach green.
 From [AGENTS.md](../../AGENTS.md#pr-evidence-bar), a PR is reviewable only when its
 body shows:
 
-1. The issue it closes and a one-sentence purpose, one concern per PR.
+1. The tracked issue it closes, and a one-sentence purpose. One concern per PR.
 2. Lint output: `swift format lint --strict …` exited 0 with zero warnings.
 3. `swift test` and `xcodebuild test` output with pass counts, for the full suite.
 4. The Release `xcodebuild build` exiting 0.
@@ -218,9 +222,10 @@ body shows:
 6. For a bug fix, the regression test and why it failed before.
 7. Disclosure of AI assistance and its extent.
 
-Assertions are not evidence, so paste the command and its result. The same rules
-make suppressions (`// swift-format-ignore`), disabled or deleted tests, and any
-weakening of CI automatic blockers.
+Assertions are not evidence, so paste the command and its result. AGENTS.md also
+forbids suppressions (`// swift-format-ignore`) and disabled or deleted tests
+used to get green; weakening CI is an automatic blocker, so a PR that does any of
+these is not reviewable regardless of its evidence.
 
 ## Change checklist
 

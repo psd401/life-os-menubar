@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:89aed97bfb955f04e166099bcc13f2bb45c6889511b3e7f817b275c368caa40e",
+  "pageVersion": "sha256:028344939bce2d8f8b495b8cc89c0b217303ab61e523f3abc0b362306ae113d8",
   "claims": [
     {
       "id": "claim_e2e98a2f2d4545b5a555f293035194b0",
@@ -77,10 +77,20 @@
           "version": "repo-lines-v1:sha256:2542fd3737dd3d230727023d9e66d5cf5073ec5d9817fe2635038db7f5661e31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YzAwODc3MmEyN2ViMzRhYThmYmQ2MGQ2YzU4MDgxZTdhZmEzN2Q3YjgyMTZjMWNkMjYwNGNjMDRkNmFhYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NDE2ZjE4NjNjZTUyOTBmMGY0MWZhNTMzZmI5ZTEwZmVmNWQ0MDVjMTMwMGMwM2UyNzZhMGE4OTQzODJiNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMzQwNjFmZDRjNDUyZjY2NzMxNGZlZWQ0MWViNDQ0ZDU5YmQ1MDhmYjY1ZTIzOWFmOGFiYjBmNzI0NGQ2YTIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b8d0598bae494cae97fddd2a8fdbd72e",
+      "statement": "Every color, font, spacing, radius, and motion value in the App target must come from NexusKit tokens (NexusFont, NexusSpace, NexusRadius, NexusSize, NexusMotion, and the palette on the Nexus environment), with only the 1pt line hairline and the menu bar template image as documented exceptions; the theme modifier is applied once per hosted tree in the window or popover controller.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L97-L130",
+          "version": "repo-lines-v1:sha256:b2bbd5fc9780d08a779a944972c34e464f998bf0cc4fc70bfa03579941144929:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDI3NDYyZDVhN2MyMWYxMzdhOTlmMWRjODc4MTZlMDk2YzlkNmIyODRiZTAzZmM4NGY2MjA2ZjNjZDI3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODJhNGQ2YzUyZjgyZTk3ODU0NzZkMjA2YjczYjU4MjFiNjY1YjRiODZkNGNjMzNmNmIxZWViMGJiZWIxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDVjMTliNWJmMDllMTY2ZmZjMjlmZGY0OGJhODE3ODBiZjFkOWUxOTNlYjI2M2U4ZmRhMjM5NzVmMjM4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYzgxYTAwZTYwODUwM2VjM2FlYTBlMDY1MGU0N2U0NzA0OGJkOTZhM2MzYTVkZmJiZjIwOGZhZWY2ZDk5YmUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:37.846Z"
+    "at": "2026-12-07T08:07:52.530Z"
   }
 }

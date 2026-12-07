@@ -5,7 +5,7 @@ description: Task-routing entry point for life-os-menubar. It says what the app 
 tags: [quickstart, routing, build, test, lint, onboarding]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-07T08:07:52.530Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -17,7 +17,7 @@ sources:
     resource: repo://Package.swift
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
 ---
 
 # Quickstart
@@ -28,7 +28,7 @@ generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
 
 The app is an accessory app (`LSUIElement`): it has no Dock icon and opens no window on launch.
 
-The platform floor is **macOS 26 or later** and Xcode 26 with Swift 6.2. The requirements live in the [README](../README.md#requirements), and [decision 0004](decisions/0004-macos-26-floor.md) explains why. `Package.swift` declares `.macOS(.v26)`.
+The platform floor is **macOS 26 or later**, and the toolchain is Xcode 26 or later with Swift 6.2. The requirements live in the [README](../README.md#requirements), and [decision 0004](decisions/0004-macos-26-floor.md) explains why. `Package.swift` declares `.macOS(.v26)`.
 
 ## Layout in one screen
 
@@ -39,13 +39,14 @@ The platform floor is **macOS 26 or later** and Xcode 26 with Swift 6.2. The req
 | `Tests/LifeOSMenubarCoreTests/` | swift-testing suites. They cover Core only. |
 | `Vendor/NexusKit/` | Vendored design system. It is read-only and refreshed by the recipe in `Vendor/NexusKit/VENDORED.md`. |
 | `scripts/bootstrap-task-repo.sh` | Creates the required labels in a task repo. `--dry-run` only prints. |
+| `Resources/Info.plist` | Sets `LSUIElement` to true, so the app is an accessory app with no Dock icon. |
 | `LifeOSMenubar.xcodeproj` | Produces the shippable `.app`. `Package.swift` builds the same sources for fast `swift test`. |
 
 For the full picture, read [Architecture overview](architecture/overview.md).
 
 ## Exact commands
 
-Run these from the repo root. They are the same four commands that `.github/workflows/ci.yml` and `.psd/verify.json` run.
+Run these from the repo root. `.github/workflows/ci.yml` runs them in this order, and `.psd/verify.json` runs the same lint, build, and test commands (its `test` entry chains `swift test` and the Xcode `xcodebuild test` command).
 
 ```sh
 # Lint: zero warnings, no suppressions
@@ -73,7 +74,7 @@ xcodebuild build \
 Auto-format with `swift format --in-place --recursive Sources Tests Package.swift`.
 
 - **There is no separate typecheck.** In Swift the build is the typecheck, so `.psd/verify.json` has no `typecheck` command. It sets `strictness: block` and does not allow pre-existing failures.
-- **Keep `CODE_SIGNING_ALLOWED=NO` on the gate commands.** The app target signs with the PSD Developer ID (team `87DL7L9GU6`, [decision 0006](decisions/0006-psd-developer-id-signing.md)). A runner or Mac without that certificate fails the build unless the flag is present. Debug builds are signed too, so Xcode's Run button needs the certificate as well. For local work without it, build from the command line with the flag.
+- **Keep `CODE_SIGNING_ALLOWED=NO` on the gate commands.** The app target signs with the PSD Developer ID (team `87DL7L9GU6`, [decision 0006](decisions/0006-psd-developer-id-signing.md)). A runner or Mac without that certificate fails the build unless the flag is present. Debug builds are signed too, so Xcode's Run button needs the certificate as well. For local work without it, build from the command line with the flag, or switch the target to **Sign to Run Locally** in your checkout without committing that change.
 - **Do not install an unsigned build.** An unsigned build is signed ad hoc, so the Keychain prompts again after every rebuild. Install steps and the signed build are in the [README](../README.md#install).
 - There is no package-manager step. `KeyboardShortcuts` resolves through SwiftPM, and `NexusKit` is a local package under `Vendor/`.
 
@@ -124,9 +125,10 @@ By hierarchy folder:
 - **No hardcoded owner or repo** anywhere in `Sources/`. A missing repo surfaces as `TaskRepositoryConfigurationError.notConfigured`.
 - **Project v2 fields are read-only.** A token without `read:project` must degrade, not fail.
 - **Secrets live only in the Keychain** (`KeychainTokenStore`). They never appear in a file, a default, or a log.
+- **Design system tokens only.** Every color, font, spacing, radius, and motion value in the App target comes from NexusKit. Two exceptions are documented: the 1pt `line` hairline and the menu bar's template image. See [Nexus design system rules](concepts/nexus-design-system.md).
 - **Vendored code is read-only.** Never hand-edit `Vendor/`.
 - **Workflow actions must be SHA-pinned.** A tag-pinned `uses:` fails at startup under org policy.
 
 ## Branching and PRs
 
-`main` is the only long-lived branch. Branch as `feature/<issue>-<slug>` or `fix/<slug>`. A PR body must show the lint, `swift test`, `xcodebuild test`, and Release build results, a screenshot for UI changes, and a regression test for bug fixes. See [AGENTS.md](../AGENTS.md) for the full evidence bar, and the user-facing task-repo contract in [the Life OS task-repo standard](../docs/life-os-repo-standard.md).
+`main` is the only long-lived branch and the default. Branch as `feature/<issue>-<slug>` or `fix/<slug>`. CI runs on every PR to `main`. A PR body must show the lint, `swift test`, `xcodebuild test`, and Release build results, a screenshot for UI changes, and a regression test for bug fixes. See [AGENTS.md](../AGENTS.md) for the full evidence bar, and the user-facing task-repo contract in [the Life OS task-repo standard](../docs/life-os-repo-standard.md).
