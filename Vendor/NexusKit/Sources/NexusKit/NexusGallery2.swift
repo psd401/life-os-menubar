@@ -168,7 +168,7 @@ enum NexusSamples {
             NexusAgentErrorRecovery(title: "I couldn't reach Skyward", detail: "The request timed out twice.", options: [
                 NexusRecoveryOption("Try again in 5 minutes", detail: "I'll keep the rest of the plan", recommended: true),
                 NexusRecoveryOption("Use Friday's export", detail: "3 days old"),
-            ], technical: "HTTP 504 · skyward.psd401.net")
+            ], technical: "HTTP 504 · skyward.example.net")
             NexusStandingTask(title: "Monday attendance check", next: "Mon 6:30 AM", day: "MON", date: "12",
                               understood: [(icon: "calendar", text: "Every Monday before school"), (icon: "bell", text: "Tell me only if a school drops under 90%")],
                               runs: [.ok(0.3), .ok(0.4), .found(0.8), .ok(0.2), .failed, .next], lastRun: "Last run Mon 6:31 AM · nothing to report",
