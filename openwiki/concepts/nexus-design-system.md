@@ -5,7 +5,7 @@ description: How the App target consumes NexusKit tokens, where the theme is app
 tags: [nexus, nexuskit, design-system, swiftui, vendoring, accessibility, theming]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -17,6 +17,8 @@ sources:
     resource: repo://Sources/LifeOSMenubarApp/NexusChrome.swift
   - id: openwiki-source-3a0ac59be334d578b573803d
     resource: repo://Sources/LifeOSMenubarApp/PanelController.swift
+  - id: openwiki-source-a87b8213e4147b779bca70c1
+    resource: repo://Sources/LifeOSMenubarApp/PanelView.swift
   - id: openwiki-source-2ea413cdd2988dc04ff355e9
     resource: repo://Sources/LifeOSMenubarApp/QuickCaptureView.swift
   - id: openwiki-source-8d0cccb82ec9f8fc73d8165a
@@ -27,6 +29,8 @@ sources:
     resource: repo://Sources/LifeOSMenubarApp/SettingsWindowController.swift
   - id: openwiki-source-33a7895eb1e0aa5a3ceeea4f
     resource: repo://Sources/LifeOSMenubarApp/StatusItemController.swift
+  - id: openwiki-source-1eab9f3fe11c962a7c7cacbe
+    resource: repo://Sources/LifeOSMenubarApp/TaskDetailView.swift
   - id: openwiki-source-8576a762a2d28ad855870278
     resource: repo://Vendor/NexusKit/Package.swift
   - id: openwiki-source-0ad04b3370f88a2ed7db0bc7
@@ -35,7 +39,7 @@ sources:
     resource: repo://Vendor/NexusKit/Sources/NexusKit/NexusFonts.swift
   - id: openwiki-source-4dddd0db076a14b4e76a695e
     resource: repo://Vendor/NexusKit/VENDORED.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # Nexus design system rules
@@ -177,8 +181,12 @@ UI copy follows the Nexus writing rules (restated in `AGENTS.md`):
 - **A status color is always paired with a word or an icon.** The tone color only
   reinforces the meaning. This is why status verdicts are `NexusBadge` labels such as
   `Signed in · @login`, `Not valid`, and the section count badges, never a bare colored
-  dot. Tones follow Nexus semantics (`attention` for work that needs a decision,
-  `success`/`danger` for verdicts, `warning` for degraded notices).
+  dot. `NexusBadge` tones follow Nexus semantics: the task sections map inbox to
+  `attention` (work that needs a decision), active to `flow`, next and scheduled to
+  `info`, and waiting and someday to neutral; settings verdicts use `success`/`danger`.
+  Degraded notices are not badges: `PanelNotice` and the task-detail warning draw the
+  `warningInk` text on `warningSoft` with a warning-triangle icon, so the icon and the
+  sentence carry the meaning and the color only reinforces it.
 - Controls whose visible content is only an icon or number need an accessibility label.
 
 ## Documented deviations from Nexus macOS patterns

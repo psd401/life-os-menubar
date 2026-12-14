@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:038535be01c364c44902e53d34c03751168b13e3695ccedb2d00e2be5f5d5df6",
+  "pageVersion": "sha256:2f593e31f26f1da7ddeb811cff9147bb90ee058bb96046cac6716d2a810be388",
   "claims": [
     {
       "id": "claim_e83c4a8cb6104e8da7f9cf09fe6e5e8f",
@@ -221,10 +221,38 @@
           "version": "repo-lines-v1:sha256:5b606718b1f522a52dc686be207a7d4c0c3321e5f9d594f926d8475a376e6f49:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZGY2MmYzYTkxMGViN2M2MjBlMjUzNDU5OTAzMTBkYzc2NWY1MjY4OThmZjI0YmEyYmZiODcwNjliZDNiMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NzkyYjMzNjc2NGNhZWQ2ZWEwZjFmOGUwMDFhYTEwNTNjNDIxOGRiMzUxN2NkMTk0YTAxYjA5MGRiMTcxYTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5a78a2b9724b449a85f8d9a8ddbfe7ec",
+      "statement": "The repository's scripts/ directory holds a gh-driven bootstrap, scripts/bootstrap-task-repo.sh, that creates the label definitions a task repo needs; the app itself only validates those labels and never creates them, and the script's --dry-run mode prints without writing.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift#L61-L70",
+          "version": "repo-lines-v1:sha256:4e9a763b80afdf60151f84b5ee5a9748eec11885de0d1d5f445b67c428e5f43a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZDM0YzQyZTMwYTBmZGY2ZWVmNzlhZGQ5M2RmY2UxM2RjNDljNTQ0MGU1NWQ4YmQyOGVkNjYxZDQ4ZGFiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDcyYWY3Y2FmZDYyYzA3NmZkMzJkODYxMzVlODQ0OGU2ZTQ0M2QzZDYyMzNiZWJlNDg1YTg1MThmNjA5MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZDRmYWE2NjEyYjY2MzE3ZjE4NTAzNWVhNWI1NTc1Yzg1MDE5MDJlMWEzYmZlNDBjOGM0OTkxYWNmOGRlNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkZTA1ZmIzYjliN2Q2OTY3ZjRmNDhhMmNmMTE0NjBhZGYxNzYxMTdjN2NhMDZiYTJkOWJkNzcyMGJiZTllYTYifQ"
+        },
+        {
+          "resource": "repo://scripts/bootstrap-task-repo.sh#L1-L16",
+          "version": "repo-lines-v1:sha256:11cf1df8169a974a3aa30e9b6aec771d75e4a6e4a943610fb7d09780075b5cad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NWIwNTExZDkxNDkzMGE0YTg3MGY1M2M4N2I4NjE0YmE1MTQ2YzQ2NjIwNTM1MzA0ODBhMzZlZmE5ODE5MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExOTg0ZjI4NTg4NzhjMzQwMjJjYzU0NDQ0NjVjNGY1NjczYTE0ZGVhNGE1N2E1NmRiZTdmOTA2M2E2ODQwYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4a1aa75d344439ab2b6c789b2c32640",
+      "statement": "The bootstrap script's label list is held to LabelRules.requiredLabelNames by a Swift test (BootstrapScriptContractTests), so the script and the app's required-label contract cannot drift apart.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/LabelRules.swift#L44-L54",
+          "version": "repo-lines-v1:sha256:6982da6a2c6abdde084eb058a362967e2d693822906c257e65dfe12bfc3bc6d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNDRkOTM4OTZlNmY1Y2YyMWM0YTViMjZiY2QyMGFmNzUzNDE0MTA0ZDIwNTk0MjUyNDdmNDBkZjY1Y2YwZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MmE0NDNhYTEwZGZjNDE2M2I5MTJkNDMxNWJmZWU0ZjE5NTAzYzQ4ZDJkMDk0ZGIyNDZkNTA1NDZiOGYyNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MWRiZWIxNGM0MWMwODg3MThiZDk0MDQ2NDkyMWU5NGI4NjU5OTYyNTRiNDVmNTg2ZDU5MmMwYmJjOTc3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzODViYTdiYWM4ZjExNDhkYmUwYmIzNTAzZjIxMWI2MDg5NzJiZTM1N2YyNWY2MDViN2ZjOTVkMTk3ZTFkZGQifQ"
+        },
+        {
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L159-L159",
+          "version": "repo-lines-v1:sha256:0aec1e01233994ac39b467eb2dd7c8d7a89b8be7d5877a696ed9d6221338bcba:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlYzFlMDEyMzM5OTRhYzM5YjQ2N2ViMmRkN2M4ZDdhODliOGJlN2Q1ODc3YTY5NmVkOWQ2MjIxMzM4YmNiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlYzFlMDEyMzM5OTRhYzM5YjQ2N2ViMmRkN2M4ZDdhODliOGJlN2Q1ODc3YTY5NmVkOWQ2MjIxMzM4YmNiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzYxOTM1ZWE5MmJlN2FjZWY1ZTI0YTBlZTgyNDM3NzQ4MTlmY2U2NTA3NDNiYzhkZDIzOGRkYmQwNDc1YTUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ4MzQwMGM5YmI3MjViYjQ5NjQ1MDAyNDFjZTMxOWM4ZjdmYzU0YzFlZTMzNGVhOWU2Y2RhMTUyNWUxNTNkNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:52.530Z"
+    "at": "2026-12-14T08:08:51.687Z"
   }
 }

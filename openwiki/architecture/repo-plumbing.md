@@ -2,12 +2,12 @@
 okf_version: "0.1"
 type: "Reference"
 openwiki_generated: true
-title: "Repo plumbing and quality gates"
+title: "Repo plumbing"
 description: "How quality is enforced on life-os-menubar: single-main branching, the macOS CI workflow, org reusable workflows (Claude review, security scan, Dependabot auto-merge, OpenWiki), Dependabot, SHA-pinning policy, CodeQL default setup and the .psd/verify.json gate."
 tags: [ci, github-actions, dependabot, code-review, verify-gate, codeql, branching]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:52.530Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://scripts/bootstrap-task-repo.sh
   - id: openwiki-source-d1355db876bd43357f0307b6
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # Repo plumbing
@@ -292,10 +292,17 @@ anyone without the plugin the file is inert: nothing in CI reads
 From [AGENTS.md](../../AGENTS.md): lint must produce zero warnings with no
 suppressions (`// swift-format-ignore` is banned); no tests may be disabled or
 deleted to get green, and weakening CI is an automatic blocker; new Core logic
-lands with a swift-testing test that failed first. A PR is reviewable only when
-its body pastes lint, `swift test`, `xcodebuild test`, and Release build output,
-a screenshot for UI changes, a regression test for bug fixes, and a disclosure of
-AI assistance. Assertions are not evidence.
+lands with a swift-testing test that failed first.
+
+The PR evidence bar in AGENTS.md has seven items. A PR is reviewable only when
+its body names the tracked issue it closes with a one-sentence purpose (one
+concern per PR), and shows: the `swift format lint --strict …` result (exit 0,
+zero warnings); the `swift test` and `xcodebuild test` output with the pass
+count, for the full suite rather than a subset; the Release `xcodebuild build`
+exit status; a screenshot of the running panel or window for UI changes; the
+regression test and why it failed before, for bug fixes; and a disclosure of AI
+assistance and its extent. The gate commands are the evidence: paste the command
+and its result. Assertions are not evidence.
 
 `scripts/bootstrap-task-repo.sh` is the one script in the repo's gate
 surface. It is not run by CI. It creates the label set a task repo needs, and

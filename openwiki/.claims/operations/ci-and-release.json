@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cab5f121959a637caa63c0acd960fc00b462594b4c91882d6d5ec3b4ad80e9dc",
+  "pageVersion": "sha256:565416f096efca882dbe13c8d1de5f7cd9cc3ad7fb5b1ad5157ff44a9e56ff7a",
   "claims": [
     {
       "id": "claim_08222bf10c9b469cb8385172560b7772",
@@ -137,10 +137,44 @@
           "version": "repo-lines-v1:sha256:dc30f016b99f944d33a41aadef09cc57c550c10f8f9c70ae35d01a15a8db3f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNTkzZjgyOGQyNDgwMzgyNTQ0MDllNTVkODI0OGQzZDcyYzk0NzJlYjNmOWVhZmRhZDYxNDNjZDJlMmUwYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDI3MWI1MTIxMjhlYWIzMGIxMTllNDUzZTkzYjZiMGFmMWVlNDg5Nzk2MmFiMTk5MzRiMWJlOGNkYmI3OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ODg3YjNhMDRmYjhlYWE2NzBmOTllM2NjYmM5M2U5ODBkYzA5MGZhMTI4OTMyYjBkMDJkZThhNmUzNDZhZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYzZhZTAyMDgyZDgzYTlhYjhkZjMxZTMzYjA4MDAxM2RhNGEyZmU1YTczZTljNmU4ODhjZDg2ZTQyM2M1ZjIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b2aa42b8c05545789112f89a313ec8e6",
+      "statement": "claude.yml (Claude Code) runs on issue_comment created, pull_request_review_comment created, issues opened or assigned, and pull_request_review submitted; its single job runs only when the triggering comment body, review body, or issue body/title contains '@claude', on ubuntu-latest with read-only contents, pull-requests, issues and actions permissions plus id-token: write, invoking anthropics/claude-code-action with the CLAUDE_CODE_OAUTH_TOKEN secret.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude.yml#L1-L51",
+          "version": "repo-lines-v1:sha256:aefaa3351773680e6531169b2c3e24e5bf92c02e50569dea0282d200862c1ab4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb83f8e146af470dae30680e48778964",
+      "statement": "claude-review.yml runs on pull_request opened, synchronize, ready_for_review and reopened; its claude-review job calls the org reusable claude-review workflow with the BEDROCK_API_KEY secret and is skipped for dependabot[bot], while a same-named claude-review-dependabot job calls a no-op reusable so the required 'claude-review / claude-review' check still reports for Dependabot PRs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:9954da57ff350939ac68657ed82cba9eaa43b7b6b91c7c8de0ddaa125251b4cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTA5OTQ5MTdmMDEyMzc5ODExOGExYWU5MzMwYWIwMGFkZmVjNTdiOTFlN2Q0YjkyZGI4MmE0MzUyYmMwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_305b258122be492ba15ec22ef4b526b0",
+      "statement": "Branch rules: main is the only long-lived and default branch; work branches are feature/<issue>-<slug> or fix/<slug> cut from main and merged by PR to main, and ci.yml runs on every PR to main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:df3eeb6ed3c229cace45212bbdb68e6bd703a73bd2addd64fea3b531e4e78c09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZWNlZGMxOGVjYWYxZGFmOWU3YmVmYjlmZDc5ZTJjM2NmMTU1OTllNTNlNzljZGJkOTAxZWU2ZTJjOTc5ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmY2EzNzZmNGFkNzg0ZDgxMWE0NGZjMmNmMzUyNjg2MDM2MGUwYTM2NThjYzhmMmY3NmU5NWVmYTUzYTYzMzQifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L1-L170",
+          "version": "repo-lines-v1:sha256:669e0724c6f30d2a05d14e944dcbc38f16c62d835d48586aa557ed385d9156b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMzdkM2EwNWJhZjc4ODNhNDQ5ZWE3MjIwNDdkMTdkYjZjZTMzMThhYzE0NDBlNmYyMWU4ZWNlNjdmMjRjZDNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwOWY3ODcxNDg5M2FhNzc5NDJjZWExYzRhMmUwMjMxZGJiN2ZhMmE0MWE3MGM4MTQ2MGEzYzY3NTYyZGEzYWFhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:52.530Z"
+    "at": "2026-12-14T08:08:51.687Z"
   }
 }

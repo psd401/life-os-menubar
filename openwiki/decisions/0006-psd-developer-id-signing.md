@@ -7,7 +7,7 @@ description: "Why the app target signs with the PSD Developer ID (team 87DL7L9GU
 tags: [decision, code-signing, keychain, developer-id, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml

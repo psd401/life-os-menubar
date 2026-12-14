@@ -7,7 +7,7 @@ description: "Why the app takes all colors, fonts, spacing, radii, and motion fr
 tags: [decision, design-system, nexus, nexuskit, vendoring, swiftui]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md

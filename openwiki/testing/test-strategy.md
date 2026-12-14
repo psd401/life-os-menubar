@@ -5,7 +5,7 @@ description: How the Core-only swift-testing suites are organised, how fakes and
 tags: [testing, swift-testing, fixtures, fakes, ci-gates, label-contract]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:52.530Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryFixtures.swift
   - id: openwiki-source-d1355db876bd43357f0307b6
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # Test strategy and suites
@@ -63,7 +63,7 @@ The Xcode project defines a matching `LifeOSMenubarCoreTests.xctest` target that
 
 ## Fake injection patterns
 
-Every collaborator in Core sits behind a protocol, so tests build real objects from fakes. Nothing mocks the type under test.
+The collaborators that the sync engine, the GitHub clients and the view models depend on sit behind protocols, so tests build real objects from fakes. Nothing mocks the type under test.
 
 | Pattern | Used for | Example |
 |---------|----------|---------|
@@ -93,7 +93,7 @@ The reasons behind these patterns:
 |-----------|----------------|--------------|
 | One `status:*` and one `priority:*` after any mutation; missing values repaired to `status:inbox` and `priority:p2`; no-op swap leaves labels unchanged | `LabelRulesTests` | `changingStatus`, `changingPriority` and `editingNonContractLabel` drop every earlier family label, keep other labels in place, add the missing family's default, and reject contract labels sent through the non-contract editor with `contractLabelRequiresDedicatedControl`. |
 | The required-label list is complete | `TaskRepositoryTests.requiredLabelsCoverEveryStatusSectionPlusDoneAndTheContractExtras` | `LabelRules.requiredLabelNames` covers every `TaskStatusSection`, `status:done`, `priority:p0…p3`, `type:task` and `source:manual`. |
-| **The bootstrap script and `LabelRules` cannot drift** | `BootstrapScriptContractTests.bootstrapScriptCreatesExactlyTheRequiredLabels` | Reads `scripts/bootstrap-task-repo.sh` relative to `#filePath`, extracts every quoted `name\|color\|description` line, and requires `Set(declared) == Set(LabelRules.requiredLabelNames)` with equal counts. A label the script forgets would be rejected by the app forever, and an extra one is noise in the user's repo. |
+| **The bootstrap script and `LabelRules` cannot drift** | `BootstrapScriptContractTests.bootstrapScriptCreatesExactlyTheRequiredLabels` (declared in `TaskRepositoryTests.swift`) | Reads `scripts/bootstrap-task-repo.sh` relative to `#filePath`, extracts every quoted `name\|color\|description` line, and requires `Set(declared) == Set(LabelRules.requiredLabelNames)` with equal counts. A label the script forgets would be rejected by the app forever, and an extra one is noise in the user's repo. |
 | The validator accepts exactly the required labels (case-insensitive, paginated) | `TaskRepositoryValidatorTests` | Builds its fake label pages from `LabelRules.requiredLabelNames` rather than a copy of the list, so changing the list changes the test inputs. |
 | Delta sync, watermarks and full reconcile | `IssueSyncEngineTests` | First refresh sends a `nil` watermark. Later refreshes send `lastSyncedAt`, merge updates and drop closed issues. A refresh more than 24 hours after `lastFullSyncedAt` performs a full reconcile. A failed refresh leaves the cache untouched (`saveCallCount == 0`). |
 | Project v2 fields are read-only enrichment that degrades | `IssueSyncEngineTests`, `GitHubProjectFieldClientTests` | Dates merge onto every open cached issue even when the issue delta is empty. A `.missingScope` result clears stale dates but the normal issue refresh still succeeds. |
@@ -112,7 +112,7 @@ The script is shell and cannot import Swift, and `LabelRules.requiredLabelNames`
 ## Rules for writing tests
 
 - **Test-first for Core logic.** New Core behaviour lands with a swift-testing test that failed before the change. A bug fix carries a regression test and the PR explains why it failed before.
-- **No suppressions.** No `// swift-format-ignore`, no disabled or deleted tests to get green, and no weakened CI. A search of `Tests/` finds no `.disabled`, `.enabled` or `withKnownIssue` traits. Lint is `--strict`, so any warning fails.
+- **No suppressions.** No `// swift-format-ignore`, no disabled or deleted tests to get green, and no weakened CI. Weakening CI is an automatic blocker. A search of `Tests/` finds no `.disabled`, `.enabled` or `withKnownIssue` traits. Lint is `--strict`, so any warning fails.
 - **No hardcoded owner or repo** in tests. Use `TaskRepositoryFixture`.
 - **Add Core tests, not App tests.** If a change needs logic in a view, move the logic into a Core view model and test it there.
 - **No real network, Keychain or developer `UserDefaults`.** Use `URLProtocol` stubs, in-memory stores and unique `UserDefaults` suites.
@@ -132,8 +132,22 @@ Notes:
 
 - There is no separate typecheck step. In Swift the build is the typecheck, so `.psd/verify.json` configures none.
 - Keep `CODE_SIGNING_ALLOWED=NO` on the Xcode gate commands. The app target signs with the PSD Developer ID, and a runner or Mac without that certificate fails otherwise.
-- A new test file under `Tests/LifeOSMenubarCoreTests` is picked up automatically by SwiftPM (the path is a directory). It must also be a member of the Xcode project's test target, or `xcodebuild test` will skip it while `swift test` still passes. Confirm that both gates report the same pass count. The PR evidence bar asks for the full-suite counts from both.
+- A new test file under `Tests/LifeOSMenubarCoreTests` is picked up automatically by SwiftPM (the path is a directory). It must also be a member of the Xcode project's test target, or `xcodebuild test` will skip it while `swift test` still passes. Confirm that both gates report the same pass count. The PR evidence bar below asks for the full-suite counts from both.
 - CI (`.github/workflows/ci.yml`, job `Swift validation`) runs lint, `swift test`, `xcodebuild test` and the Release build in that order. It is skipped for Markdown-only changes. See [CI and release](../operations/ci-and-release.md) for runner and signing details.
+
+## PR evidence bar
+
+`AGENTS.md` sets the evidence a pull request must show before it is reviewable:
+
+1. The tracked issue it closes and a one-sentence purpose. One concern per PR.
+2. Lint: `swift format lint --strict …` exited 0, with zero warnings.
+3. Tests: `swift test` and `xcodebuild test` output with the pass count for the full suite, not a subset.
+4. Build: the Release `xcodebuild build` exited 0.
+5. For any UI change, a screenshot of the panel or window actually running.
+6. For a bug fix, the regression test and why it failed before the fix.
+7. Disclosure of AI assistance and its extent.
+
+"Assertions are not evidence": paste the command and its result. The gate commands above are the ones this bar refers to.
 
 ## Extending the suite
 

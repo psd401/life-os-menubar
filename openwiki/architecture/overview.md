@@ -7,7 +7,7 @@ description: "How Life OS Menubar is split into a testable Core library and an u
 tags: [architecture, swiftpm, xcode, composition-root, core-library, nexuskit, persistence]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:52.530Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -17,6 +17,8 @@ sources:
     resource: repo://Package.swift
   - id: openwiki-source-50842deb412639561f11a334
     resource: repo://Resources/Info.plist
+  - id: openwiki-source-e43d639ec54280e4f2a258d5
+    resource: repo://scripts/bootstrap-task-repo.sh
   - id: openwiki-source-e82673c4c1ee2f8e344e94e2
     resource: repo://Sources/LifeOSMenubarApp/AppDelegate.swift
   - id: openwiki-source-33ee8fe081f15f72b0b9aec1
@@ -35,6 +37,8 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/IssueSyncEngine.swift
   - id: openwiki-source-966685e3d4397228b7412ff3
     resource: repo://Sources/LifeOSMenubarCore/KeychainTokenStore.swift
+  - id: openwiki-source-8d7f0ad591ec0421d4f944af
+    resource: repo://Sources/LifeOSMenubarCore/LabelRules.swift
   - id: openwiki-source-57278201813469d6058aa133
     resource: repo://Sources/LifeOSMenubarCore/MenuBarCountPreferenceStore.swift
   - id: openwiki-source-f2941cda923bbf5e92919d9f
@@ -45,7 +49,11 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift
   - id: openwiki-source-85398d5cdd35de9f7b3bcf8c
     resource: repo://Sources/LifeOSMenubarCore/TaskRepository.swift
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
+  - id: openwiki-source-d6b8deb0b3656cd61aee1951
+    resource: repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift
+  - id: openwiki-source-d1355db876bd43357f0307b6
+    resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # Architecture overview
@@ -56,6 +64,11 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
 |--------|------|----------|--------|
 | `LifeOSMenubarCore` | `Sources/LifeOSMenubarCore` | Models, GitHub clients, OAuth device flow, sync engine, stores, view models. No AppKit, no SwiftUI. | Yes — `Tests/LifeOSMenubarCoreTests`, swift-testing suites |
 | `LifeOSMenubar` | `Sources/LifeOSMenubarApp` | AppKit/SwiftUI shell: status item, panel, detail, settings, quick capture. Depends on Core, `KeyboardShortcuts`, and NexusKit. | No — by design |
+
+Two directories sit outside both targets. `scripts/bootstrap-task-repo.sh` is a
+`gh`-driven bootstrap that creates the label definitions a task repo needs; its
+`--dry-run` flag prints the plan without writing. `Vendor/NexusKit/` is the
+read-only design system (see below).
 
 The split exists so the whole task-management behavior is testable without a
 running UI. Anything with a branch in it belongs in Core; the App target is
@@ -233,6 +246,8 @@ a repo that fails is never written to the store. The required label set is
 `LabelRules.requiredLabelNames`, derived from `TaskStatusSection` plus
 `status:done`, the four priorities, `type:task`, and `source:manual`, and
 documented in [the task-repo standard](../../docs/life-os-repo-standard.md).
+The bootstrap script in `scripts/` is held to this list by a test
+(`BootstrapScriptContractTests`), so the script and the app cannot drift apart.
 
 Changing the repo also clears the issue cache
 (`TaskListViewModel.resetForRepositoryChange()`): the cache is keyed by issue

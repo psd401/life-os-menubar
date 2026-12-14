@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e1cabe720c1106fa3fc6b21d9fbee46cc5fbd31c7847a71fec6431f4502b10d4",
+  "pageVersion": "sha256:1ad6ca8e109682eb0a273af2893e4c96478ca1fb443cfa2a71099d699120a588",
   "claims": [
     {
       "id": "claim_5cbac2e3e1e7401f8cac651edb129505",
@@ -137,10 +137,46 @@
           "version": "repo-lines-v1:sha256:74a23b07e456d685f1fa004fcff33b4c8a531c57c8d4815df5c40c3260d16506:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMWE0ZTZmZTMwMTJhODI0ZDczOTA0YWQwMWRiODM1NGIzNTljNWNiNmU4MGRlMjQ3NTg3MjdlMzA1YmNjNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMDM1NjM4OTkyN2IyZTJmYmFjZmExNmRlNGJmOGM0ZmM0NGEyMDY0MzY0NGYxMjQyMDFlYTlmMjU5YmQyOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMTU2YWE0MzUyMDBiMGY3YjcxOGE1M2Y2MTkxYWM2OWJlY2ViMmVhMzM1YjQ0Y2ViNmRkNzllMjJlYWNjNTgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e21c6fa9478b4f7bb130279e50bdadd3",
+      "statement": "NexusBadge tones follow Nexus semantics in the App target: task sections map inbox to attention, active to flow, next and scheduled to info, and waiting and someday to neutral, while settings verdicts use success or danger; degraded notices are not badges but a warningInk-on-warningSoft panel notice with a warning-triangle icon, so the icon and sentence carry the meaning.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L245-L268",
+          "version": "repo-lines-v1:sha256:a15e73bb0b619263af0aba0ce45c6b5e8894cc3d6a93bccfb304d0319950e883:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjRkOGY3ZThiMmIyM2Y1NTUyYzgzNTE3MzE5MTNiZWU4OTQ4ZjVhYTIxZTc3NThjMDY2YzcxZWVjOGVkY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGViN2U0YWVjODE2MzE1MDFiMTE0MjRmMDA5YjQ1ODdlMDJmMTlhYmMwYjU2ZDI0NDBmNDQ4NzRmYzkwY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MWUzYmQ3OTZmN2ZkYWJjMWYwOTNiZjVkODZlMzUyZTNhZGM1ODVjZWI3MGFkNTA4Y2NjOTc5NGYwOTBjOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/PanelView.swift#L706-L718",
+          "version": "repo-lines-v1:sha256:a16f2364d9e9301eaefafbeb87a3b730e8262e01864c3f7e9e016b3c2dedc359:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYjQzNjMxYzI5MGYyOGVkNGRiZTgyZjI0MTNiY2I4ZDlkNDZlZjJlYmViMzQ5NzBhNGE4YTljNTY3OWM1ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMTM2NmZlOWMxNzkwYjY2OTg1ZDdiZjE1NTA3MzU5OThmYWNiMGFhNWZjOTgyMmY2OGNmZWExMzQ3YzhlNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/SettingsView.swift#L405-L441",
+          "version": "repo-lines-v1:sha256:a297a7fd897ba0c210f287e30728853bf522e2c55b5310aef4733f7fa20832ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjlkOTdjNzgxYWE5ZTVhMjFmNmM5NWM5YzkwNGM4MDQyYWUwOWVlZDYzNTViMDI5M2ZlOTcxOWVlYjJjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMDUxM2MwZDM3ZDRmYzMzNWNjODcxMGFkNGJjNDA3ODhlMmQ3NmY0ZmQyZWU5YTk4ZmU5MTY2M2JjZjc0YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzg1YmE5NzlmNzMyNDc3ZTBkMWUxZTJjMDNmYWIzMmRiYmFiZGQzZjI2ZTYwMTQ2Yzk4ZTc2ZTAzMzFmZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxOTBkOTQzMTRmMDUyYTJlYmM2NDE0M2NjNjE0M2QzYzZhMDc0YmEwMDFmNGM5ZGZmZWI3MjlkMDJkZWU0NDkifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarApp/TaskDetailView.swift#L87-L114",
+          "version": "repo-lines-v1:sha256:5e9b7887fb70b7a5e1c8e5515001199b5180ad899ee5f67eb914fc216cd3e95f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MzVkYmI1YTQwZTgxY2RhNTA3YTBjYjlmY2M0ZmI4OTU2OGZhOGE5NDg4ZDRlMmYyZmRmN2NlNzQwMjZmNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGEyMGU3OTRhNTBjYzYwMWFkMWYwYjE4MGYzMTIwNThjOTNlMjFkNzk0OTRkMGU5MmY0ZDBjMDhiYTMxMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNDU0ODgyYTc3OWJiNWI1ZWE2YzUwYzJiMDQ4ZGZkNzhhMGI2Y2FlN2I4YWI1NzRkOGY4ZjNmNDdmZDk5MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5eaf1a6ee2146058b4771351047e8e8",
+      "statement": "The App target has no automated test target: Package.swift defines a test target only for LifeOSMenubarCore, so UI changes are verified through lint, build and screenshots in the PR evidence rather than unit tests.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L14-L20",
+          "version": "repo-lines-v1:sha256:4c7919bbca2657d680e71639a5adb06743e5df4073d3c52c5f60219335705cf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmY2IzZWUyOGFmYWY0MWNmOTUwNTlmNDMyNDU4NjNjNzViNGM2NmRkYjVlODgxYWVkMzk2MzZkZDk2YmU4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzMTI3YTVmYjk2YzM5YThmM2IwNzAxMTliM2Q1Mjc3OTA2MjNmODYyMDYzMGVmZjIyYThkYWVlMTJhYzg4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDkwNTkwOTc1NGUyOTdhZDA3N2I3OTc1NTZkMzEzZDM1ZTg1MmUwNjAzNTFhZmY3NDNhOWY5NTA2NTJmNDE5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTc4ODg1YTZhNzQxN2MyNmFhYTE0ZDdmYWE2ZTJhN2FiYjNlMGQ5MTkzNWNiZDBhYjdkNWJkODI0Y2IzYzlhNSJ9"
+        },
+        {
+          "resource": "repo://Package.swift#L30-L37",
+          "version": "repo-lines-v1:sha256:0a6c90c0673627726baecc2dadee9837b19b9bfc7a02b50af061f6f42ae6255e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM5YzQ1NTliYTI5MTEzNThkODVkZDBjMWJhZmM3YjNjYzZjNzBjMzEyZGU3NWJjMjliMjBmNTdjM2MwODc0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI0MDI1NzNhMTI1OGQ1MDcyOWI2MmRlYjY2ZTIzMTRkODI3MmJlZTMxMzQ4ZmEzNDI2NDFjZjdlZjNlNmQ3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTUyNzI3Mzc2ZTA4N2VlYzgzZDAzYTE5ZGM0NmE0ZTllYjM5M2Q0Y2YyOTAxYjQzYjNjNzQ5NTZlMjk0NDA3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJmNDMyMzVhNzcwNzU4NmI1MGU5ODhkZmM3NzhkMmVmNWEzNWJkOTI2NjJmNmNiMDg2NGVmM2RhMTY1NGNkMCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:37.846Z"
+    "at": "2026-12-14T08:08:51.687Z"
   }
 }
