@@ -5,7 +5,7 @@ description: How the LifeOSMenubar app target turns Core view models into a menu
 tags: [appkit, swiftui, menubar, nexus, status-item, quick-capture, settings, architecture]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -35,7 +35,7 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/QuickCaptureViewModel.swift
   - id: openwiki-source-1b2bc1fcb81cfb39ba97df65
     resource: repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # App UI shell (AppKit + SwiftUI)
@@ -72,9 +72,9 @@ Each surface has the same two-part shape:
 
 ### Views hold no business logic
 
-This is a repository rule (`AGENTS.md`): if a view needs a branch that matters,
-it belongs in a Core view model with a test. The App target has no test target
-by design, so logic here would sit outside the test gate. In practice the views
+This is a repository rule (`AGENTS.md`): Views hold no business logic; if logic
+is needed, it belongs in a Core view model with a test. The App target has no
+test target by design, so logic here would sit outside the test gate. In practice the views
 contain only presentation decisions — which sub-view to show, tones and
 accessibility labels, layout, focus. Examples of where the line falls:
 
@@ -297,7 +297,7 @@ A press of the hotkey creates the issue, hands it to the task list, and closes t
 ## Applying the Nexus theme
 
 `.nexusTheme(family: .nexus)` is applied **once per hosted SwiftUI tree, in the
-controller that creates the host**, never inside a view:
+window/popover controller that creates the host, never inside the view itself**:
 
 - `PanelController`: on the root view inside the `NSHostingController`.
 - `SettingsWindowController` and `QuickCaptureWindowController`: on the root of
@@ -306,9 +306,22 @@ controller that creates the host**, never inside a view:
 The reason is that the modifier writes the resolved palette into the environment
 of its *children*. A view that applied it to itself would still read the default
 palette. Every view below reads `@Environment(\.nexus)` and so follows system
-color scheme and contrast automatically. All colors, fonts, spacing, radii, sizes,
-and motion in the shell come from NexusKit tokens; the documented exceptions are
-the 1pt `line` hairline and the menu bar template image.
+color scheme and contrast automatically.
+
+The design-system rule in `AGENTS.md` is that every color, font, spacing, radius,
+and motion value in the App target comes from NexusKit (`NexusFont`, `NexusSpace`,
+`NexusRadius`, `NexusSize`, `NexusMotion`, and the palette on `@Environment(\.nexus)`),
+with no raw hex, font family, or pixel value where a token exists. The two
+documented exceptions are the 1pt `line` hairline and the menu bar template image.
+Dimensions that have no token are held as named constants with a comment saying
+why: `PanelMetrics.height` (620), `SettingsMetrics.width` and `height`, and
+`QuickCaptureMetrics.width`, which is built from the `rail-width` token plus
+`s24`. The menu bar badge in `StatusItemBadgeRenderer` uses menu-bar metrics
+(9pt digits, a 14pt bubble) for the same reason. Two spots fall short of the
+named-constant pattern: the quick-capture window height is a literal `360` in
+`QuickCaptureWindowController`, and the badge's black is a template mask rather
+than a palette color. Treat these as the places to look first when auditing the
+token rule.
 
 ### `nexusChrome` instead of `nexusGlass`
 
@@ -328,6 +341,10 @@ capture ask row use it, while task rows and content stay on solid "paper".
 - Add a new collaborator in `AppDelegate` and pass it down; there is no container.
 - Put any non-trivial decision in a Core view model and test it there.
 - Apply `nexusTheme` at the host, and use `nexusChrome` for glass.
+- Take every color, font, spacing, radius, and motion value from NexusKit tokens.
+  When a dimension has no token, add a named constant with a comment, as
+  `PanelMetrics` and `SettingsMetrics` do, rather than a literal in a view or
+  controller.
 - Keep one `PanelMetrics` height; the detail, setup, and list states all use the
   same frame so the popover does not resize between them.
 - Pair every status color with a word or icon (notices, badges, tones), and keep

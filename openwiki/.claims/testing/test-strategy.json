@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ccf1d698b3b13bd8a570b3ed9b4896e9277034e3a00bda315f7ccb32e64ad21a",
+  "pageVersion": "sha256:d981f1ff3ff1b022bce4a1e67ea9e739aafe83b3652a300765d55c0cfb992de8",
   "claims": [
     {
       "id": "claim_a7f7cca904794a79ad91a6571feaaf06",
@@ -112,11 +112,11 @@
     },
     {
       "id": "claim_abaea5fdfa4c47999a20532e7791fbf8",
-      "statement": "Each GitHub client suite includes a test that an unconfigured repository throws TaskRepositoryConfigurationError.notConfigured, and an unparseable stored slug counts as unconfigured, enforcing the no-default-repo rule.",
+      "statement": "Each GitHub client suite (issue, detail, mutation and project-field) includes a test that an unconfigured repository throws TaskRepositoryConfigurationError.notConfigured without sending a request, and an unparseable stored slug counts as unconfigured, enforcing the no-default-repo rule.",
       "evidence": [
         {
-          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L302-L302",
-          "version": "repo-lines-v1:sha256:b73ed89504fc8c8f949bcfd7be319468fc7afcb7fa6d995c40bb4b6972f86dbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjczZWQ4OTUwNGZjOGM4Zjk0OWJjZmQ3YmUzMTk0NjhmYzdhZmNiN2ZhNmQ5OTVjNDBiYjRiNjk3MmY4NmRiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjczZWQ4OTUwNGZjOGM4Zjk0OWJjZmQ3YmUzMTk0NjhmYzdhZmNiN2ZhNmQ5OTVjNDBiYjRiNjk3MmY4NmRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI0ZGYxZTdmZDk4NjEwZWVlMjY4OGM4NzlkMmZkOTJhZTA0NGYzNjA4YWUyMjdmMWQ0M2ZhMTYxNjlmNzhjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVhMTFjMDQyMzBjMDQ1YzZjNjFiMTU3NzgwN2Y5MTQ2NWU0ZTljZDcwMTlhOTJkMzE0YWY1NGM2YjgwMGRjMCJ9"
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueClientTests.swift#L296-L300",
+          "version": "repo-lines-v1:sha256:091ef73d976321c7365aadcbbc667ba963458f987f00c7bf9d7e3cc943c9f812:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmYWVhMjhmMjYzMjNjYTI1NTZkY2ZmOGNiZWFkMGIxM2FjYTdjYjVmMjM3NmIzY2Y4Y2I3MDQ4NzljMTQ1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQwNDU4M2VlMGVmNTkwZWY4ZTBhYTE1ZTFhZmM4ZTAzMzQ3MWNhZDJmMzU1NzBkNmFiZjYzNjJlYTBjNmRjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTU2YzcyOTJhMGZmZTJlZjY5MTVkNDNlNTBhNzAxODBjOGIzNDFiMTliNTk0NTNhYTYwZTk1ODBmYmM3ZmFmNiJ9"
         },
         {
           "resource": "repo://Tests/LifeOSMenubarCoreTests/GitHubIssueMutationClientTests.swift#L184-L198",
@@ -130,15 +130,15 @@
     },
     {
       "id": "claim_7fcc3cb64f7d4215ae124148d05d7f08",
-      "statement": "Test policy: Core logic is test-first, lint is swift format --strict with zero warnings, and no suppressions or disabled/deleted tests are allowed; Tests contains no swift-format-ignore, .disabled, .enabled or withKnownIssue usage.",
+      "statement": "Test policy: Core logic is test-first, lint is swift format --strict with zero warnings, and no suppressions, disabled or deleted tests, or weakened CI are allowed (weakening CI is an automatic blocker); Tests contains no swift-format-ignore, .disabled, .enabled or withKnownIssue usage.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L8-L12",
-          "version": "repo-lines-v1:sha256:29e871b6666a6113e82311cac1ffe1ab3e2ee377a6f70b5a6f0c5c9d273b136a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdmNzY0MDIyMWJhMDhmOTE1MmVkMDFjZWExODg3MzI2NTJlOTU4ZmNkMDZiMzFmMmM3YmYxNTI3NjhmMGRlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRiM2M2YTYxODdiY2Q5ZDY4M2E5ZDFiMTI5NGIzZTE4YTMzZjM5ZWNiOGFhNzgxNzU0Mzg3ODM5ZGEyNjVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RkZjA0ZTRiZGQ4M2VkNmE2YjYxZTk4M2ZlYjYyMjU4MDRjNTBiY2FhMTIwNTNmNDhlODU0NDRlNjcwMmQ0NyJ9"
+          "resource": "repo://AGENTS.md#L116-L123",
+          "version": "repo-lines-v1:sha256:d70d4f65fc8035bb0ef2f6375d0c3553b84be4f6816be1cff30baa30540ddc66:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZkY2Q4NzQ0OGZlY2Q3ZmNmMWI1NzZhMDk4OGI3ZmUyMWM4ZWQ2YjllZmQzMjQ5NDNhMjY3NmJlNGY5Y2RhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBkNjVhNjY0ZGQyOTQyZmE0OWRjZDMwYjQ4NzZhZGE5NDA1MmViOWFhOTM1MzhhNmM2OWUyMmE5NDhlZmFjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI4NDlmMTQyZmVkYTA5YTUyZTNkZjNmMjQ0OGJmYTUyMDZhNzYxZGM4MWM2ODVhNmM4ZmYxMTQ1ZWIzOTMxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQyNDZjMzg5NmVhNGI2NGNkMzY5Y2MyZTU3ZDcwNDlhNjY0NWY1MjExYTExOTA1Njc5ZWU0ZGM3NGMxZjVhZCJ9"
         },
         {
-          "resource": "repo://AGENTS.md#L96-L106",
-          "version": "repo-lines-v1:sha256:3f974da73f18fee01e7725d23b900bd4a2ef7348a30bf32f212f83165a8f69a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZiOWVhNmRiYmQ4OGFlMDFjYTk3NGNlOTA5ZGNjNTI0ZmU0OTcyYTYyY2QxZTUzNzRlNDhlODUyZDIyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM2ODJlMjU0YzkxYzlhMzNiN2FiYmFlNGZlZjY4MGMwYTgyYTI5NmE0NmFkODY4NDU0ZWZkZjg2ZDg4NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNzM4NzY3YWE1ZmExMDY5YmQyN2I0MDE5NTNjN2EzOTdlNWM2NzZmOTdmOGY0ZGUwYjQ4ZDdkNThiNjFmNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwYzc4NDkwNGVkOGExNDM2YWUzNWI2ZDk4NWJhYjJlZDEyM2ZhYzAxMTMyMGRiNTA3OTlkMTJmMmE2M2MzM2MifQ"
+          "resource": "repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift#L1-L10",
+          "version": "repo-lines-v1:sha256:f871a4dd0768d12e2bec3bccc5edb06f165923cb719e581672fe4c7e5b05e895:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWQyZjk1MWUzYmY0ZDBhZWMwYzYyMTk5MzQwZWFiODc3MmQxOWZkOGZkYTUzMzgyMjgyZWU2N2UxODMxYTIifQ"
         }
       ]
     },
@@ -163,10 +163,24 @@
           "version": "repo-lines-v1:sha256:b7cfe344176ac415b3b0e67113eb8d075a526e6c7aa757319d3bd9bd602adec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ODVjNjFjMmE4ZWQzNzEwMWQ2ZjJjNzMxNzkyNTc0YjI0OWM3NzZhNGNkOGU3MDFkZDUwNTUzNDk1NGU2MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOGZjNGVlZjFmZjM1YzkzZjY4MTM2ZDA3M2Y1MjA4ODU1OWQxMjQyOWM3Y2YwZjk0Y2UwMmM4ZjcwNWVkN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzN2Q1ZDJlMjk5YjU1Y2Y4MmNmNzkwZDA5Nzk3MjQ1NTcxMDhmZmZkMDU0YTY5NTIyZTQ2ZGZlZGNmN2FlYTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_2312bd1d12dd46dead8eb7d31ef90706",
+      "statement": "The PR evidence bar in AGENTS.md requires a PR body to show the tracked issue and one-sentence purpose, a zero-warning strict lint run, the full-suite pass counts from swift test and xcodebuild test, a Release xcodebuild build exit 0, a screenshot for UI changes, the regression test and prior failure for bug fixes, and AI-assistance disclosure; assertions alone are not accepted as evidence.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L63",
+          "version": "repo-lines-v1:sha256:71e4965e29dea93749653f135aaabde6742cc3f96a0e54d4df68a947e4bdad7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjBmMWIwZjYyNzc4NTdmMGRjNjk4NGVkY2MzMThmMDVmMGVkOGNhNzBlNTk2Mzc5NDdmNGI3MTRjM2YwNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L132-L146",
+          "version": "repo-lines-v1:sha256:b9126e5266f376261c2a58cc198d30c4d56c4c0448c2d3c9b17debb9feeca69d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YzBhODdiMDJjNWVkMDVlM2Q4NGM1YTMxZDA5MjljODZjZmQ5Y2IxZGY2ZjI1ZThkMTg5YzY4ZmU0ZTc0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3YzFiZTc5Mzc4NmU2MTFjODQyNTdhYTE4YzUwMzUzNmJhNTJjNTM1ZTUzYjg1NTZjOTY3ZTM2ODAyODg4YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZmVhODA1OGQzNWIwM2QwNjFhMzM0NmQzMDVhMTFlZjI4YzlhYTU5ZjNjMzJlYTU5YjdmYTg3NWNkZGVmODEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:52.530Z"
+    "at": "2026-12-14T08:08:51.687Z"
   }
 }

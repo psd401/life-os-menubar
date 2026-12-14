@@ -1,14 +1,18 @@
 ---
 type: Operations guide
 title: CI, signing, and release operations
-description: Operational view of life-os-menubar delivery. It covers the CI gate commands, signing with the PSD Developer ID versus CODE_SIGNING_ALLOWED=NO, local build options, SHA-pinned actions, the security scan, Dependabot auto-merge, the OpenWiki workflow, and the PR evidence bar.
-tags: [ci, signing, developer-id, release, github-actions, dependabot, security-scan, openwiki, verify-gate]
+description: Operational view of life-os-menubar delivery. It covers the CI gate commands, signing with the PSD Developer ID versus CODE_SIGNING_ALLOWED=NO, local build options, SHA-pinned actions, the security scan, Dependabot auto-merge, the OpenWiki and Claude review workflows, the branch rules, and the PR evidence bar.
+tags: [ci, signing, developer-id, release, github-actions, dependabot, security-scan, openwiki, verify-gate, claude-code, branching]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:52.530Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-a2f4abc06f837a45024baadd
+    resource: repo://.github/workflows/claude-review.yml
+  - id: openwiki-source-13781be5db8178fdbc9f2f9b
+    resource: repo://.github/workflows/claude.yml
   - id: openwiki-source-0767dcdcf3570ba72e794f9b
     resource: repo://.github/workflows/dependabot-auto-merge.yml
   - id: openwiki-source-6d3ac2bdfb0e76882a670989
@@ -23,7 +27,7 @@ sources:
     resource: repo://LifeOSMenubar.xcodeproj/project.pbxproj
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # CI, signing, and release operations
@@ -42,6 +46,8 @@ flowchart LR
   PUSH["push to main"] --> SS
   CRON["Monday 09:00 UTC cron"] --> SS
   CRON8["Monday 08:00 UTC cron"] --> OW["openwiki.yml"]
+  PR --> CR["claude-review.yml, opened/synchronize/ready/reopened"]
+  COMMENT["@claude in a comment, review or issue"] --> CL["claude.yml"]
   MAC["Agent session on a Mac"] --> VG[".psd/verify.json gate"]
 ```
 
@@ -146,6 +152,40 @@ signs or publishes a release artifact; "release" here means a Release-configurat
 build installed locally. Whoever picks up notarization starts from the existing
 identity (decision 0006).
 
+## Claude workflows
+
+Two workflows wire Claude into pull requests. Neither runs on the macOS
+`xcode-27` runner used by `ci.yml`. `claude.yml` is on-demand help that the
+`@claude` mention starts. `claude-review.yml` is automatic review, and its
+`claude-review` check is the one production repos require (see below).
+
+- **`claude.yml` (Claude Code, on demand).** It starts on `issue_comment` created,
+  `pull_request_review_comment` created, `issues` opened or assigned, and
+  `pull_request_review` submitted. The single job `claude` runs only when the
+  triggering text contains `@claude`: the comment body, the review body, or, for
+  issues, the issue body or title. It checks out the repository with
+  `fetch-depth: 1` and `persist-credentials: false`, then runs
+  `anthropics/claude-code-action` (SHA-pinned, `# v1`) with the
+  `CLAUDE_CODE_OAUTH_TOKEN` secret. Its permissions are read-only
+  (`contents`, `pull-requests`, `issues`, `actions`) plus `id-token: write`. The
+  `actions: read` grant lets Claude read CI results on a PR.
+- **`claude-review.yml` (automatic PR review).** It starts on `pull_request`
+  `opened`, `synchronize`, `ready_for_review` and `reopened`. The job
+  `claude-review` calls the org reusable `reusable-claude-review.yml` and passes
+  the `BEDROCK_API_KEY` secret, so the model runs through Bedrock. It is skipped
+  when the actor is `dependabot[bot]`. A second job, `claude-review-dependabot`,
+  carries the same name `claude-review` and calls the no-op
+  `reusable-claude-review-skip.yml`. Production repos require a
+  `claude-review / claude-review` check; the skipped job above reports only
+  `claude-review`, so the no-op keeps that required context passing for Dependabot
+  PRs. The
+  `id-token: write` grant must come from the caller, because the org default token
+  is read-only and a reusable cannot raise it. Dependabot-triggered callers cannot
+  grant it, which would fail at startup, so the skip job exists.
+
+`reviewers: ["claude[bot]"]` in `.psd/verify.json` refers to the bot that
+`claude-review.yml` posts as.
+
 ## SHA-pinned actions
 
 The org requires Actions to be pinned (`sha_pinning_required`). A tag-pinned
@@ -209,6 +249,14 @@ that use the `psd-coding-system` plugin. Nothing in CI reads it. Its settings:
 Two of the three commands are `xcodebuild`, so the gate can only be satisfied on
 macOS with Xcode. An agent in a Linux container cannot reach green.
 
+## Branching
+
+`main` is the only long-lived branch and the default branch
+([decision 0001](../decisions/0001-single-main-branch.md)). Cut work branches from
+`main` as `feature/<issue>-<slug>` or `fix/<slug>`, and merge them through a PR
+to `main`. `ci.yml` runs on every PR to `main`, and the Claude review job runs
+on the same PR events.
+
 ## PR evidence bar
 
 From [AGENTS.md](../../AGENTS.md#pr-evidence-bar), a PR is reviewable only when its
@@ -216,7 +264,8 @@ body shows:
 
 1. The tracked issue it closes, and a one-sentence purpose. One concern per PR.
 2. Lint output: `swift format lint --strict …` exited 0 with zero warnings.
-3. `swift test` and `xcodebuild test` output with pass counts, for the full suite.
+3. `swift test` and `xcodebuild test` output with the pass count, for the full
+   suite, not a subset.
 4. The Release `xcodebuild build` exiting 0.
 5. A screenshot of the running panel or window for any UI change.
 6. For a bug fix, the regression test and why it failed before.

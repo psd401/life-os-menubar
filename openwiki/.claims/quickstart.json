@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:028344939bce2d8f8b495b8cc89c0b217303ab61e523f3abc0b362306ae113d8",
+  "pageVersion": "sha256:98e8000f5222fa91ba0ebbdf9fd856354bd92b99c4107e35db07af11a01af3c2",
   "claims": [
     {
       "id": "claim_e2e98a2f2d4545b5a555f293035194b0",
@@ -87,10 +87,48 @@
           "version": "repo-lines-v1:sha256:b2bbd5fc9780d08a779a944972c34e464f998bf0cc4fc70bfa03579941144929:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDI3NDYyZDVhN2MyMWYxMzdhOTlmMWRjODc4MTZlMDk2YzlkNmIyODRiZTAzZmM4NGY2MjA2ZjNjZDI3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODJhNGQ2YzUyZjgyZTk3ODU0NzZkMjA2YjczYjU4MjFiNjY1YjRiODZkNGNjMzNmNmIxZWViMGJiZWIxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDVjMTliNWJmMDllMTY2ZmZjMjlmZGY0OGJhODE3ODBiZjFkOWUxOTNlYjI2M2U4ZmRhMjM5NzVmMjM4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYzgxYTAwZTYwODUwM2VjM2FlYTBlMDY1MGU0N2U0NzA0OGJkOTZhM2MzYTVkZmJiZjIwOGZhZWY2ZDk5YmUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_ee4d668c771d4e6db075246e02f27a1a",
+      "statement": "Branches are named feature/<issue>-<slug> or fix/<slug> off main, main is the only long-lived branch, and CI runs on every PR to main. A reviewable PR body must show the tracked issue with a one-sentence purpose (one concern per PR), lint exit 0, swift test and xcodebuild test output with pass counts for the full suite, a Release xcodebuild build exit 0, a screenshot for UI changes, a regression test with why it failed before for bug fixes, and disclosure of AI assistance.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L10-L16",
+          "version": "repo-lines-v1:sha256:2eb53139643b33837674415019419fb296158321858aec3660e580b938ffb3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTcwZmU3MGJlMjNhNTllYmJmYWNmOGQ2YTdjYTY5OGUyZjlmYTA5Y2VmYzUwODE0YzU5OWI2ZDE4NTFkYzE1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYxZDcwZDcyYmFkMjMxZDQzYzU3NWFjZWY2OTQ2NTgwZTQzOWM4Nzk3OTRlZDJlYTFmNGE0MDM0MDI0NTE3MiJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L127-L145",
+          "version": "repo-lines-v1:sha256:e82f45c9ce2a1a7f62716880717913c97473b4856c466b1e7dba817619a26a59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YzFkODliYWY3YjUzMDU3ZDg5ZGZhZjRkNjBmNjljZjgxZjM5MWM0ZDFmM2ZlMzc2MjgyNjBjMGQ1ZjUyYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDI3MWI1MTIxMjhlYWIzMGIxMTllNDUzZTkzYjZiMGFmMWVlNDg5Nzk2MmFiMTk5MzRiMWJlOGNkYmI3OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMjQ2YzM4OTZlYTRiNjRjZDM2OWNjMmU1N2Q3MDQ5YTY2NDVmNTIxMWExMTkwNTY3OWVlNGRjNzRjMWY1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYzZhZTAyMDgyZDgzYTlhYjhkZjMxZTMzYjA4MDAxM2RhNGEyZmU1YTczZTljNmU4ODhjZDg2ZTQyM2M1ZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23b9f2183d314074b665b0b6343cd635",
+      "statement": "UI copy in the App target follows the Nexus writing rules: sentence case, no emoji, verb-plus-object button labels, and a status color is always paired with a word or an icon; the nexus theme modifier is applied once per hosted tree in the window or popover controller, not inside a view.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L97-L130",
+          "version": "repo-lines-v1:sha256:b2bbd5fc9780d08a779a944972c34e464f998bf0cc4fc70bfa03579941144929:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDI3NDYyZDVhN2MyMWYxMzdhOTlmMWRjODc4MTZlMDk2YzlkNmIyODRiZTAzZmM4NGY2MjA2ZjNjZDI3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODJhNGQ2YzUyZjgyZTk3ODU0NzZkMjA2YjczYjU4MjFiNjY1YjRiODZkNGNjMzNmNmIxZWViMGJiZWIxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDVjMTliNWJmMDllMTY2ZmZjMjlmZGY0OGJhODE3ODBiZjFkOWUxOTNlYjI2M2U4ZmRhMjM5NzVmMjM4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYzgxYTAwZTYwODUwM2VjM2FlYTBlMDY1MGU0N2U0NzA0OGJkOTZhM2MzYTVkZmJiZjIwOGZhZWY2ZDk5YmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d51c6a67a1b548b7bf9f7367bb0512ab",
+      "statement": "The unit-test suites (swift-testing, Tests/LifeOSMenubarCoreTests) cover only the Core library; the App target is deliberately untested by unit tests, so App-side behavior is verified through view models in Core and the Xcode gate.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L54-L86",
+          "version": "repo-lines-v1:sha256:1fca179750b6e3f0712b8520d4c4d771a8b77fc83cee0432ef6307f710a313af:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZDk0YTgzZGExNGM3OTM0OTBlM2QwNDlhYzk1M2NmMmZjZTNmMWI4NjgwNzg1MDJkODcyNWFiY2Q4ZTc4OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MWJlZmQzY2I3M2VjNWMwOTFlNTE0OTVjMmM2N2NlM2YwZWMxNjUzOGI2ZjJkZGU1ZGU0YjZkMWM0ODYzM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkYjhlMjFjNTUyZTk4YzM0NDc3ZTM1ZTY0NGRmMjEwNzY4MzEzNTFjOGE5ZTE3NzIwOWM3NTM0NDcwNTYyMGEifQ"
+        },
+        {
+          "resource": "repo://Package.swift",
+          "version": "repo-file-v1:sha256:5c8f518d24bcb317414d7782748474fa47a86eaee14cb24764104d3f63eb63a5"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:07:52.530Z"
+    "at": "2026-12-14T08:08:51.687Z"
   }
 }

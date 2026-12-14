@@ -5,7 +5,7 @@ description: Task-routing entry point for life-os-menubar. It says what the app 
 tags: [quickstart, routing, build, test, lint, onboarding]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:07:52.530Z
+    at: 2026-12-14T08:08:51.687Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -17,7 +17,7 @@ sources:
     resource: repo://Package.swift
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:07:52.530Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
 ---
 
 # Quickstart
@@ -36,7 +36,7 @@ The platform floor is **macOS 26 or later**, and the toolchain is Xcode 26 or la
 |------|------|
 | `Sources/LifeOSMenubarCore/` | Library target. It has no AppKit or SwiftUI and holds all testable logic: models, GitHub clients, sync and storage, and view models. |
 | `Sources/LifeOSMenubarApp/` | Executable target. AppKit and SwiftUI only. It depends on Core, `KeyboardShortcuts` and `NexusKit`. |
-| `Tests/LifeOSMenubarCoreTests/` | swift-testing suites. They cover Core only. |
+| `Tests/LifeOSMenubarCoreTests/` | swift-testing suites. They cover Core only; the App target is untested by design. |
 | `Vendor/NexusKit/` | Vendored design system. It is read-only and refreshed by the recipe in `Vendor/NexusKit/VENDORED.md`. |
 | `scripts/bootstrap-task-repo.sh` | Creates the required labels in a task repo. `--dry-run` only prints. |
 | `Resources/Info.plist` | Sets `LSUIElement` to true, so the app is an accessory app with no Dock icon. |
@@ -125,10 +125,22 @@ By hierarchy folder:
 - **No hardcoded owner or repo** anywhere in `Sources/`. A missing repo surfaces as `TaskRepositoryConfigurationError.notConfigured`.
 - **Project v2 fields are read-only.** A token without `read:project` must degrade, not fail.
 - **Secrets live only in the Keychain** (`KeychainTokenStore`). They never appear in a file, a default, or a log.
-- **Design system tokens only.** Every color, font, spacing, radius, and motion value in the App target comes from NexusKit. Two exceptions are documented: the 1pt `line` hairline and the menu bar's template image. See [Nexus design system rules](concepts/nexus-design-system.md).
+- **Design system tokens only.** Every color, font, spacing, radius, and motion value in the App target comes from NexusKit. Two exceptions are documented: the 1pt `line` hairline and the menu bar's template image. `.nexusTheme(family: .nexus)` is applied once per hosted tree in the window or popover controller, never inside a view. UI copy uses sentence case, no emoji, and verb-plus-object button labels, and a status color is always paired with a word or icon. See [Nexus design system rules](concepts/nexus-design-system.md).
 - **Vendored code is read-only.** Never hand-edit `Vendor/`.
 - **Workflow actions must be SHA-pinned.** A tag-pinned `uses:` fails at startup under org policy.
 
 ## Branching and PRs
 
-`main` is the only long-lived branch and the default. Branch as `feature/<issue>-<slug>` or `fix/<slug>`. CI runs on every PR to `main`. A PR body must show the lint, `swift test`, `xcodebuild test`, and Release build results, a screenshot for UI changes, and a regression test for bug fixes. See [AGENTS.md](../AGENTS.md) for the full evidence bar, and the user-facing task-repo contract in [the Life OS task-repo standard](../docs/life-os-repo-standard.md).
+`main` is the only long-lived branch and the default. Branch as `feature/<issue>-<slug>` or `fix/<slug>`, off `main`. CI runs on every PR to `main`.
+
+A PR is reviewable only when its body shows:
+
+1. The tracked issue it closes and a one-sentence purpose. One concern per PR.
+2. Lint: `swift format lint --strict` exited 0 with zero warnings.
+3. Tests: `swift test` and `xcodebuild test` output with the pass count, for the full suite.
+4. Build: the Release `xcodebuild build` exited 0.
+5. For any UI change, a screenshot of the panel or window actually running.
+6. For a bug fix, the regression test and why it failed before.
+7. Disclosure of AI assistance and its extent.
+
+Assertions are not evidence. Paste the command and its result. See [AGENTS.md](../AGENTS.md) for the full evidence bar, and the user-facing task-repo contract in [the Life OS task-repo standard](../docs/life-os-repo-standard.md).
