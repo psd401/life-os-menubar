@@ -7,7 +7,7 @@ description: "How quality is enforced on life-os-menubar: single-main branching,
 tags: [ci, github-actions, dependabot, code-review, verify-gate, codeql, branching]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:51.687Z
+    at: 2026-12-21T08:06:47.868Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://scripts/bootstrap-task-repo.sh
   - id: openwiki-source-d1355db876bd43357f0307b6
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:47.868Z" }
 ---
 
 # Repo plumbing
@@ -215,6 +215,17 @@ labelled `dependencies`:
 |-----------|-----------------|---------------|
 | `swift` | the remote SwiftPM dependency (`KeyboardShortcuts`), via `Package.resolved` | `chore(deps)` |
 | `github-actions` | the pinned action SHAs in `.github/workflows/` | `chore(ci)` |
+
+The `github-actions` entry sets a `cooldown` with `default-days: 7`, following
+standards/04 rule 4, so a newly released third-party action SHA waits 7 days
+before Dependabot proposes it. The `swift` entry has no cooldown. The same
+`github-actions` entry carries an `exclude` list containing `"PSD401/.github/*"`:
+per the config comment, the org's own reusable workflows in `PSD401/.github` skip
+the cooldown, so their pin bumps open as soon as a release is out, while
+third-party actions keep the 7-day wait. The comment notes that Dependabot names
+each one `PSD401/.github/.github/workflows/<file>.yml` and that the pattern is
+case-sensitive, so it is written the way the `uses:` lines write the owner
+(`PSD401`, not `psd401`).
 
 `target-branch` is deliberately **not** set. `main` is the default branch so it
 would be redundant — and setting `target-branch` also turns off Dependabot

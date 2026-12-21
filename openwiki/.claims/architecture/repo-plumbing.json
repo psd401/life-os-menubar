@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:db4ba8bdf656529f60a6f0e6d1596c6de468bef0f51fda5440e877d9cf3a6602",
+  "pageVersion": "sha256:72dd1752191ff6418748357c7ca67daaa298d7ebd3e93bb3c415d825e3daadf0",
   "claims": [
     {
       "id": "claim_eecfef5e11b446d79b935a8f8fc75a54",
@@ -187,10 +187,34 @@
           "version": "repo-lines-v1:sha256:dfa0846f1db5a5fc3e0381229bc5496ffb365cd3f8f5bddce119e1b87ae849aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDMwM2FhN2M2NmQ1NTUyOGEwOWI4MGYyN2U1MDczMGJmOWRiZDEyOWI1ZTNmODc1YTVhY2ExZTAwNzRlNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYjhhY2M2ZDJjOTVlNTVjZTI3N2JiMTQxMjg1NDliZDdiZjk5MThlY2VkMTQ2Y2Q3OTEzNWRjNjNmYzMzYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZDA1OTQwNmFhNjA3OTYxZDAyOTRhYWE5ZjJmZTVlYzU5Y2JiZWM2NzhlOGU4ZmNmZTIwN2ZkY2U2YjNlODEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_15bd9017c8aa45d39a1a226da9d4541a",
+      "statement": "The github-actions Dependabot entry sets cooldown default-days to 7 (standards/04 rule 4), so newly released third-party action versions are proposed only after a 7-day wait; the swift entry has no cooldown.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L17-L28",
+          "version": "repo-lines-v1:sha256:473ae4c2166e328341186fdf4211a3a1201f2ee37e659aee2fa199283d62f0e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZWU2OGUwMzI1YzI4Y2E5ZjM3NWY2N2M1NmYxOGMwYjk3ODcyYTY1Y2EzNDJhY2I2ZTA3NTA2M2IzMmEyZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MTZkMWEyZDA3YWFkYTM5ZmI2NDA3ZmFkYWUxYmVkY2JlOTQzYTU2ZTYwZTcyY2RhODgxMTljMjJmYzViNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyOGFhMGZiMTdlMzMzY2JjMjEzMjNmOWVlYzljZmM4NjA2OTc3MDM1YjA0NWJhMjYwMDkwZjUxNzM5YzZkMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTFhMjA1ODAwYzQ3MjhjNzMwMmE0MDE1ZTM4ZjhlMjY3NTYwMTAzNmQ1ZDM1ZTlmZDMyNjYzZGM4MWQ4MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bd46f34012345008b2ea01e6143ecc2",
+      "statement": "The github-actions Dependabot entry excludes \"PSD401/.github/*\" from the cooldown, so the org's own reusable workflows in PSD401/.github get pin bumps as soon as a release is out. The pattern is case-sensitive and matches the owner as written in uses: lines (PSD401, not psd401), as the config comment explains; third-party actions keep the 7-day cooldown.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L26-L33",
+          "version": "repo-lines-v1:sha256:7cf789fb71d81a9c7778819381e6253dd39bcc7753133e27e3a56e72a25bd14a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE0ZjYxYTVmZTYyNDUwZDVjN2YwMzcyYzM4M2EwNzQzOGRiODhiMWJjYzRkOGFkZjcwN2EzMmM2M2FkNGQ1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5MjQyODc3ZGUzOTY5MmFkOTAwNTEzODRhNzdkNGFjYjk3OGM4MzNlY2ZmZmQ4YmVjMDllNTM3MWVlMGVhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE5N2NlOWRiODFlODI5NzkyMzliNDQwMmMzNTk3OTQxMTE4YmM1MDE5MTllNWYxODhhYjRjMjA0NWYwYzcwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L15-L15",
+          "version": "repo-lines-v1:sha256:74413bec48c9cbd449211facbf7b340fd64f50dc331c49f92f2786bcb07d8fc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0MTNiZWM0OGM5Y2JkNDQ5MjExZmFjYmY3YjM0MGZkNjRmNTBkYzMzMWM0OWY5MmYyNzg2YmNiMDdkOGZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM1MTBkY2I5ZWJjMjNiZWUwZjZhNTNiYmY1ZDdkZGY4MTc4MWMyMGRjN2RhZjAwMDUwYmI1ZTk0N2Q5OWZjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYxODVlZjQ0NmI0MzdhNjkyYzA3ZmU2ZDNmOTkxOGJiNjZkZjMwZjM0ZmVlMDc4Mjg5ZTcyYTE0MDMwYTYwYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:51.687Z"
+    "at": "2026-12-21T08:06:47.868Z"
   }
 }

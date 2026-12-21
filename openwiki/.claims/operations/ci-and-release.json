@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:565416f096efca882dbe13c8d1de5f7cd9cc3ad7fb5b1ad5157ff44a9e56ff7a",
+  "pageVersion": "sha256:77e90257876046f396691cb453c0e090b5f992016081b7a49010720ec665aa8d",
   "claims": [
     {
       "id": "claim_08222bf10c9b469cb8385172560b7772",
@@ -171,10 +171,44 @@
           "version": "repo-lines-v1:sha256:669e0724c6f30d2a05d14e944dcbc38f16c62d835d48586aa557ed385d9156b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMzdkM2EwNWJhZjc4ODNhNDQ5ZWE3MjIwNDdkMTdkYjZjZTMzMThhYzE0NDBlNmYyMWU4ZWNlNjdmMjRjZDNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwOWY3ODcxNDg5M2FhNzc5NDJjZWExYzRhMmUwMjMxZGJiN2ZhMmE0MWE3MGM4MTQ2MGEzYzY3NTYyZGEzYWFhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
+    },
+    {
+      "id": "claim_aff66127f5fd46748a5eeb2dd8145a5b",
+      "statement": "Dependabot's .github/dependabot.yml configures both the swift and github-actions ecosystems with weekly Monday update schedules; the github-actions ecosystem has a default 7-day cooldown, the swift ecosystem has no cooldown, and the exclude list 'PSD401/.github/*' removes the org's reusable workflow pins from the cooldown, matched case-sensitively.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L6-L33",
+          "version": "repo-lines-v1:sha256:af74ed1acafdd1c17111216832b0dc416636626130a309044052534ef4998a25:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGFiOWJjYjk4YjU2ZTIwYjRiN2RhN2Y1N2U1NzUzMzYzNTk0NTgzZWUzZGU2ZDNiNWJkYTAyNGY3MmNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxOGQxNGI2MDU1OWRhZmRlMDE3ZWNkNGM5NTlmZjE5NmZkYzcxNjA4ZTE0OTEyYmJjY2FkY2MzOTI4NzAxNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9b9a3815fab46499c0a630077cb4cb4",
+      "statement": "Dependabot's dependabot.yml omits target-branch on purpose, because main is the default branch and setting target-branch would also disable Dependabot security updates for that ecosystem.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:2cc4bbe877889e2b7c7083eedca76001ad40f8c06f3d2d55f85760eaf0b8a640:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlMGQxYWZkNmU5NjAzNmI3NzZhYjIwNjg0ZGEzNWYwNzVjNTBkNmYzYzBmZDU5OWRkYzgyMThlYmJkZmI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZjMjEwNTQ5ZTU2ZmNmM2Q0NGUxY2YzM2U2YWQwMWE2ZWE3NGI0MDhjZGVlMDEyODNmYzdmNTIzZWE3MTI3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYxMTg4NTM4NzdiMTVmMDg2YTljN2Q1MWRiY2E2NzBkMWIzMzQ4YjE0NjhjYTU1YzU3NTJiYzZmZDFiOTQ1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8c32a09f151434cb90aaeb2bb27068c",
+      "statement": "Because of the cooldown exclusion, a bump to a PSD401/.github reusable workflow pin opens as soon as its release is out, while third-party github-actions version bumps wait 7 days before Dependabot opens a PR; those PSD401 reusable bumps still reach auto-merge only under the dependabot-auto-merge policy (patch or minor bumps of shared workflows).",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L26-L33",
+          "version": "repo-lines-v1:sha256:7cf789fb71d81a9c7778819381e6253dd39bcc7753133e27e3a56e72a25bd14a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE0ZjYxYTVmZTYyNDUwZDVjN2YwMzcyYzM4M2EwNzQzOGRiODhiMWJjYzRkOGFkZjcwN2EzMmM2M2FkNGQ1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5MjQyODc3ZGUzOTY5MmFkOTAwNTEzODRhNzdkNGFjYjk3OGM4MzNlY2ZmZmQ4YmVjMDllNTM3MWVlMGVhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE5N2NlOWRiODFlODI5NzkyMzliNDQwMmMzNTk3OTQxMTE4YmM1MDE5MTllNWYxODhhYjRjMjA0NWYwYzcwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:08:51.687Z"
+    "at": "2026-12-21T08:06:47.868Z"
   }
 }
