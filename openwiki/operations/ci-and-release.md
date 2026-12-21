@@ -5,8 +5,10 @@ description: Operational view of life-os-menubar delivery. It covers the CI gate
 tags: [ci, signing, developer-id, release, github-actions, dependabot, security-scan, openwiki, verify-gate, claude-code, branching]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:51.687Z
+    at: 2026-12-21T08:06:47.868Z
 sources:
+  - id: openwiki-source-79b37831c9c81206da1d88ec
+    resource: repo://.github/dependabot.yml
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-a2f4abc06f837a45024baadd
@@ -27,7 +29,7 @@ sources:
     resource: repo://LifeOSMenubar.xcodeproj/project.pbxproj
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:47.868Z" }
 ---
 
 # CI, signing, and release operations
@@ -195,7 +197,9 @@ for example `actions/checkout@3d3c42e5… # v7.0.1`. The org reusable workflows 
 pinned the same way: tag `v1.22.4` for `reusable-security-scan.yml` and
 `reusable-openwiki.yml`, and tag `v1.23.0` for the Dependabot auto-merge
 reusable. Dependabot's `github-actions` ecosystem bumps these pins, so when you
-add a workflow, pin by SHA from the start.
+add a workflow, pin by SHA from the start. Those bump PRs wait out the 7-day
+cooldown for third-party actions; org reusables under `PSD401/.github` are
+excluded from it (see Dependabot update schedule and cooldown below).
 
 ## Security scan
 
@@ -221,6 +225,23 @@ shared workflows in `PSD401/.github`. GitHub then merges once required checks
 pass. Everything else, including a `KeyboardShortcuts` bump, waits for a person.
 `Package.swift` pins that dependency with `exact:`, so such a PR must change
 more than the resolved file and needs real review.
+
+### Dependabot update schedule and cooldown
+
+Dependabot is configured in `.github/dependabot.yml`. Both the `swift` and the
+`github-actions` ecosystems open weekly update PRs on Monday. The config omits
+`target-branch` on purpose: `main` is the default branch, and setting
+`target-branch` would also disable Dependabot security updates for that ecosystem.
+
+The `github-actions` ecosystem has a 7-day default cooldown, so a newly released
+third-party action version waits 7 days before Dependabot opens a PR for it. The
+`swift` ecosystem has no cooldown. The exclude list `PSD401/.github/*` removes the
+org's own reusable workflow pins from the cooldown, so a bump to a
+`PSD401/.github` reusable workflow opens as soon as its release is out. The
+pattern is matched case-sensitively, so it is written with the same owner casing
+as the `uses:` lines. Bumps that open this way are still gated by the auto-merge
+policy above: a patch or minor bump of a shared workflow can merge once required
+checks pass.
 
 ## OpenWiki workflow
 
