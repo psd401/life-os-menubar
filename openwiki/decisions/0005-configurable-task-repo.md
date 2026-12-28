@@ -7,7 +7,7 @@ description: "Why the app has no default task repository: owner/repo is a valida
 tags: [decision, task-repo, configuration, validation, github]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-28T08:06:45.503Z
 sources:
   - id: openwiki-source-9157c31c7407b97014266d1f
     resource: repo://docs/life-os-repo-standard.md
@@ -33,7 +33,7 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/TaskRepositoryValidator.swift
   - id: openwiki-source-d1355db876bd43357f0307b6
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:45.503Z" }
 ---
 
 # 0005 — Make the task repo user-configurable and publish the repo standard
@@ -49,17 +49,17 @@ the user-facing steps see [task repo setup](../workflows/task-repo-setup.md).
 
 ## Context
 
-`krishagel/life-os` is hardcoded as a default parameter on every GitHub client:
+Historically (before this decision was implemented), the former
+maintainer-specific default owner and repo was hardcoded as a default
+parameter on every GitHub client. The four clients were
+`GitHubIssueClient.swift`, `GitHubIssueDetailClient.swift`,
+`GitHubIssueMutationClient.swift` and `GitHubProjectFieldClient.swift`, each
+with an `owner` parameter defaulted to that value.
 
-```
-Sources/LifeOSMenubarCore/GitHubIssueClient.swift:48          owner: String = "krishagel"
-Sources/LifeOSMenubarCore/GitHubIssueDetailClient.swift:48    owner: String = "krishagel"
-Sources/LifeOSMenubarCore/GitHubIssueMutationClient.swift:63  owner: String = "krishagel"
-Sources/LifeOSMenubarCore/GitHubProjectFieldClient.swift:44   owner: String = "krishagel"
-```
-
-Two error messages name the repo in user-facing text, and
+Two error messages named the former default repo in user-facing text, and
 `KeychainTokenStore` uses `com.krishagel.LifeOSMenubar` as its service name.
+That service identifier is functional and is not a person reference: it is
+kept unchanged, as the consequences below explain.
 
 The repo is now public. Anyone who clones it gets an app that points at a repo
 they cannot read. Worse, the app assumes a task repo already shaped the right way
@@ -97,8 +97,8 @@ else:
 - Every client's call sites change, and the clients stop carrying a default — a
   missing configuration becomes an explicit "not configured yet" state the UI has
   to handle rather than a silent fallback to someone else's repo.
-- The two error strings that name `krishagel/life-os` must become generic or
-  interpolate the configured repo.
+- The two error strings that named the former default repo must become generic
+  or interpolate the configured repo.
 - The Keychain service name is a migration hazard: changing it orphans the
   already-stored token. Either keep the existing service string as-is, or migrate
   deliberately — do not rename it as drive-by cleanup.
@@ -120,8 +120,8 @@ else:
   whether it was bootstrapped. A repo that fails is never saved.
 - The contradiction in #21 was resolved in favour of its Definition of Done: no
   hardcoded owner/repo anywhere in `Sources/`, so an **existing install with no
-  configured repo gets the first-run state**, not a silent fallback to
-  `krishagel/life-os`.
+  configured repo gets the first-run state**, not a silent fallback to the
+  former maintainer-specific default repo.
 - The Keychain service name was left alone, exactly as the consequence above
   warned.
 - Changing the repo clears the issue cache, which the original decision did not

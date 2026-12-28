@@ -5,7 +5,7 @@ description: How the Core-only swift-testing suites are organised, how fakes and
 tags: [testing, swift-testing, fixtures, fakes, ci-gates, label-contract]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:08:51.687Z
+    at: 2026-12-28T08:06:45.503Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryFixtures.swift
   - id: openwiki-source-d1355db876bd43357f0307b6
     resource: repo://Tests/LifeOSMenubarCoreTests/TaskRepositoryTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:08:51.687Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:45.503Z" }
 ---
 
 # Test strategy and suites
@@ -84,7 +84,7 @@ The reasons behind these patterns:
 `TaskRepositoryFixtures.swift` is the only shared fixture file.
 
 - `TaskRepositoryFixture` exposes `owner` (`octocat`), `name` (`tasks`), `slug`, a `repository` and a pre-populated `store`. Every client test points at this repo.
-- It is **deliberately not the maintainer's repo**. The app no longer ships a default owner or repo, and a hardcoded `krishagel/life-os` in a test would be indistinguishable from a leftover default. Client tests build expected paths from `TaskRepositoryFixture.slug`. `TaskRepositoryTests` also asserts that slug error messages never mention `krishagel`.
+- It is **deliberately not a real owner's repo**. The app no longer ships a default owner or repo, and a hardcoded owner/repo pair of the former default in a test would be indistinguishable from a leftover default. Client tests build expected paths from `TaskRepositoryFixture.slug`. `TaskRepositoryTests` also asserts that slug error messages never mention the former default owner.
 - `InMemoryTaskRepositoryStore` (described above) lives here because every client suite needs it. Suite-private doubles (spies, in-memory caches) are `private` in the file that uses them, and small issue builders such as `syncTestIssue` and `viewModelTestIssue` are file-private helpers. Do not promote a double to a shared file unless more than one suite needs it.
 
 ## Which suite guards which invariant

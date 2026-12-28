@@ -23,11 +23,11 @@
       "completedRunId": "f78478a2-9b8c-42eb-827c-3e253428ad65"
     },
     "/openwiki/architecture/repo-plumbing.md": {
+      "gitHead": "8dc352314e610da8e6679db89fa62b41aa835cf8",
+      "sourceFingerprint": "sha256:87ae3a16e4dc0b2aa39688043a60371ee91de51bd15d89168d707770aca8847a",
       "pageVersion": "sha256:72dd1752191ff6418748357c7ca67daaa298d7ebd3e93bb3c415d825e3daadf0",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "9ad76f11-6b09-43cb-9833-5097ee2b03d4",
-      "gitHead": "8dc352314e610da8e6679db89fa62b41aa835cf8",
-      "sourceFingerprint": "sha256:87ae3a16e4dc0b2aa39688043a60371ee91de51bd15d89168d707770aca8847a"
+      "completedRunId": "9ad76f11-6b09-43cb-9833-5097ee2b03d4"
     },
     "/openwiki/architecture/sync-and-label-contract.md": {
       "gitHead": "4ae663fdb9214c153bd1f404d183784aa307a1e2",
@@ -37,11 +37,11 @@
       "completedRunId": "0461b7bc-2404-4bb9-920b-83aa24eea446"
     },
     "/openwiki/concepts/credentials-and-secrets.md": {
-      "gitHead": "4ae663fdb9214c153bd1f404d183784aa307a1e2",
-      "sourceFingerprint": "sha256:64b5ee63582b71be954246449d88f5c1ff81e57c01eff3ba1c09763a762ab1e9",
-      "pageVersion": "sha256:fcdebfd9012de79983abaf3c069a812975f6a86d2ba33ea3907962504267c779",
+      "pageVersion": "sha256:10891cd4837ae3eb324931ed077759deaa9895843adf0f6034890fae9cf5a23a",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "0461b7bc-2404-4bb9-920b-83aa24eea446"
+      "completedRunId": "ba4f64a9-b721-47d0-b497-1e682f9af6a2",
+      "gitHead": "76c7b92d794c6c6544fd44840d11c86ee9088128",
+      "sourceFingerprint": "sha256:cbda6b4090f85809baeb248c3de528bb6f1e57325f9817b0cfd4a13c341e50a2"
     },
     "/openwiki/concepts/label-contract.md": {
       "gitHead": "4ae663fdb9214c153bd1f404d183784aa307a1e2",
@@ -86,11 +86,11 @@
       "completedRunId": "0461b7bc-2404-4bb9-920b-83aa24eea446"
     },
     "/openwiki/decisions/0005-configurable-task-repo.md": {
-      "gitHead": "4ae663fdb9214c153bd1f404d183784aa307a1e2",
-      "sourceFingerprint": "sha256:64b5ee63582b71be954246449d88f5c1ff81e57c01eff3ba1c09763a762ab1e9",
-      "pageVersion": "sha256:19c66e9c87d4dbc7cdabc085ad4e7d12a268c271031e351e967f5f44745772c9",
+      "pageVersion": "sha256:58ab39561bcf5865662340af6396264dcd84134ba9be2674a22c7f88ec69e89a",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "0461b7bc-2404-4bb9-920b-83aa24eea446"
+      "completedRunId": "ba4f64a9-b721-47d0-b497-1e682f9af6a2",
+      "gitHead": "76c7b92d794c6c6544fd44840d11c86ee9088128",
+      "sourceFingerprint": "sha256:cbda6b4090f85809baeb248c3de528bb6f1e57325f9817b0cfd4a13c341e50a2"
     },
     "/openwiki/decisions/0006-psd-developer-id-signing.md": {
       "gitHead": "b80732c7d42323ec32d3bfc7a319801a54891bcf",
@@ -121,11 +121,11 @@
       "completedRunId": "0461b7bc-2404-4bb9-920b-83aa24eea446"
     },
     "/openwiki/operations/ci-and-release.md": {
+      "gitHead": "8dc352314e610da8e6679db89fa62b41aa835cf8",
+      "sourceFingerprint": "sha256:87ae3a16e4dc0b2aa39688043a60371ee91de51bd15d89168d707770aca8847a",
       "pageVersion": "sha256:77e90257876046f396691cb453c0e090b5f992016081b7a49010720ec665aa8d",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "9ad76f11-6b09-43cb-9833-5097ee2b03d4",
-      "gitHead": "8dc352314e610da8e6679db89fa62b41aa835cf8",
-      "sourceFingerprint": "sha256:87ae3a16e4dc0b2aa39688043a60371ee91de51bd15d89168d707770aca8847a"
+      "completedRunId": "9ad76f11-6b09-43cb-9833-5097ee2b03d4"
     },
     "/openwiki/quickstart.md": {
       "gitHead": "b80732c7d42323ec32d3bfc7a319801a54891bcf",
@@ -135,11 +135,11 @@
       "completedRunId": "f78478a2-9b8c-42eb-827c-3e253428ad65"
     },
     "/openwiki/testing/test-strategy.md": {
-      "gitHead": "b80732c7d42323ec32d3bfc7a319801a54891bcf",
-      "sourceFingerprint": "sha256:2fe019cfac8febcc64408d156e9a986b2973dffef62281b590c12ae9a8475bc6",
-      "pageVersion": "sha256:d981f1ff3ff1b022bce4a1e67ea9e739aafe83b3652a300765d55c0cfb992de8",
+      "pageVersion": "sha256:758c2285fbc164499edaaf13a750b6e6bfd5f7e7165a183ef4025663aa8d6c31",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "f78478a2-9b8c-42eb-827c-3e253428ad65"
+      "completedRunId": "ba4f64a9-b721-47d0-b497-1e682f9af6a2",
+      "gitHead": "76c7b92d794c6c6544fd44840d11c86ee9088128",
+      "sourceFingerprint": "sha256:cbda6b4090f85809baeb248c3de528bb6f1e57325f9817b0cfd4a13c341e50a2"
     },
     "/openwiki/workflows/authentication-device-flow.md": {
       "gitHead": "4ae663fdb9214c153bd1f404d183784aa307a1e2",
