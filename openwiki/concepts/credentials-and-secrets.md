@@ -1,12 +1,18 @@
 ---
 type: concept
 title: Credentials, token storage, and degradation
-description: How Life OS Menubar models the GitHub credential (access token, optional expiry and refresh token), stores it only in one Keychain item, validates it, renews it, and degrades when the token lacks read:project. Also lists what must never be logged or persisted elsewhere.
+description: How Life OS Menubar models the GitHub credential (access token, optional expiry and refresh token), stores it only in one Keychain item, validates it, renews it, and degrades when the token lacks read:project. Also lists what must never be logged or persisted elsewhere and separates runtime secrets from the GitHub Actions secrets used by CI workflows.
 tags: [credentials, keychain, security, oauth, github-token, read-project, degradation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:08:37.846Z
+    at: 2026-12-28T08:06:45.503Z
 sources:
+  - id: openwiki-source-a2f4abc06f837a45024baadd
+    resource: repo://.github/workflows/claude-review.yml
+  - id: openwiki-source-13781be5db8178fdbc9f2f9b
+    resource: repo://.github/workflows/claude.yml
+  - id: openwiki-source-6d3ac2bdfb0e76882a670989
+    resource: repo://.github/workflows/openwiki.yml
   - id: openwiki-source-e82673c4c1ee2f8e344e94e2
     resource: repo://Sources/LifeOSMenubarApp/AppDelegate.swift
   - id: openwiki-source-7670bd573a475a410223ad10
@@ -31,7 +37,7 @@ sources:
     resource: repo://Sources/LifeOSMenubarCore/TaskListViewModel.swift
   - id: openwiki-source-fcddfb8a68139432fa2de536
     resource: repo://Tests/LifeOSMenubarCoreTests/GitHubCredentialTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:08:37.846Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:45.503Z" }
 ---
 
 # Credentials, token storage, and degradation
@@ -136,6 +142,15 @@ Other project-field failures remain real errors: 401 becomes `.rejected`, other 
 - **No client secret.** The refresh and device-flow requests use only the public client ID and no client secret. Do not move the client ID into secret handling, and do not add a client secret.
 - **Cleared on sign-out.** Sign-out removes both the Keychain item and the task cache synced under that account.
 - **Duration clamping.** Untrusted `expires_in` and `interval` values from GitHub are clamped at the decode boundary (`DeviceFlowSeconds`) so arithmetic on them cannot trap.
+
+## Runtime secrets and CI secrets
+
+The app's secret handling and the repository's CI secrets are separate systems:
+
+- **Runtime (the app).** The only secret the app holds is the GitHub credential described above, in one Keychain item. The rule that the token lives only in the macOS Keychain, and never in a `.env`, a plist, a default, or a log line, is stated in the Secrets rule of [AGENTS.md](../../AGENTS.md). This page describes how the app implements it and does not add to it.
+- **CI (GitHub Actions).** `CLAUDE_CODE_OAUTH_TOKEN`, `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` are GitHub Actions secrets. They are referenced only by the workflow files under `.github/workflows/`. They never enter the app, the Keychain, `UserDefaults`, or this wiki. The wiring of each workflow is in [CI and release](../operations/ci-and-release.md).
+
+Do not confuse the two. Adding or rotating a CI secret does not touch `KeychainTokenStore`, and the GitHub credential is not a GitHub Actions secret.
 
 ## Tests worth knowing
 

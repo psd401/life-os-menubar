@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:19c66e9c87d4dbc7cdabc085ad4e7d12a268c271031e351e967f5f44745772c9",
+  "pageVersion": "sha256:58ab39561bcf5865662340af6396264dcd84134ba9be2674a22c7f88ec69e89a",
   "claims": [
     {
       "id": "claim_3a09f60c27284407ab751b287acd23d0",
@@ -107,10 +107,24 @@
           "version": "repo-lines-v1:sha256:b3028e410d2e278a72d28892b379e7c693e986147bf40b3b0ac2301551dd4f08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGM4NTA5YjMyZmY4MTYwMGZhMzNmZjQ2Y2YxMGI5OTg0MDBhNWI5NjhlODMyOTVmMzY3Mjc1ZDU4NDI2Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3Nzg5MGUwNzhjMjRjZTJkNmI4ZTBkNDA5ZjQ1ZDgwZjY0M2JkN2ZmZWRjNGE1MWFiZGYxMmJiMzc1ZDYwYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlOGMzODczNTg1MmE0MGU4YWRiMGEyNTZiNGY4OGZlNGQ5ZDJkNGFmOWVhZTYwNjg1MDBmZjhkODllNDAzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMjM3YjM0NGZmZmQ2YTA2NDE4Yjk1ZjE0NmY2OGViMjZjZjNhZTRiMjI5MDZiZDM3Nzg5MGYwZmYyZDljYTEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_18b61c88573d42f7a5dacadd4ba1d91e",
+      "statement": "The former maintainer-specific default owner and repo was removed from the GitHub clients: the current clients take the TaskRepository from the store per request and carry no hardcoded owner or repo default, so no default task repository exists in Sources.",
+      "evidence": [
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/GitHubIssueClient.swift#L36-L60",
+          "version": "repo-lines-v1:sha256:d0d8f55b7dbd535805aa1094bb835ea71d2bcad3a547290310cb9f6c689a5ad6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTE0ODU3OThkMWQ3NmU4NmU1MDQ5YzNkMjkzOTZlNmZmZTJmNmIwM2RhNGU5YTc4OTY3MmUxYjY5MWYyMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ODIxMTU3OTI1ZGJjOWJjOWNmM2QzOGZiYmMyZjZhNTY0NjQ3Mjc2MWEzNjc4MzhiODJhNmY5ZDVhNDZlNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMjk4N2Q0YzllZTM4YTNiMzdjODk1OTBjMGMwYzhkMmEzMDZhZjg1ZTkwMGJhMDU0YTM5ZDhhMmRhM2UwMzgifQ"
+        },
+        {
+          "resource": "repo://Sources/LifeOSMenubarCore/TaskRepository.swift#L1-L12",
+          "version": "repo-lines-v1:sha256:b6100c83387a27b1f766ee8353231879607815ee9a0f7b50d6bc81b08106cc31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4NGFlNzYzMjNmYWQwODQ2NDJkYjE2MjlkYjk3MmZkMzFlMjg3ODQ0OTg1YzcyMDM0MzIzNmUwY2Q5MmJkYjUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:08:37.846Z"
+    "at": "2026-12-28T08:06:45.503Z"
   }
 }
